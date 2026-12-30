@@ -1,6 +1,6 @@
 # AgentDock website
 
-The website is served at [AgentDock](https://duogbachdev.github.io/AgentDock/) from the root of the `gh-pages` branch. English is at `/` relative to the project and Vietnamese at `vi/`. Browsers set to Vietnamese open Vietnamese on the first visit. The language menu saves the visitor's preference locally. No analytics or third-party scripts are loaded.
+The website is served at [AgentDock](https://agentdock.duogbach.tech/) from the root of the `gh-pages` branch. English is at `/` relative to the project and Vietnamese at `vi/`. Browsers set to Vietnamese open Vietnamese on the first visit. The language menu saves the visitor's preference locally. No analytics or third-party scripts are loaded.
 
 ## Build and preview
 
@@ -30,4 +30,4 @@ git -C ../AgentDock-Pages commit -m "Refresh AgentDock website"
 git -C ../AgentDock-Pages push origin gh-pages
 ```
 
-Keep the GitHub Pages source set to **Deploy from a branch → gh-pages → / (root)**. This site does not need a backend, DNS change or deployment token. If moving to a custom domain, follow [GitHub's domain setup](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site) and update the public URL in the build and repository metadata.
+Keep the GitHub Pages source set to **Deploy from a branch → gh-pages → / (root)**. Keep the CNAME file in the gh-pages branch set to `agentdock.duogbach.tech`, the DNS CNAME for `agentdock` pointing to `duogbachdev.github.io`, and **Enforce HTTPS** enabled.

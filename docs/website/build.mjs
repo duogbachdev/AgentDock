@@ -162,7 +162,7 @@ function render(t, lang) {
     .join("");
   const buttons = `<div class="actions"><a class="btn main" href="${dl + files[0]}">${icon("win")}${t.get}</a><a class="btn second" href="${dl + files[1]}">${icon("download")}${t.portable}</a></div>`;
   const verify = `<button class="verify">${t.verify} ${icon("arrow")}</button>`;
-  const url = "https://duogbachdev.github.io/AgentDock/";
+  const url = "https://agentdock.duogbach.tech/";
   return `<!doctype html>
 <html lang="${lang}"><head>
 <meta charset="utf-8">

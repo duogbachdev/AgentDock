@@ -12,7 +12,7 @@
   <strong><a href="https://github.com/duogbachdev/AgentDock/releases/download/v2.14.2/AgentDock-2.14.2-win-x64-setup.exe">Tải bộ cài Windows x64</a></strong>
   &nbsp; · &nbsp; <a href="https://github.com/duogbachdev/AgentDock/releases/download/v2.14.2/AgentDock-2.14.2-win-x64-portable.zip">Bản ZIP di động</a>
   &nbsp; · &nbsp; <a href="https://github.com/duogbachdev/AgentDock/releases/tag/v2.14.2">v2.14.2</a>
-  &nbsp; · &nbsp; <a href="https://duogbachdev.github.io/AgentDock/vi/">Trang giới thiệu</a>
+  &nbsp; · &nbsp; <a href="https://agentdock.duogbach.tech/vi/">Trang giới thiệu</a>
   &nbsp; · &nbsp; <a href="LICENSE">MIT</a>
 </p>
 
