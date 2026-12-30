@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024" role="img" aria-label="AgentDock">
+  <defs>
+    <linearGradient id="base" x1="0" y1="0" x2=".5" y2="1">
+      <stop stop-color="#192943"/><stop offset="1" stop-color="#080e1c"/>
+    </linearGradient>
+    <linearGradient id="rim" x2="0" y2="1">
+      <stop stop-color="#546b8e"/><stop offset="1" stop-color="#192448"/>
+    </linearGradient>
+  </defs>
+  <rect x="52" y="52" width="920" height="920" rx="216" fill="url(#base)" stroke="url(#rim)" stroke-width="9"/>
+  <g transform="translate(512 498) scale(7.65) translate(-48 -45)">
+  <defs>
+    <linearGradient id="rise" gradientUnits="userSpaceOnUse" x1="12" y1="82" x2="50" y2="9">
+      <stop stop-color="#2487ff"/>
+      <stop offset="1" stop-color="#79fbef"/>
+    </linearGradient>
+    <linearGradient id="fold" gradientUnits="userSpaceOnUse" x1="46" y1="18" x2="78" y2="83">
+      <stop stop-color="#2149cc"/>
+      <stop offset=".52" stop-color="#426cff"/>
+      <stop offset="1" stop-color="#8897ff"/>
+    </linearGradient>
+    <linearGradient id="dock" x2="1" y2="1">
+      <stop stop-color="#bbfff4"/>
+      <stop offset="1" stop-color="#46e2da"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#fold)" d="M39 12Q42 6 48 6Q54 6 57 12L92 79Q94 84 89 84H75Q71 84 69 80L36 18Z"/>
+  <path fill="url(#rise)" d="M39 12Q42 6 48 6Q54 6 57 12L60 18L27 80Q25 84 21 84H7Q2 84 4 79Z"/>
+  <path fill="url(#dock)" d="M42 65H54Q56 65 57 67L64 81Q65.5 84 62 84H34Q30.5 84 32 81L39 67Q40 65 42 65Z"/>
+  </g>
+</svg>
