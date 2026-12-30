@@ -19,7 +19,11 @@ export function resumeShortcut() {
       if (!complete) return false;
       const current = line().trim();
       // Windows process detection can lag behind the actual Codex prompt.
-      return /^[›❯]\s*\/resume$/.test(current) || (isCodex && /^(?:>\s*)?\/resume$/.test(current));
+      // Codex prompt markers U+203A and U+276F are terminal data.
+      return (
+        /^[\u203A\u276F]\s*\/resume$/.test(current) ||
+        (isCodex && /^(?:>\s*)?\/resume$/.test(current))
+      );
     }
     matched =
       data === command

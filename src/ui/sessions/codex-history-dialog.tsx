@@ -86,9 +86,11 @@ function Picker({ onResume }: Props) {
     >
       <header>
         <h2 id="ad-history-title">Resume Codex</h2>
+        {/* raw-control: native dialog header action inherits the dialog button focus and keyboard styles */}
         <button type="button" onClick={() => reload(version + 1)} disabled={loading || busy}>
           Refresh
         </button>
+        {/* raw-control: native dialog dismissal shares its local header actions and focus handling */}
         <button type="button" onClick={close} disabled={busy}>
           Close
         </button>
@@ -97,6 +99,7 @@ function Picker({ onResume }: Props) {
         Across folders and accounts. Opens a new tab with the original profile. Running sessions
         stay open.
       </p>
+      {/* raw-control: native search field supplies the browser clear action and isolates Enter from the PTY */}
       <input
         type="search"
         placeholder="Search titles, folders, profiles or session IDs"
@@ -116,6 +119,7 @@ function Picker({ onResume }: Props) {
       {error && <p role="alert">{error}</p>}
       <div class="ad-history-list">
         {found.slice(0, max).map((row) => (
+          // raw-control: a single two-column result row with title, folder, account and date
           <button
             key={row.sourcePath}
             disabled={busy}
@@ -132,7 +136,10 @@ function Picker({ onResume }: Props) {
             </span>
           </button>
         ))}
-        {found.length > max && <button onClick={() => setMax(max + 60)}>Show more</button>}
+        {found.length > max && (
+          // raw-control: pagination occupies a full result row in the scrollable native dialog
+          <button onClick={() => setMax(max + 60)}>Show more</button>
+        )}
         {!loading && !found.length && !error && (
           <p>
             {query

@@ -30,10 +30,7 @@ export async function listSessions(
     return { status: "unsupported" };
   }
   try {
-    const raw = await invoke<unknown>(
-      "sessions_list",
-      codexOffset === undefined ? { limit } : { limit, codexOffset },
-    );
+    const raw = await invoke<unknown>("sessions_list", { limit, codexOffset });
     const snapshot = asSessionsSnapshot(raw);
     return snapshot === null
       ? { status: "error", error: new Error("Invalid sessions_list response") }

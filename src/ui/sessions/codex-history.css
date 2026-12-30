@@ -5,7 +5,7 @@
   padding: 18px;
   background: var(--bg-surface, #181818);
   color: var(--text, #eee);
-  border: 1px solid var(--border, #444);
+  border: 1px solid var(--hair-strong, #444);
   border-radius: 12px;
   font-size: 13px;
 }
@@ -46,7 +46,7 @@
 }
 .ad-history input {
   width: 100%;
-  border: 1px solid var(--border, #444);
+  border: 1px solid var(--hair-strong, #444);
 }
 .ad-history button {
   cursor: pointer;
