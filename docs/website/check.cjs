@@ -23,16 +23,82 @@ const server = require("node:http").createServer((req, res) => {
       ".svg": "image/svg+xml",
       ".woff2": "font/woff2",
       ".png": "image/png",
+      ".xml": "application/xml",
     }[path.extname(file)] || "text/plain",
   );
   res.end(fs.readFileSync(file));
 });
+// Parse the server response without running site.js, as a link preview crawler would.
+async function checkDiscovery(browser, base) {
+  const home = "https://agentdock.duogbach.tech/";
+  const pages = { en: home, vi: home + "vi/" };
+  const ctx = await browser.newContext({ javaScriptEnabled: false, locale: "vi-VN" });
+  try {
+    const page = await ctx.newPage();
+    const robots = await ctx.request.get(base + "robots.txt");
+    assert.equal(robots.status(), 200);
+    assert((await robots.text()).includes("Sitemap: " + home + "sitemap.xml"));
+    const map = await ctx.request.get(base + "sitemap.xml");
+    assert.equal(map.status(), 200);
+    const locations = await page.evaluate(
+      (xml) => {
+        const doc = new DOMParser().parseFromString(xml, "application/xml");
+        if (doc.querySelector("parsererror")) throw Error("Invalid XML");
+        return [...doc.querySelectorAll("urlset > url > loc")].map((el) => el.textContent);
+      },
+      await map.text(),
+    );
+    assert.deepEqual(locations, Object.values(pages));
+    const images = new Set();
+    for (const [lang, canonical] of Object.entries(pages)) {
+      const response = await page.goto(base + canonical.slice(home.length));
+      assert.equal(response.status(), 200);
+      const content = (key) =>
+        page
+          .locator('meta[property="' + key + '"],meta[name="' + key + '"]')
+          .getAttribute("content", { timeout: 2000 });
+      assert.equal(await page.locator("link[rel=canonical]").getAttribute("href"), canonical);
+      for (const [code, url] of Object.entries({ ...pages, "x-default": home })) {
+        assert.equal(await page.locator('link[hreflang="' + code + '"]').getAttribute("href"), url);
+      }
+      assert.equal(await content("og:url"), canonical);
+      assert.equal(await content("og:locale"), lang === "vi" ? "vi_VN" : "en_US");
+      assert.equal(await content("og:title"), await page.title());
+      assert.equal(await content("og:description"), await content("description"));
+      assert.equal(await content("twitter:card"), "summary_large_image");
+      const image = await content("og:image");
+      assert(image.startsWith(home + "assets/"));
+      assert.equal(await content("twitter:image"), image);
+      assert.equal(await content("og:image:width"), "1200");
+      assert.equal(await content("og:image:height"), "630");
+      const png = await ctx.request.get(base + image.slice(home.length));
+      assert.equal(png.status(), 200);
+      assert.match(png.headers()["content-type"], /^image\/png/);
+      const data = await png.body();
+      assert.deepEqual([data.readUInt32BE(16), data.readUInt32BE(20)], [1200, 630]);
+      images.add(image);
+      const graph = JSON.parse(
+        await page.locator('script[type="application/ld+json"]').textContent(),
+      )["@graph"];
+      const app = graph.find((obj) => obj["@type"] === "SoftwareApplication");
+      assert.equal(app.softwareVersion, require("../../package.json").version);
+      assert.equal(app.downloadUrl, await page.locator(".actions a").first().getAttribute("href"));
+      assert.equal(app.image, image);
+    }
+    assert.equal(images.size, 2);
+    console.log("Sitemap, canonical URLs, alternate languages, app data and both social cards OK");
+  } finally {
+    await ctx.close();
+  }
+}
+
 (async () => {
   await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
   const origin = "http://127.0.0.1:" + server.address().port;
   const local = process.argv[2] || origin + "/AgentDock/";
   const browser = await chromium.launch({ channel: "chrome", headless: true });
   try {
+    await checkDiscovery(browser, local);
     const ctx = await browser.newContext({
       viewport: { width: 1440, height: 980 },
       locale: "en-US",
