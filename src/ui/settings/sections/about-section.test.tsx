@@ -201,7 +201,7 @@ describe("AboutSection", () => {
     });
 
     expect(openUrl).toHaveBeenCalledTimes(1);
-    expect(openUrl.mock.calls[0]?.[0]).toContain("changelog");
+    expect(openUrl.mock.calls[0]?.[0]).toBe("https://github.com/duogbachdev/AgentDock/releases");
   });
 
   it("opens the feedback page with the running version", async () => {

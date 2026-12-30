@@ -145,7 +145,9 @@ describe("the About rows", () => {
   it("opens the release notes and the feedback page with the running version", async () => {
     await open();
     await clickIn(rowOf("about:notes")?.querySelector("button"));
-    expect(shell.openUrl.mock.calls[0]?.[0]).toContain("changelog");
+    expect(shell.openUrl.mock.calls[0]?.[0]).toBe(
+      "https://github.com/duogbachdev/AgentDock/releases",
+    );
     await clickIn(rowOf("about:feedback")?.querySelector("button"));
     expect(shell.openUrl.mock.calls[1]?.[0]).toBe(
       "https://github.com/duogbachdev/AgentDock/issues/new?v=0.11.0",
