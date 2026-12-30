@@ -1,0 +1,2 @@
+5477d46b4b1e58e002ff8d5b7e90c89f3621597cae366d91737f9abd1e3fc454  AgentDock-2.14.2-win-x64-setup.exe
+23f85e5651cd28a3008ffa2122dca2f8cd1b3c62af373a85c8fc715cad0b6dc0  AgentDock-2.14.2-win-x64-portable.zip
