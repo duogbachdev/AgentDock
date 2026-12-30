@@ -1,46 +1,92 @@
 <p align="center">
-  <img src=".github/assets/icon.svg" width="80" alt="AgentDock" />
+  <img src=".github/assets/icon.svg" width="76" height="76" alt="AgentDock" />
+</p>
+<h1 align="center">AgentDock</h1>
+<p align="center">
+  <strong>English</strong> · <a href="README.vi.md">Tiếng Việt</a>
+</p>
+<p align="center">
+  Run coding agents side by side on Windows, choose a Codex account for each project,<br />and see remaining quota right next to the folder name.
+</p>
+<p align="center">
+  <strong><a href="https://github.com/duogbachdev/AgentDock/releases/download/v2.14.1/AgentDock-2.14.1-win-x64-setup.exe">Download for Windows x64</a></strong>
+  &nbsp; · &nbsp; <a href="https://github.com/duogbachdev/AgentDock/releases/download/v2.14.1/AgentDock-2.14.1-win-x64-portable.zip">Portable ZIP</a>
+  &nbsp; · &nbsp; <a href="https://github.com/duogbachdev/AgentDock/releases/tag/v2.14.1">v2.14.1</a>
+  &nbsp; · &nbsp; <a href="LICENSE">MIT</a>
 </p>
 
-# AgentDock for Windows
+![Three projects with two Codex accounts in the sidebar, a coding session on the left and test results on the right.](docs/images/workspace.png)
 
-Open several projects side by side, run coding agents in real terminals, and choose which ChatGPT account Codex uses in each folder.
+*Captured in AgentDock 2.14.1 on Windows. All screenshots use sample projects, accounts, quotas and simulated terminal output.*
 
-**[Download the Windows installer](https://github.com/duogbachdev/AgentDock/releases/download/v2.14.1/AgentDock-2.14.1-win-x64-setup.exe)** · [Portable ZIP](https://github.com/duogbachdev/AgentDock/releases/download/v2.14.1/AgentDock-2.14.1-win-x64-portable.zip) · [SHA-256 checksums](https://github.com/duogbachdev/AgentDock/releases/download/v2.14.1/SHA256SUMS.txt) · [All releases](https://github.com/duogbachdev/AgentDock/releases)
+## What you can do
 
-## Start a project
+| Task | How it works |
+| --- | --- |
+| Work across projects | Open local folders, clone a repository or create a Git worktree for a separate branch. |
+| Code and test side by side | Run Codex or Claude Code in one pane and your usual shell in another. Browse files and review changes in Explorer. |
+| Separate work and personal accounts | Give each Codex profile a name and color. Assign it to a folder so new sessions start with the right sign-in. |
+| Check limits before starting | See the remaining percentage and reset time for each available quota window. The sidebar highlights low quota below 20%. |
 
-1. Install the Windows x64 app or extract the whole portable ZIP before opening `AgentDock.exe`. The Windows app is unsigned. Download it only from this repository and verify the checksum.
-2. Install the [Codex CLI](https://developers.openai.com/codex/cli/) or another supported coding CLI separately. Restart AgentDock if it was open during installation.
-3. Choose **Open folder** and select a project you trust. Use **Terminal** for a regular shell, or select an installed agent to work in that folder.
+## Get started
 
-**Permissions in 2.14.1.** New installations use the CLI’s normal approval and sandbox settings. You can explicitly opt in to broader access under **Settings → Agents**. Existing presets, saved sessions and local CLI settings are preserved. Review them before launching a project.
+**Unsigned Windows build.** Download from this repository and verify the SHA-256 hash before opening the file.
 
-## Keep separate Codex accounts
+<details>
+<summary>Verify the Windows download with PowerShell</summary>
 
-Open **Settings → Accounts → Add account**, give the profile a name and color, then sign in through ChatGPT in your browser. Check the email on the account card. Choose a folder and assign the profile. Open a new terminal to apply the selection.
+In the download folder, run the command for your file and compare the result with its entry in [SHA256SUMS.txt](https://github.com/duogbachdev/AgentDock/releases/download/v2.14.1/SHA256SUMS.txt).
 
-- Click a folder’s account label or right-click a branch and choose **Change Codex account**.
-- The closest folder rule wins. An existing terminal keeps its original profile, even after `cd`.
-- Each card shows the remaining quota and reset time when available. An amber indicator appears below 20%. The active project determines the Codex percentage in the sidebar.
-- Use **Launch defaults** for a model and reasoning level. Availability depends on your CLI and plan.
-- Profiles linked to the same ChatGPT account share an allowance. AgentDock does not switch accounts automatically.
+```powershell
+Get-FileHash .\AgentDock-2.14.1-win-x64-setup.exe -Algorithm SHA256
+Get-FileHash .\AgentDock-2.14.1-win-x64-portable.zip -Algorithm SHA256
+```
 
-[Detailed setup and troubleshooting](docs/operations/codex-accounts.md)
+</details>
+
+1. **Install AgentDock.** Run the Windows x64 installer, or extract the entire portable ZIP and open `AgentDock.exe`. Keep the extracted files together.
+2. **Set up a CLI.** Install [Codex CLI](https://developers.openai.com/codex/cli/) or another supported agent separately. Restart AgentDock if it was open during installation. You can also use **Terminal** on its own.
+3. **Open a trusted project.** On **New task**, choose **Open folder…** or **Clone repository…**. Check the folder and account above the agent buttons, then select **Codex**, **Claude Code** or **Terminal**.
+
+![New task with atlas-web selected, the Studio profile and buttons for Claude Code, Codex and Terminal](docs/images/start.png)
+
+Try a first prompt such as *“Find the test command for this project and explain what it runs. Leave the files unchanged.”* Press **Ctrl+Shift+D** to open a second pane and run the command yourself.
+
+## Codex accounts by folder
+
+For example, use **Studio** for `atlas-web` and `orbit-api`, and **Personal** for `pocket-notes`. Each project remembers its assignment.
+
+1. Go to **Settings → Accounts → Add account**. Pick a name and color, select **Sign in with ChatGPT** and finish in the browser. Verify the email on the account card.
+2. Select **Choose folder…**, pick `atlas-web` and click **Use Studio for this folder**. Repeat for the other folders. Optionally set a model and reasoning effort under **Launch defaults**.
+3. Open a **new terminal** in that folder. In Codex, run `/status` to confirm the account. To change it later, click the account label in the sidebar or right-click the branch and choose **Change Codex account**.
+
+![Accounts settings with Studio assigned to atlas-web, two quota windows per account and a low quota warning for Personal](docs/images/accounts.png)
+
+**Reading the percentages.** Personal has 14% left in the five-hour window and 82% in the weekly window in this example. The sidebar shows the lower value. Use **Refresh quota** to check again. Profiles signed into the same ChatGPT account share its limits. AgentDock never rotates accounts automatically.
+
+**Which account wins?** The closest matching folder rule applies to new terminals. Existing terminals keep their original account, even after `cd`. Assign worktrees outside the folder tree separately.
+
+[Account setup, storage and troubleshooting](docs/operations/codex-accounts.md)
+
+## Windows shortcuts
+
+| Action | Keys |
+| --- | --- |
+| Split side by side | `Ctrl+Shift+D` |
+| Stack panes vertically | `Ctrl+Alt+Shift+D` |
+| Expand or restore the active pane | `Ctrl+Shift+Enter` |
+| Toggle Explorer | `Ctrl+Shift+B` |
+| Increase, decrease or reset text size | `Ctrl+=` · `Ctrl+-` · `Ctrl+0` |
 
 ## Privacy and updates
 
-This build does not send AgentDock usage analytics or crash reports to the upstream developer. There is no automatic update download. Install a new version manually from [Releases](https://github.com/duogbachdev/AgentDock/releases).
-
-Codex, other CLIs, websites, and online features communicate with their own services. AgentDock stores folder rules under `%APPDATA%\AgentDock Terminal`. Codex manages sign-in files in each profile. Keep those directories private. Profiles are not Windows security boundaries.
-
-## Support
-
-[Report a problem](https://github.com/duogbachdev/AgentDock/issues/new) with your Windows version, AgentDock version, CLI version and steps to reproduce. Remove account email addresses, secrets, private project names and terminal content. Never attach an authentication file or profile directory.
+- **Permissions.** Fresh installs use each CLI’s default approvals and sandbox settings. Existing presets and sessions are preserved. Review **Settings → Agents** before granting extra access.
+- **Local profiles.** Each added profile has its own `CODEX_HOME` under `%APPDATA%\AgentDock Terminal\codex-profiles`. Keep this directory private. Processes running as your Windows user can still access other profiles.
+- **Network and updates.** AgentDock sends no usage analytics or crash reports to the upstream developer. CLIs and online features contact their respective services. Download updates manually from [Releases](https://github.com/duogbachdev/AgentDock/releases).
 
 ## Build from source
 
-Use Windows x64, Git, Node.js 22 or 24 and npm. In PowerShell, run the following commands.
+On Windows x64 with Git, Node.js 22 or 24 and npm installed, run these commands in PowerShell.
 
 ```powershell
 git clone https://github.com/duogbachdev/AgentDock.git
@@ -49,8 +95,10 @@ npm ci
 npm run build:windows
 ```
 
-The installer and unpacked build appear in `dist-electron-app/`. Publishing is disabled during local builds. This repository begins with a snapshot of the Windows application. Upstream marketing, backend deployments and release workflows are excluded. Older Deck documents describe upstream behavior. See the [Windows guide](docs/operations/agentdock-windows.md) for this distribution.
+The installer and unpacked app appear in `dist-electron-app/`. Local builds do not publish anything. See the [Windows build guide](docs/operations/agentdock-windows.md) for this distribution. Older Deck documents describe the upstream project.
 
-## Credits
+## Support and credits
 
-AgentDock is an independent Windows adaptation of [SpaceVibe Deck 2.13.0](https://github.com/mxrsv/spacevibe-deck/tree/45b7d4d2) by mxrsv. The original [MIT license](LICENSE) is included. AgentDock is not affiliated with OpenAI or the upstream maintainers.
+[Report an issue](https://github.com/duogbachdev/AgentDock/issues/new) with your Windows, AgentDock and CLI versions plus steps to reproduce. Redact emails, private paths, terminal contents and secrets. Never attach a profile folder or `auth.json`.
+
+AgentDock is an independent Windows adaptation of [SpaceVibe Deck 2.13.0](https://github.com/mxrsv/spacevibe-deck/tree/45b7d4d2) by mxrsv, distributed under the [MIT license](LICENSE). It is unaffiliated with OpenAI and the upstream maintainers.
