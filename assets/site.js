@@ -21,23 +21,8 @@ document.addEventListener("keydown", (e) => {
 for (const a of all(".lang a")) {
   a.addEventListener("click", () => {
     a.hash = location.hash;
-    try {
-      localStorage.setItem("agentdock.lang", a.lang);
-    } catch {}
   });
 }
-try {
-  const pref = localStorage.getItem("agentdock.lang");
-  if (
-    document.documentElement.lang === "en" &&
-    (pref === "vi" || (!pref && navigator.language.startsWith("vi")))
-  ) {
-    const dest = new URL(one(".lang a[lang=vi]").href);
-    dest.hash = location.hash;
-    dest.search = location.search;
-    location.replace(dest.href);
-  }
-} catch {}
 const shot = one("#shot img");
 for (const selector of [".project", ".choice"]) {
   const options = all(selector);
