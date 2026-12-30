@@ -1,0 +1,701 @@
+/* ── Settings panel: slide-over anchored to the stage's right edge ── */
+
+/* ── Config rows: the one control (docs/DESIGN-LANGUAGE.md §5–6) ── */
+
+/* DL-4.4, amended 2026-08-16: a label that heads a LIST OF ROWS stands one
+   rung above the rows it heads (`--type-title` over the row's `--type-body`)
+   and takes `--text-muted`, not `--text-faint`. Printed smaller and fainter
+   than every line under it, the name a whole group belongs to read as a
+   caption on its first row. Same treatment as the agent rail's cluster header
+   (DL-27.9) — the two are the same object. A column header is NOT this
+   (DL-15.5 keeps 10.5/faint): it labels a cell, not a list. */
+.cfg-group {
+  font-family: var(--ui-font);
+  font-size: var(--type-title);
+  font-weight: 560;
+  color: var(--text-muted);
+  padding: 16px 16px 6px;
+}
+
+.cfg-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 10px;
+  margin: 0 4px;
+  border-radius: var(--radius-control);
+  transition: background var(--duration) var(--ease);
+}
+
+/* DL-21.1 and DL-21.6: the 2px left accent bar this row carried until
+   2026-08-14 is retired app-wide. One signifier, and it is the wash — two
+   marks for one state is how the rulebook and the direction ended up
+   disagreeing about what "active" looks like. */
+.cfg-row:hover {
+  background: var(--state-hover-bg);
+}
+
+.cfg-row__key {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.cfg-row__label {
+  font-size: var(--type-body);
+  color: var(--text-primary);
+}
+
+.cfg-row__label--danger {
+  color: var(--red);
+}
+
+.cfg-row__desc {
+  font-size: var(--type-meta);
+  color: var(--text-faint);
+}
+
+/* A control hung under the key (the agent lists' Install / Get). A flex
+   container of its own so the column's `stretch` does not widen a button. */
+.cfg-row__note {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.cfg-row__value {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+/* The value pill — every interactive value wears this skin (DL-5.2): a 28px secondary button */
+.cfg-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  box-sizing: border-box;
+  height: 28px;
+  font-family: var(--ui-font);
+  font-size: var(--type-body);
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary);
+  background: transparent;
+  border: 1px solid var(--control-frame);
+  border-radius: var(--radius-control);
+  padding: 0 10px;
+  cursor: pointer;
+  transition:
+    color var(--duration) var(--ease),
+    background var(--duration) var(--ease),
+    border-color var(--duration) var(--ease);
+}
+
+/* Focus paints as hover (CMP-11). The step pill holds several buttons, so it
+   delegates to whichever one is focused. */
+.cfg-btn:hover,
+.cfg-btn:focus-visible,
+.cfg-btn--overlay:focus-within {
+  outline: none;
+  border-color: var(--control-frame-hover);
+  background: var(--state-hover-bg);
+}
+
+.cfg-step__btn:hover,
+.cfg-step__btn:focus-visible {
+  outline: none;
+  background: var(--state-hover-bg);
+}
+
+.cfg-btn__hint {
+  display: flex;
+  color: var(--text-faint);
+}
+
+.cfg-btn__hex {
+  color: var(--text-muted);
+}
+
+.cfg-btn__text {
+  max-width: 130px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cfg-btn--on {
+  color: var(--green);
+}
+
+.cfg-btn--off {
+  color: var(--text-faint);
+}
+
+.cfg-btn--danger {
+  color: var(--red);
+}
+
+.cfg-btn--danger:hover,
+.cfg-btn--danger:focus-visible {
+  outline: none;
+  border-color: color-mix(in srgb, var(--red) 45%, transparent);
+}
+
+/* Disabled is 50% opacity and no affordance left alive (CMP-13, DL-5.2). The pill
+   arrives disabled two ways: the native attribute (`ToggleRow`, the update
+   pill) and a `--disabled` class, which about-section sets independently of the
+   attribute. Matching only one leaves the treatment half applied. */
+.cfg-btn:disabled,
+.cfg-btn--disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.cfg-btn:disabled:hover,
+.cfg-btn--disabled:hover {
+  border-color: var(--control-frame);
+  background: transparent;
+}
+
+/* Invisible native input stretched over the pill (menu / color kinds, DL-1.4) */
+.cfg-btn--overlay input,
+.cfg-btn--overlay select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.cfg-swatch {
+  width: 12px;
+  height: 12px;
+  border-radius: var(--radius-tight);
+  border: 1px solid var(--hair-strong);
+  flex-shrink: 0;
+}
+
+/* ---------------------------------------------------- Theme gallery (DL-24)
+   The one grid §5 allows, and only for the one setting whose value is a
+   picture. Every colour INSIDE a card is an inline style from that theme's own
+   object (DL-24.3) — the rules here own layout and the card frame only, which
+   is why nothing below paints a swatch. */
+/* The track has a MAX as well as a min (2026-08-16): with `1fr` the cards ate
+   every pixel the settings panel had, so a wide window turned seven small
+   pictures into four posters. A theme card is a thumbnail — it has to be read
+   at a glance next to its neighbours, not admired — so the track stops growing
+   at 132px and the leftover space stays leftover. */
+.theme-gallery {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 10px 0;
+}
+
+.theme-gallery__group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.theme-gallery__label {
+  font-size: var(--type-meta);
+  color: var(--text-muted);
+}
+
+.theme-gallery__cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(108px, 132px));
+  gap: 8px;
+}
+
+/* The card frame is a seam: a card is a surface floating on the section, not a
+   line drawn inside one (DL-2.3). */
+.theme-card {
+  display: flex;
+  flex-direction: column;
+  padding: 4px;
+  background: transparent;
+  border: 1px solid var(--seam-raised);
+  border-radius: var(--radius-control);
+  cursor: pointer;
+  text-align: left;
+  transition:
+    border-color var(--duration) var(--ease),
+    background var(--duration) var(--ease);
+}
+
+.theme-card:hover,
+.theme-card:focus-visible {
+  outline: none;
+  background: var(--state-hover-bg);
+}
+
+/* DL-24.4: the selected card is one neutral background step AND carries its
+   check (CMP-13) — no accent border. */
+.theme-card--active,
+.theme-card--active:hover {
+  background: var(--tab-active-bg);
+}
+
+/* The gallery is a roving tabindex, so Tab lands on the selected card: focus
+   there needs a step past the selection. */
+.theme-card--active:focus-visible {
+  background: color-mix(in oklch, var(--tab-active-bg) 90%, var(--foreground));
+}
+
+.theme-card__foot {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 4px 2px;
+}
+
+.theme-card__name {
+  font-family: var(--ui-font);
+  font-size: var(--type-meta);
+  color: var(--text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.theme-card__mark {
+  margin-left: auto;
+  display: grid;
+  place-items: center;
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  border: 1px solid var(--hair-strong);
+  border-radius: 50%;
+  color: var(--bg);
+  transition:
+    background var(--duration) var(--ease),
+    border-color var(--duration) var(--ease);
+}
+
+.theme-card--active .theme-card__mark {
+  background: var(--text-primary);
+  border-color: var(--text-primary);
+}
+
+/* The miniature: a drawing of Deck's own frame, rail and stage (DL-24.2).
+   Every length below is tuned against the SMALLEST card the track allows: a
+   108px card leaves a mini 102px wide and 64px tall, and the parts are fixed
+   px rather than percentages, so the narrow end is the one that overflows.
+   Rail 33px + frame 11px and stage 40px + frame 11px both clear that 64px,
+   which is why the drawing still has all its parts at the bottom of the
+   range. */
+.theme-mini {
+  display: block;
+  aspect-ratio: 16 / 10;
+  border-radius: var(--radius-tight);
+  overflow: hidden;
+}
+
+.theme-mini__frame {
+  display: flex;
+  align-items: center;
+  gap: 2.5px;
+  height: 11px;
+  padding: 0 4px;
+}
+
+.theme-mini__light {
+  width: 3.5px;
+  height: 3.5px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.theme-mini__chip {
+  margin-left: auto;
+  width: 32%;
+  height: 3.5px;
+  border-radius: var(--radius-tight);
+}
+
+.theme-mini__body {
+  display: flex;
+  height: calc(100% - 11px);
+}
+
+.theme-mini__rail {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  width: 27%;
+  padding: 5px 4px;
+  border-right: 1px solid;
+}
+
+.theme-mini__tab {
+  width: 72%;
+  height: 5px;
+  border-radius: var(--radius-tight);
+}
+
+.theme-mini__row {
+  width: 88%;
+  height: 3px;
+  border-radius: var(--radius-tight);
+}
+
+.theme-mini__stage {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 5px;
+  padding: 6px 6px;
+  min-width: 0;
+}
+
+.theme-mini__line {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.theme-mini__dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.theme-mini__bar {
+  width: 36%;
+  height: 6px;
+  border-radius: var(--radius-tight);
+}
+
+.theme-mini__bar--wide {
+  width: 62%;
+}
+
+.theme-mini__bar--wider {
+  width: 80%;
+}
+
+/* step kind: −/+ zones inside one pill */
+.cfg-step {
+  padding: 0;
+}
+
+.cfg-step__btn {
+  align-self: stretch;
+  border: none;
+  background: transparent;
+  font-size: var(--type-body);
+  color: var(--text-primary);
+  padding: 0 10px;
+  border-radius: var(--radius-tight);
+  cursor: pointer;
+  transition: background var(--duration) var(--ease);
+}
+
+.cfg-step__btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.cfg-step__val {
+  min-width: 4ch;
+  text-align: center;
+}
+
+/* Clear-override button — the only permitted second element in a value slot (DL-6.1) */
+.cfg-clear {
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  width: 24px;
+  height: 24px;
+  border-radius: var(--radius-control);
+  cursor: pointer;
+  font-size: var(--type-meta);
+  transition: background var(--duration) var(--ease);
+}
+
+.cfg-clear:hover,
+.cfg-clear:focus-visible {
+  outline: none;
+  background: var(--state-hover-bg);
+  color: var(--text-primary);
+}
+
+/* Inline row under a menu/picker row: the custom-font field, or a picker error */
+.cfg-custom {
+  padding: 2px 16px 6px;
+}
+
+/* picker error (DL-3.2: --red = error only) */
+.cfg-custom--error {
+  font-family: var(--ui-font);
+  font-size: var(--type-meta);
+  color: var(--red);
+}
+
+/* A text field has the secondary button's frame at button height (CMP-8) and
+   the one focus ring (CMP-9). The ring is outside the box: a clipping ancestor
+   hides it, so a container must leave room. */
+.text-input {
+  appearance: none;
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 32px;
+  padding: 6px 10px;
+  border: 1px solid var(--control-frame);
+  border-radius: var(--radius-control);
+  background: var(--input-bg);
+  color: var(--text-primary);
+  font-family: var(--ui-font);
+  font-size: var(--type-body);
+  outline: none;
+  transition:
+    border-color var(--duration) var(--ease),
+    box-shadow var(--duration) var(--ease);
+}
+
+.text-input:hover {
+  border-color: var(--control-frame-hover);
+}
+
+.text-input:focus-visible {
+  outline: none;
+  border-color: var(--muted-foreground);
+  box-shadow: 0 0 0 3px color-mix(in oklch, var(--foreground) 14%, transparent);
+}
+
+.text-input:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.text-input--small {
+  min-height: 28px;
+  padding: 4px 10px;
+}
+
+/* Multi-line field (DL-13.5): inherits .text-input, grows by content up to a
+   ceiling set in JS, then scrolls. No resize grip — the height is derived. */
+.prompt-textarea {
+  min-height: 60px;
+  max-height: 220px;
+  resize: none;
+  line-height: 1.45;
+}
+
+/* ── Editable list rows (DL-12) ──────────────────────────── */
+
+/* An item row differs from a config row in one way: its key is editable too,
+   so both sides are inputs and the destructive affordance follows the value
+   (DL-12.2). Everything else — hover bar, spacing, hairline — is inherited. */
+.cfg-row--item > .cfg-row__key {
+  flex: 0 1 40%;
+  min-width: 0;
+}
+
+.cfg-row--item .text-input {
+  width: 100%;
+  min-width: 160px;
+}
+
+/* The key at rest reads as a plain row label; it only looks interactive on
+   hover, so a list of items still scans like a list of rows (DL-12.1). */
+.cfg-row__label--edit {
+  border: none;
+  background: none;
+  padding: 0;
+  font: inherit;
+  font-size: var(--type-body);
+  color: var(--text-primary);
+  text-align: left;
+  cursor: text;
+}
+
+.cfg-row__label--edit:hover,
+.cfg-row__label--edit:focus-visible {
+  outline: none;
+  color: var(--text-muted);
+}
+
+.cfg-row__remove {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  margin-left: 8px;
+  padding: 0 4px;
+  border: none;
+  background: none;
+  font: inherit;
+  font-size: var(--type-body);
+  line-height: 1;
+  color: var(--text-faint);
+  cursor: pointer;
+  transition: color var(--duration) var(--ease);
+}
+
+.cfg-row__remove:hover,
+.cfg-row__remove:focus-visible {
+  outline: none;
+  color: var(--red);
+}
+
+/* ── Shortcut rows (DL §17) ─────────────────────────────────────────────
+   A reference row: the key names an action, the value slot holds the running
+   platform's chord (DL-17.2). Still a `cfg-row` — same hover, same hairline,
+   same rhythm — because a shortcut list that styled itself differently would
+   read as a second kind of settings surface (DL-17.1). */
+.cfg-row--shortcut > .cfg-row__key {
+  flex: 1 1 auto;
+}
+
+/* Fixed width so ⌘D and ⌥⌘↩ leave the rows aligned rather than ragged. */
+.cfg-chord {
+  min-width: 8.5ch;
+  justify-content: center;
+}
+
+/* An action with no chord on the running platform. Not an error — most
+   actions ship bound on one keymap only (DL-17.4). */
+.cfg-chord--unbound {
+  color: var(--text-faint);
+}
+
+/* Recording: the live state role keeps the accent; nothing moves (DL-1.2). */
+.cfg-chord--listening {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* A chord claimed by two actions (DL-17.5). `--red` is error-only (DL-3.2),
+   and a shortcut that silently shadows another one is exactly that. */
+.cfg-row__desc--warn {
+  color: var(--red);
+}
+
+/* Reduced motion: kill every chrome transition by scope, not by an allowlist —
+   an allowlist silently misses each new class (DL-1.5). */
+@media (prefers-reduced-motion: reduce) {
+  /* By SCOPE, never by an allowlist of class names (DL-1.5, §9.3): a new
+     full-window screen adds its own scope here, not the classes inside it —
+     an allowlist silently misses the next class someone adds. */
+  .settings-screen,
+  .settings-screen *,
+  .usage-screen,
+  .usage-screen *,
+  .sessions-screen,
+  .sessions-screen *,
+  .tabbar *,
+  .wsbar *,
+  /* The agent status rail is its own root, not a child of `.wsbar` — its
+     scope has to be named here or none of its transitions turn off. Its
+     ANIMATIONS need no entry: they are declared inside a
+     `prefers-reduced-motion: no-preference` block and simply do not exist
+     here (DL-1.5, §9.3). */
+  .asr-rail,
+  .asr-rail *,
+  /* The docked column is its own root too, and its slide-over is exactly what
+     DL-1.5 means by "panels appear instantly": with no transition the panel
+     lands at its open transform on the frame it mounts. `dock-presence.ts`
+     still holds the mount for the slide's length on the way out, which is
+     invisible — the column is already off-stage by then. */
+  .dock-panel,
+  .dock-panel *,
+  .prompt-popover *,
+  .status * {
+    transition: none;
+  }
+}
+.load-error {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 32px;
+  margin: 6px 8px;
+  padding: 6px 8px;
+  color: var(--red);
+  background: color-mix(in srgb, var(--red) 6%, transparent);
+  border: 1px solid color-mix(in srgb, var(--red) 28%, transparent);
+  border-radius: var(--radius-tight);
+  font-family: var(--ui-font);
+  font-size: var(--type-meta);
+}
+
+.load-error__message {
+  min-width: 0;
+  flex: 1;
+}
+
+.load-error__retry {
+  flex-shrink: 0;
+  height: 24px;
+  padding: 0 8px;
+  color: var(--text-primary);
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius-control);
+  font: inherit;
+  cursor: pointer;
+  transition: background var(--duration) var(--ease);
+}
+
+.load-error__retry:hover,
+.load-error__retry:focus-visible {
+  outline: none;
+  background: var(--state-hover-bg);
+}
+
+/* ── .sbtn: the small ghost button (Back, Details) ────────────────────────
+   One 24px box for a text action that leaves its surface. The border is always
+   there, transparent, so a variant that adds a hairline never changes the height.
+   The side that carries the glyph gives back 2px of padding (`--lead` / `--trail`). */
+.sbtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 24px;
+  box-sizing: border-box;
+  padding: 0 8px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--text-muted);
+  font-family: var(--ui-font);
+  font-size: var(--type-meta);
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  /* DL-21.5: state changes ride the shared motion pair. */
+  transition:
+    background var(--duration) var(--ease),
+    color var(--duration) var(--ease);
+}
+
+.sbtn--lead {
+  padding-left: 6px;
+}
+
+.sbtn--trail {
+  padding-right: 6px;
+}
+
+.sbtn:hover,
+.sbtn:focus-visible {
+  outline: none;
+  background: var(--state-hover-bg);
+  color: var(--text-primary);
+}
+
+.sbtn:disabled {
+  opacity: 0.5;
+  cursor: default;
+  pointer-events: none;
+}

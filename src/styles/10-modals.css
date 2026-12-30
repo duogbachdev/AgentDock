@@ -1,0 +1,518 @@
+/* ---------- Modals (DL §29) ---------- */
+/* The one scrim every modal mounts on, owned by `src/ui/modal.tsx` (DL-29.1).
+   `backdrop-filter` is DL-1.3's one sanctioned exception (amended 2026-08-16,
+   scoped to this selector — DL-29.5): the wash dropped from 65% to 42% so the
+   stage still reads as being there, and the blur is what keeps terminal text
+   from competing with the panel through it. It exists only while a modal is
+   open, so the compositing layer is transient rather than a standing cost. */
+.modal-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: color-mix(in srgb, var(--bg) 42%, transparent);
+  /* 10px, chosen against a rendered terminal ground rather than picked: 6px
+     still let line rhythm read as text, and 14px erased the stage into a flat
+     wash, which is the thing the 42% figure exists to avoid. */
+  backdrop-filter: blur(10px);
+}
+/* The dialogs' buttons are 32px secondary buttons (CMP-1, CMP-2); the one
+   `.is-primary` in a dialog is its confirming action and the only filled
+   button. Focus paints as hover (CMP-11). */
+.preset-editor__tools button,
+.preset-editor__actions button,
+.save-preset__actions button,
+.create-entry__actions button,
+.usage-consent__actions button {
+  box-sizing: border-box;
+  height: 32px;
+  padding: 0 12px;
+  font: inherit;
+  font-size: var(--type-body);
+  border-radius: var(--radius-control);
+  border: 1px solid var(--control-frame);
+  background: none;
+  color: var(--text-primary);
+  cursor: pointer;
+  transition:
+    background var(--duration) var(--ease),
+    border-color var(--duration) var(--ease);
+}
+.preset-editor__tools button {
+  height: 28px;
+}
+.preset-editor__tools button:hover,
+.preset-editor__tools button:focus-visible,
+.preset-editor__actions button:hover,
+.preset-editor__actions button:focus-visible,
+.save-preset__actions button:hover,
+.save-preset__actions button:focus-visible,
+.create-entry__actions button:hover,
+.create-entry__actions button:focus-visible,
+.usage-consent__actions button:hover,
+.usage-consent__actions button:focus-visible {
+  outline: none;
+  border-color: var(--control-frame-hover);
+}
+.preset-editor__tools button:disabled,
+.preset-editor__actions button:disabled,
+.save-preset__actions button:disabled,
+.create-entry__actions button:disabled,
+.usage-consent__actions button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.preset-editor__actions button.is-primary,
+.save-preset__actions button.is-primary,
+.create-entry__actions button.is-primary,
+.usage-consent__actions button.is-primary {
+  background: var(--primary);
+  border-color: transparent;
+  color: var(--primary-foreground);
+}
+.preset-editor__actions button.is-primary:hover:not(:disabled),
+.preset-editor__actions button.is-primary:focus-visible:not(:disabled),
+.save-preset__actions button.is-primary:hover:not(:disabled),
+.save-preset__actions button.is-primary:focus-visible:not(:disabled),
+.create-entry__actions button.is-primary:hover:not(:disabled),
+.create-entry__actions button.is-primary:focus-visible:not(:disabled),
+.usage-consent__actions button.is-primary:hover:not(:disabled),
+.usage-consent__actions button.is-primary:focus-visible:not(:disabled) {
+  outline: none;
+  background: color-mix(in oklch, var(--primary) 92%, black);
+}
+.preset-editor__actions button.is-primary:active:not(:disabled),
+.save-preset__actions button.is-primary:active:not(:disabled),
+.create-entry__actions button.is-primary:active:not(:disabled),
+.usage-consent__actions button.is-primary:active:not(:disabled) {
+  background: color-mix(in oklch, var(--primary) 84%, black);
+}
+
+/* Text fields in dialogs: the secondary button's frame at button height, and the
+   one focus ring (CMP-8, CMP-9). */
+.preset-editor__name,
+.save-preset__row input,
+.save-preset__row select,
+.create-entry input {
+  box-sizing: border-box;
+  min-height: 32px;
+  padding: 6px 10px;
+  font: inherit;
+  font-size: var(--type-body);
+  background: var(--input-bg);
+  color: var(--text-primary);
+  border: 1px solid var(--control-frame);
+  border-radius: var(--radius-control);
+  outline: none;
+  transition:
+    border-color var(--duration) var(--ease),
+    box-shadow var(--duration) var(--ease);
+}
+.preset-editor__name:hover,
+.save-preset__row input:hover,
+.save-preset__row select:hover,
+.create-entry input:hover {
+  border-color: var(--control-frame-hover);
+}
+.preset-editor__name:focus-visible,
+.save-preset__row input:focus-visible,
+.save-preset__row select:focus-visible,
+.create-entry input:focus-visible {
+  border-color: var(--muted-foreground);
+  box-shadow: 0 0 0 3px color-mix(in oklch, var(--foreground) 14%, transparent);
+}
+.preset-editor {
+  display: flex;
+  flex-direction: column;
+  width: min(720px, 86vw);
+  height: min(520px, 82vh);
+  /* DL-29.6: the sidebar's chrome plane, the same ground the navigation column
+     and the docked panel stand on — not a step off `--bg`. See the note above
+     `.modal-scrim`. */
+  background: var(--sidebar-bg);
+  border: 1px solid var(--seam-raised);
+  border-radius: var(--radius-surface);
+  outline: none;
+  animation: rise-in 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+  overflow: hidden;
+}
+.preset-editor__toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+}
+.preset-editor__toolbar h1 {
+  font-size: 16px;
+  margin: 0;
+}
+.preset-editor__tools {
+  display: flex;
+  gap: 6px;
+}
+.preset-editor__stage {
+  flex: 1;
+  margin: 12px;
+  border-radius: var(--radius-control);
+  overflow: hidden;
+  background: var(--bg);
+}
+.preset-editor__stage > .mock-split,
+.preset-editor__stage > .mock-pane {
+  width: 100%;
+  height: 100%;
+}
+.mock-split {
+  display: flex;
+  width: 100%;
+  height: 100%;
+}
+.mock-split.is-column {
+  flex-direction: column;
+}
+.mock-branch {
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+}
+.mock-branch > * {
+  flex: 1;
+}
+.mock-divider {
+  position: relative;
+  flex: 0 0 1px;
+  background: var(--hair);
+  z-index: 1;
+}
+.mock-divider.is-row {
+  cursor: col-resize;
+}
+.mock-divider.is-column {
+  cursor: row-resize;
+}
+.mock-divider::after {
+  content: "";
+  position: absolute;
+  inset: -3px;
+}
+.mock-divider:hover {
+  background: var(--text-muted);
+}
+.mock-pane {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px;
+  background: var(--bg);
+  cursor: pointer;
+  min-width: 0;
+  min-height: 0;
+}
+.mock-pane.is-selected {
+  background: var(--tab-active-bg);
+}
+.mock-pane__cwd {
+  font-family: var(--ui-font);
+  font-size: var(--type-meta);
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.mock-pane__label {
+  font-size: var(--type-meta);
+  color: var(--text-faint);
+}
+.preset-editor__footer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+}
+.preset-editor__name {
+  flex: 0 0 220px;
+}
+.preset-editor__meta {
+  flex: 1;
+  font-size: var(--type-meta);
+  color: var(--text-faint);
+}
+.preset-editor__actions {
+  display: flex;
+  gap: 8px;
+}
+/* ---------- Save preset dialog ---------- */
+.save-preset {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 360px;
+  padding: 16px;
+  background: var(--sidebar-bg); /* DL-29.6 */
+  border: 1px solid var(--seam-raised);
+  border-radius: var(--radius-surface);
+  outline: none;
+  animation: rise-in 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.save-preset h1 {
+  font-size: 16px;
+  margin: 0;
+}
+.save-preset__row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: var(--type-body);
+}
+.save-preset__row span {
+  flex: 0 0 96px;
+  color: var(--text-muted);
+}
+.save-preset__row input,
+.save-preset__row select {
+  flex: 1;
+}
+.save-preset__toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--type-body);
+  color: var(--text-muted);
+}
+.save-preset__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+/* ---------- New file / new folder (DL-19.5, amended 2026-08-25) ---------- */
+/* A dialog the user PRESSED a control to open may use the shared shell. The
+   panel is `--sidebar-bg` like every other modal (DL-29.6); the box follows
+   `.save-preset` above verbatim, narrower because it holds one field. */
+.create-entry {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 320px;
+  padding: 16px;
+  background: var(--sidebar-bg); /* DL-29.6 */
+  border: 1px solid var(--seam-raised);
+  border-radius: var(--radius-surface);
+  outline: none;
+  animation: rise-in 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.create-entry h1 {
+  margin: 0;
+  font-size: 16px;
+}
+.create-entry__destination {
+  margin: 0;
+  color: var(--text-faint);
+  font-size: var(--type-meta);
+}
+
+/* DL-3.2: a refusal is red. This is the field's own reason, not the panel's
+   status line — that one lives under the dock's header and reports what main
+   answered. */
+.create-entry__reason {
+  margin: 0;
+  color: var(--red);
+  font-size: var(--type-meta);
+}
+.create-entry__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+/* ---------- Usage consent (DL-29.9, the decision modal) ---------- */
+/* The one modal whose shell exits are withdrawn: no ✕, no Escape, no scrim
+   dismissal — every way out persists a consent answer (owner-decided
+   2026-08-22, replacing the DL §30 consent row). Sized to its two sentences:
+   a consent dialog that fills the window reads as an ultimatum. */
+.usage-consent {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: min(420px, 86vw);
+  padding: 24px;
+  /* DL-29.6: the chrome plane, like every panel on this scrim. */
+  background: var(--sidebar-bg);
+  border: 1px solid var(--seam-raised);
+  border-radius: var(--radius-surface);
+  outline: none;
+  animation: rise-in 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.usage-consent__title {
+  margin: 0;
+  font-size: 16px;
+}
+.usage-consent__message {
+  margin: 0;
+  font-size: var(--type-body);
+  color: var(--text-muted);
+}
+.usage-consent__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 6px;
+}
+/* "What Deck sends →" / "Read the full privacy notice →": a link, not a
+   decision — plain ink, no frame. Shared with Settings → Privacy, which is
+   why the class is feature-named rather than panel-named. */
+.usage-link {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: var(--type-meta);
+  cursor: pointer;
+}
+
+.usage-link:hover,
+.usage-link:focus-visible {
+  outline: none;
+  color: var(--text-primary);
+}
+
+/* ---------- Agent quick picker ---------- */
+.agent-quick-picker {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: min(420px, 90vw);
+  padding: 16px;
+  background: var(--sidebar-bg); /* DL-29.6 */
+  border: 1px solid var(--seam-raised);
+  border-radius: var(--radius-surface);
+  outline: none;
+  animation: rise-in 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.agent-quick-picker h1 {
+  font-size: 16px;
+  margin: 0;
+}
+.agent-quick-picker__hint {
+  margin: -6px 0 0;
+  font-size: var(--type-body);
+  color: var(--text-muted);
+}
+/* DL-29.7: a COLUMN of rows, not the open board's wrapped grid. Each row is
+   read against the one destination stated above it, and a wrapped grid makes
+   the reading order of that pairing ambiguous. Scoped to this panel on
+   purpose — the open board keeps its grid, where the chips are a value being
+   set rather than a list of things to launch. */
+.agent-quick-picker .agents {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+}
+.agent-quick-picker .achip {
+  justify-content: flex-start;
+}
+/* The destination row spans the panel's own padding rather than settings'
+   4px inset, so its hover wash lines up with the agent rows below it. */
+.agent-quick-picker .cfg-row {
+  margin: 0;
+}
+/* `.cfg-btn__text`'s 130px cap is sized for the settings panel's narrow value
+   column. Here the row's key is one word inside a 420px panel, and the half
+   that a 130px cap eats is the BRANCH — the part of `folder · branch` this
+   row exists to show (DL-29.7). */
+.agent-quick-picker .cfg-btn__text {
+  max-width: 240px;
+}
+
+/* DL-29.8: the key line. One quiet row under the choices, stating the keys
+   the panel answers — the chips stopped wearing their digits on 2026-08-16 and
+   nothing said them afterwards. `--text-faint` because DL-3.4 puts keyboard
+   hints there, and `--type-meta` so the line never competes with a row. */
+.agent-quick-picker__keys {
+  margin: 2px 0 0;
+  font-size: var(--type-meta);
+  color: var(--text-faint);
+}
+.agent-quick-picker__keys kbd {
+  font: inherit;
+  color: var(--text-muted);
+}
+
+/* DL-17.3's readout, as a class: a value that cannot be pressed has no border
+   — a border is what promises "you can press this" everywhere else. Used
+   where a §5 row states a value the surface did not offer a choice about
+   (one worktree is not a choice). */
+.cfg-readout {
+  font-size: var(--type-body);
+  color: var(--text-faint);
+}
+
+.persist-error-bar {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 25;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 12px;
+  background: var(--chrome-1);
+  border: 1px solid var(--red);
+  border-radius: var(--radius-surface);
+  font-size: var(--type-meta);
+  color: var(--text-primary);
+  animation: rise-in 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.workspace-drop-hint {
+  position: fixed;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 40;
+  box-sizing: border-box;
+  max-width: calc(100% - 32px);
+  padding: 12px 16px;
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-surface);
+  background: var(--chrome-1);
+  color: var(--text-primary);
+  font-size: var(--type-body);
+  pointer-events: none;
+}
+
+.settings-load-alert {
+  position: absolute;
+  top: calc(var(--frame-h) + 10px);
+  left: 50%;
+  z-index: 31;
+  width: min(520px, calc(100% - 32px));
+  transform: translateX(-50%);
+}
+
+.settings-load-alert .load-error {
+  margin: 0;
+  background: var(--chrome-1);
+}
+.persist-error-bar button {
+  height: 24px;
+  padding: 0 8px;
+  font: inherit;
+  font-size: var(--type-meta);
+  border-radius: var(--radius-control);
+  border: 0;
+  background: none;
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: background var(--duration) var(--ease);
+}
+.persist-error-bar button:hover,
+.persist-error-bar button:focus-visible {
+  outline: none;
+  background: var(--state-hover-bg);
+}

@@ -1,0 +1,764 @@
+/* Task launcher (DL §32), promoted from the owner-approved Gallery treatment.
+   Specimen-only stage, terminal and gx-* selectors deliberately stay in the
+   Gallery sheet; this file owns only DOM that ships in the renderer. */
+
+.nt-board {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  overflow-y: auto;
+  background:
+    radial-gradient(
+      circle at 50% -18%,
+      color-mix(in srgb, var(--tone) 7%, transparent),
+      transparent 38%
+    ),
+    var(--bg);
+  color: var(--text-primary);
+}
+
+.nt-board__content {
+  width: min(680px, calc(100% - 48px));
+  margin: 0 auto;
+  padding: clamp(42px, 8vh, 76px) 0 24px;
+}
+
+.nt-board__content--subview {
+  width: min(560px, calc(100% - 48px));
+}
+
+.nt-board__content--subview .nt-create-workspace {
+  overflow: hidden;
+  border: 1px solid var(--seam-raised);
+  border-radius: var(--radius-surface);
+  background: var(--sidebar-bg);
+}
+
+.nt-board__head {
+  margin: 0 0 24px;
+}
+
+/* The previous session's offer: one raised row above the composer, quieter
+   than it (DL-32.1) — no accent fill, the reopen is a secondary action. */
+.nt-last-session {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 24px;
+  padding: 6px 6px 6px 12px;
+  border: 1px solid var(--seam-raised);
+  border-radius: var(--radius-surface);
+  background: var(--sidebar-bg);
+  color: var(--text-muted);
+  animation: nt-composer-enter 180ms var(--ease) both;
+}
+
+.nt-last-session__text {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.nt-last-session__title {
+  flex: none;
+  color: var(--text-primary);
+  font: 560 var(--type-body)/1.3 var(--ui-font);
+}
+
+.nt-last-session__meta {
+  overflow: hidden;
+  color: var(--text-faint);
+  font: 450 var(--type-meta)/1.3 var(--ui-font);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.nt-last-session__reopen {
+  color: var(--text-primary);
+}
+
+.nt-board__head > span {
+  color: var(--text-faint);
+  font: 560 var(--type-meta) / 1 var(--ui-font);
+}
+
+.nt-board__head h2 {
+  margin: 8px 0;
+  color: var(--text-primary);
+  font: 650 16px/1.2 var(--ui-font);
+}
+
+.nt-board__head p {
+  max-width: 58ch;
+  margin: 0;
+  color: var(--text-muted);
+  font: 400 var(--type-body) / 1.55 var(--ui-font);
+}
+
+.nt-composer {
+  overflow: hidden;
+  border: 1px solid var(--seam-raised);
+  border-radius: var(--radius-surface);
+  background: var(--sidebar-bg);
+  animation: nt-composer-enter 180ms var(--ease) both;
+}
+
+.nt-composer__prompt-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 16px 0;
+}
+
+.nt-composer__prompt-head label {
+  color: var(--text-faint);
+  font: 540 var(--type-meta) / 1.2 var(--ui-font);
+}
+
+.nt-composer__textarea {
+  display: block;
+  width: 100%;
+  min-height: 112px;
+  box-sizing: border-box;
+  resize: none;
+  padding: 12px 16px 16px;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--text-primary);
+  font: 430 var(--type-body)/1.55 var(--ui-font);
+}
+
+.nt-composer__textarea::selection {
+  background: color-mix(in srgb, var(--accent) 32%, transparent);
+}
+
+.nt-composer:has(.nt-composer__textarea:focus) {
+  border-color: var(--muted-foreground);
+  box-shadow: 0 0 0 3px color-mix(in oklch, var(--foreground) 14%, transparent);
+}
+
+.nt-composer__prompt-collapsed {
+  width: calc(100% - 24px);
+  min-height: 40px;
+  margin: 8px 12px 12px;
+  border: 1px dashed var(--control-frame);
+  border-radius: 6px;
+  background: var(--input-bg);
+  color: var(--text-muted);
+  font: 430 var(--type-body) / 1.4 var(--ui-font);
+  cursor: text;
+  transition:
+    background var(--duration) var(--ease),
+    border-color var(--duration) var(--ease);
+}
+
+.nt-composer__prompt-collapsed:is(:hover, :focus-visible) {
+  outline: none;
+  border-color: var(--control-frame-hover);
+  background: var(--muted);
+}
+
+.nt-composer__context {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 40px;
+  padding: 4px 8px;
+  background: color-mix(in srgb, var(--bg) 28%, transparent);
+}
+
+.nt-context-control {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  height: 28px;
+  box-sizing: border-box;
+  padding: 0 6px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-control);
+  color: var(--text-muted);
+  transition: background var(--duration) var(--ease);
+}
+
+.nt-context-control:hover,
+.nt-context-control:focus-within {
+  background: var(--muted);
+}
+
+.nt-context-control--workspace {
+  flex: 0 1 158px;
+  max-width: 158px;
+}
+
+/* Wide enough to PRINT the name, which is what DL-32.2 asks of it. At a pinned
+   104px the copy slot measured 48px against the 69px "Claude Code" needs and
+   the 91px of the resting "Choose an agent" — so the control that names the
+   agent showed "Choos…". The basis is `auto` rather than a second pinned
+   number: the control then asks for what its own label needs and gives the
+   room back once an agent is chosen (measured at 680px: 147px empty, 125px on
+   "Claude Code", nothing clipped, the row still not overflowing). The cap is
+   what keeps a long custom label from pushing the workspace out. */
+.nt-context-control--agent {
+  flex: 0 1 auto;
+  max-width: 148px;
+}
+
+.nt-context-control__copy {
+  min-width: 0;
+}
+
+.nt-context-control__copy strong {
+  display: block;
+  overflow: hidden;
+  color: var(--text-primary);
+  font: 550 var(--type-meta) / 1 var(--ui-font);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.nt-context-control select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.nt-runtime-control {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+}
+
+.nt-runtime-select {
+  position: relative;
+  display: flex;
+  width: 164px;
+  height: 28px;
+  min-width: 0;
+  box-sizing: border-box;
+  align-items: center;
+  border: 1px solid var(--control-frame);
+  border-radius: var(--radius-control);
+  background: var(--input-bg);
+  transition:
+    border-color var(--duration) var(--ease),
+    background var(--duration) var(--ease);
+}
+
+.nt-runtime-select:hover,
+.nt-runtime-select:focus-within {
+  border-color: var(--control-frame-hover);
+  background: var(--muted);
+}
+
+.nt-runtime-select select {
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  appearance: none;
+  padding: 0 24px 0 8px;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--text-primary);
+  font: 520 var(--type-micro) / 1 var(--ui-font);
+  cursor: pointer;
+}
+
+.nt-runtime-select > svg {
+  position: absolute;
+  right: 6px;
+  color: var(--text-faint);
+  pointer-events: none;
+}
+
+.nt-agent-mark {
+  display: grid;
+  width: 20px;
+  height: 20px;
+  flex: 0 0 20px;
+  box-sizing: border-box;
+  place-items: center;
+  border: 1px solid var(--hair);
+  border-radius: var(--radius-tight);
+  background: var(--bg);
+  color: var(--text-muted);
+  font: 620 var(--type-micro) / 1 var(--ui-font);
+}
+
+.nt-agent-mark--empty {
+  opacity: 0.55;
+}
+
+img.nt-agent-mark {
+  padding: 3px;
+  object-fit: contain;
+}
+
+.nt-composer__actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+}
+
+.nt-composer__context .nt-primary-action {
+  height: 32px;
+  padding: 0 12px;
+  border-radius: var(--radius-control);
+}
+
+.nt-composer__context .nt-secondary-action {
+  height: 32px;
+  padding: 0 12px;
+  border-radius: var(--radius-control);
+}
+
+.nt-primary-action,
+.nt-secondary-action,
+.nt-icon-action,
+.nt-text-action {
+  border: 0;
+  font-family: var(--ui-font);
+  cursor: pointer;
+}
+
+/* The composer's start button is the screen's one filled button (CMP-3). */
+.nt-primary-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 6px;
+  background: var(--primary);
+  color: var(--primary-foreground);
+  font-size: var(--type-body);
+  font-weight: 650;
+  transition: background var(--duration) var(--ease);
+}
+
+.nt-primary-action:is(:hover, :focus-visible):not(:disabled) {
+  outline: none;
+  background: color-mix(in oklch, var(--primary) 92%, black);
+}
+
+.nt-primary-action:active:not(:disabled) {
+  background: color-mix(in oklch, var(--primary) 84%, black);
+}
+
+.nt-primary-action:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+
+.nt-text-action {
+  background: transparent;
+  color: var(--text-muted);
+  font-size: var(--type-meta);
+}
+
+.nt-secondary-action {
+  height: 36px;
+  padding: 0 14px;
+  border: 1px solid var(--control-frame);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--foreground);
+  font-size: var(--type-body);
+  transition:
+    background var(--duration) var(--ease),
+    border-color var(--duration) var(--ease);
+}
+
+.nt-secondary-action:is(:hover, :focus-visible):not(:disabled) {
+  outline: none;
+  border-color: var(--control-frame-hover);
+  background: var(--muted);
+}
+
+.nt-secondary-action:active:not(:disabled) {
+  background: color-mix(in oklch, var(--muted) 90%, var(--foreground));
+}
+
+.nt-secondary-action:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+
+.nt-text-action:is(:hover, :focus-visible) {
+  outline: none;
+  color: var(--text-primary);
+  background: var(--state-hover-bg);
+}
+
+.nt-icon-action {
+  display: grid;
+  width: 28px;
+  height: 28px;
+  flex: 0 0 28px;
+  place-items: center;
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--text-muted);
+  transition: background var(--duration) var(--ease);
+}
+
+.nt-icon-action:is(:hover, :focus-visible) {
+  outline: none;
+  background: var(--muted);
+  color: var(--text-primary);
+}
+
+.nt-board__shortcuts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 12px 2px 0;
+}
+
+.nt-board__shortcuts button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--text-faint);
+  font: 450 var(--type-meta) / 1 var(--ui-font);
+  cursor: pointer;
+  transition: background var(--duration) var(--ease);
+}
+
+.nt-board__shortcuts button:is(:hover, :focus-visible) {
+  outline: none;
+  background: var(--muted);
+  color: var(--text-primary);
+}
+
+.nt-composer__notice {
+  margin: 0;
+  padding: 8px 16px;
+  color: var(--red);
+  font: 500 var(--type-meta) / 1.4 var(--ui-font);
+}
+
+.nt-composer__notice--status {
+  color: var(--text-muted);
+}
+
+.nt-composer__notice .nt-text-action {
+  margin-left: 5px;
+}
+
+.nt-composer__recovery {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  background: color-mix(in srgb, var(--bg) 18%, transparent);
+}
+
+.nt-composer__recovery button {
+  height: 24px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: var(--muted);
+  color: var(--text-muted);
+  font: 520 var(--type-micro) / 1 var(--ui-font);
+  cursor: pointer;
+  transition: background var(--duration) var(--ease);
+}
+
+.nt-composer__recovery button:is(:hover, :focus-visible):not(:disabled) {
+  outline: none;
+  background: color-mix(in oklch, var(--muted) 90%, var(--foreground));
+  color: var(--text-primary);
+}
+
+.nt-composer__recovery button:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+
+.nt-quick-launch {
+  position: absolute;
+  z-index: 110;
+  top: 8px;
+  right: 8px;
+  width: min(430px, calc(100% - 16px));
+  overflow: hidden;
+  border: 1px solid var(--seam-raised);
+  border-radius: var(--radius-surface);
+  background: var(--sidebar-bg);
+  color: var(--text-primary);
+  animation: nt-quick-enter 170ms var(--ease) both;
+}
+
+.stage--strip .nt-quick-launch {
+  top: calc(var(--frame-h) + 8px);
+}
+
+.nt-quick-launch__head {
+  display: flex;
+  min-height: 48px;
+  align-items: center;
+  gap: 8px;
+  padding: 0 8px 0 16px;
+  background: color-mix(in srgb, var(--bg) 28%, transparent);
+}
+
+.nt-quick-launch__head > div {
+  min-width: 0;
+}
+
+.nt-quick-launch__head span,
+.nt-quick-launch__head strong {
+  display: block;
+}
+
+.nt-quick-launch__head span {
+  margin-bottom: 4px;
+  color: var(--text-faint);
+  font: 500 var(--type-micro) / 1 var(--ui-font);
+}
+
+.nt-quick-launch__head strong {
+  font: 620 var(--type-body) / 1 var(--ui-font);
+}
+
+.nt-quick-launch__head > .nt-icon-action:last-child {
+  margin-left: auto;
+}
+
+.nt-quick-launch .nt-composer {
+  border: 0;
+  border-radius: 0;
+  animation: none;
+}
+
+.nt-quick-launch .nt-composer__prompt-head {
+  padding-top: 12px;
+}
+
+/* The popover clips a ring drawn outside, so the ring is drawn inside it. */
+.nt-quick-launch .nt-composer:has(.nt-composer__textarea:focus) {
+  box-shadow: inset 0 0 0 3px color-mix(in oklch, var(--foreground) 14%, transparent);
+}
+
+.nt-quick-launch .nt-composer__textarea {
+  min-height: 76px;
+  font-size: var(--type-body);
+}
+
+.nt-quick-launch .nt-composer__context {
+  flex-wrap: wrap;
+}
+
+.nt-quick-launch .nt-context-control--workspace {
+  flex: 1 1 155px;
+  max-width: none;
+}
+
+.nt-quick-launch .nt-context-control--agent {
+  flex: 0 1 105px;
+}
+
+.nt-quick-launch .nt-composer__actions {
+  flex: 0 0 auto;
+  justify-content: flex-end;
+  padding-top: 1px;
+}
+
+.nt-quick-launch__foot {
+  display: flex;
+  min-height: 36px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  background: color-mix(in srgb, var(--bg) 28%, transparent);
+  color: var(--text-faint);
+  font: 450 var(--type-micro) / 1 var(--ui-font);
+}
+
+.nt-quick-launch__foot button {
+  border: 0;
+  background: transparent;
+  color: var(--text-muted);
+  font: inherit;
+  cursor: pointer;
+}
+
+.nt-quick-launch__foot button:is(:hover, :focus-visible) {
+  outline: none;
+  color: var(--text-primary);
+}
+
+.nt-quick-launch__foot kbd {
+  font: inherit;
+}
+
+.nt-create-workspace__body {
+  display: grid;
+  gap: 16px;
+  padding: 16px;
+}
+
+.nt-create-workspace__body label > span {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--text-faint);
+  font: 520 var(--type-meta) / 1 var(--ui-font);
+}
+
+.nt-create-workspace__folder,
+.nt-create-workspace__body input {
+  width: 100%;
+  min-height: 40px;
+  box-sizing: border-box;
+  border: 1px solid var(--control-frame);
+  border-radius: 6px;
+  background: var(--input-bg);
+  color: var(--text-primary);
+  font: 450 var(--type-body) / 1 var(--ui-font);
+}
+
+.nt-create-workspace__folder {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 10px;
+}
+
+.nt-create-workspace__folder span {
+  color: var(--text-faint);
+}
+
+.nt-create-workspace__folder [data-parent-path] {
+  min-width: 0;
+  margin-left: 0;
+  overflow: hidden;
+  color: var(--text-muted);
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.nt-create-workspace__folder span:last-child {
+  flex: 0 0 auto;
+  margin-left: auto;
+}
+
+.nt-create-workspace__body input {
+  padding: 0 12px;
+  outline: 0;
+}
+
+.nt-create-workspace__body input:focus {
+  border-color: var(--muted-foreground);
+  box-shadow: 0 0 0 3px color-mix(in oklch, var(--foreground) 14%, transparent);
+}
+
+.nt-create-workspace__body p {
+  margin: -4px 0 0;
+  color: var(--text-faint);
+  font: 430 var(--type-meta) / 1.5 var(--ui-font);
+}
+
+.nt-create-workspace__foot {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 8px 16px;
+  background: color-mix(in srgb, var(--bg) 28%, transparent);
+}
+
+.nt-quick-launch--subview .board-worktree {
+  max-height: min(620px, calc(100vh - 20px));
+}
+
+.stage--strip .nt-quick-launch--subview .board-worktree {
+  max-height: min(620px, calc(100vh - var(--frame-h) - 20px));
+}
+
+.nt-quick-launch--subview .board-worktree__scroll {
+  padding: 16px 16px 12px;
+}
+
+.nt-quick-launch--subview .wshead__title {
+  font-size: var(--type-title);
+}
+
+.nt-quick-launch--subview .wtf__field {
+  margin-top: 12px;
+}
+
+@keyframes nt-composer-enter {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+}
+
+@keyframes nt-quick-enter {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.99);
+  }
+}
+
+@media (max-width: 720px) {
+  .nt-board__content {
+    width: min(430px, calc(100% - 32px));
+    padding-top: 24px;
+  }
+
+  .nt-board__head p,
+  .nt-board__shortcuts {
+    display: none;
+  }
+
+  .nt-composer__context {
+    flex-wrap: wrap;
+  }
+
+  .nt-context-control {
+    max-width: none;
+  }
+
+  .nt-context-control--workspace {
+    flex: 1 1 150px;
+  }
+
+  .nt-context-control--agent {
+    flex: 0 1 100px;
+  }
+
+  .nt-composer__actions {
+    justify-content: flex-end;
+  }
+
+  .nt-composer__recovery {
+    align-items: stretch;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nt-composer,
+  .nt-quick-launch {
+    animation: none;
+  }
+}

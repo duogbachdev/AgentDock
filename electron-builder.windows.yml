@@ -1,0 +1,37 @@
+# Local Windows builds only. Keep the upstream release pipeline separate.
+extends: ./electron-builder.yml
+appId: local.agentdock.terminal
+productName: AgentDock
+extraMetadata:
+  main: dist-electron/electron/main.cjs
+  productName: AgentDock
+directories:
+  output: dist-electron-app
+electronDist: node_modules/electron/dist
+# The locked node-pty ships its Windows x64 N-API binaries and ConPTY.
+npmRebuild: false
+publish: null
+files:
+  - dist/**
+  - dist-electron/electron/**/*.cjs
+  - dist-electron/src/**/*.cjs
+  - dist-electron/electron/vendor/**
+  - package.json
+  - "!dist-electron/electron/crash-reporting/**"
+  - "!dist-electron/electron/telemetry/**"
+  - "!node_modules/@sentry/**"
+  - "!node_modules/electron-updater/**"
+extraResources:
+  - from: LICENSE
+    to: LICENSE-AgentDock.txt
+win:
+  executableName: AgentDock
+  icon: build/icon.ico
+  target:
+    - target: nsis
+      arch: [x64]
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  artifactName: AgentDock-${version}-win-x64-setup.${ext}

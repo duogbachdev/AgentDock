@@ -1,0 +1,141 @@
+/* ── Rail foot: the tools row (src/ui/sidebar-actions.tsx) ──────────────────
+   DL §28. Pinned under the scrolling workspace list, above the usage summary,
+   which closes the rail. Icons, not rows: the rail's own rows carry a task
+   label and a status line, so the foot reads as chrome beside them (DL-28.2,
+   amended 2026-10-07). No hairline above it (CMP-14): the list's end and the
+   foot separate by spacing. ── */
+.sidebar-actions {
+  flex: 0 0 auto;
+  padding: 6px 0 0;
+}
+
+/* The positioning context for the Prompt Board popover, which opens from the
+   row rather than from a toolbar slot in this layout. */
+.sidebar-actions__slot {
+  position: relative;
+}
+
+.sidebar-actions__tools {
+  display: flex;
+  gap: 2px;
+}
+
+/* `.iconbtn` supplies the surface and DL-21.2's hover wash; this only sizes
+   it to the 28px icon box (CMP-7) so six of them read as a row, not a clump.
+   DL-21.8: there is no active rule, ever. */
+.sidebar-actions__tool {
+  width: 28px;
+  height: 28px;
+}
+
+/* DL-28.6: in the avatar column the six icons are one `Tools` button, centred
+   under the avatars. */
+.sidebar-actions--collapsed {
+  align-self: stretch;
+  display: flex;
+  justify-content: center;
+}
+
+/* The usage summary keeps its own gap for the days it closed the rail alone;
+   behind the tools row (also inside the project rail's slot,
+   `project-rail-footer.tsx`) the row's padding is the gap. */
+.sidebar-actions + .agent-usage-summary,
+.sidebar-actions__slot > .agent-usage-summary {
+  margin-top: 0;
+}
+
+/* This layout's Prompt Board opens from the rail's bottom-left corner, so it
+   flies UP and to the RIGHT instead of down-and-left off a toolbar button.
+   Same surface, same 320px, same §13 treatment — only the direction differs. */
+.sidebar-actions__slot .prompt-popover {
+  top: auto;
+  right: auto;
+  bottom: calc(100% + 6px);
+  left: 0;
+}
+
+/* The bottom status row is a setting (`showStatusBar`, off by default since
+   2026-08-16). Zeroing the token rather than the row keeps the grid's three
+   rows in one place: `.window` still reads `--status-h`, and there is exactly
+   one number to change. */
+.window--no-status {
+  --status-h: 0px;
+}
+
+/* Agent usage: one compact badge row (DL-33.1), quiet token-based controls (DL-4/21). */
+.agent-usage-summary {
+  box-sizing: border-box;
+  flex: 0 0 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  margin-top: 8px;
+  padding-top: 6px;
+  font-family: var(--ui-font);
+}
+
+.agent-usage-summary__rows {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  overflow-y: hidden;
+  overflow-x: auto;
+  overscroll-behavior: contain;
+  list-style: none;
+}
+
+.agent-usage-summary__rows > li {
+  flex: none;
+}
+
+/* DL-33.1 (amended 2026-10-07, mock D's `.usage`): one micro line of faint text — no badge, no
+   logo — so the foot reads as chrome under the tools row. A quiet 24px chip (CMP-5): no
+   fill until hover; the padding keeps the text where the row's old inset put it. */
+.agent-usage-summary__agent {
+  box-sizing: border-box;
+  display: block;
+  min-width: 0;
+  height: 24px;
+  padding: 0 6px;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: none;
+  color: var(--text-faint);
+  font: inherit;
+  font-size: var(--type-micro);
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+  line-height: 24px;
+  transition:
+    background var(--duration) var(--ease),
+    color var(--duration) var(--ease);
+}
+
+.agent-usage-summary__agent:hover,
+.agent-usage-summary button:focus-visible,
+.agent-usage-summary__rows:focus-visible {
+  outline: none;
+  background: var(--muted);
+  color: var(--text-muted);
+}
+
+.agent-usage-summary__limit {
+  color: var(--text-muted);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+[data-sidebar-collapsed="true"] .agent-usage-summary {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .agent-usage-summary__agent {
+    transition: none;
+  }
+}
