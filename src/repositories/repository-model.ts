@@ -120,6 +120,17 @@ function agentsForTabs(tabs: readonly RailTab[]): readonly PaneAgent[] {
   return [...new Set(tabs.flatMap((tab) => tab.agents))];
 }
 
+// Git writes drive paths with forward slashes, while the Windows folder dialog uses backslashes.
+// Compare normalized keys but return Git's original path to the worktree map.
+function checkoutKey(value: string) {
+  if (!/^(?:[a-z]:[\\/]|\\\\)/i.test(value)) return value;
+  return value
+    .replaceAll("\\", "/")
+    .replace(/^\/\/\?\//, "")
+    .replace(/\/+$/, "")
+    .toLowerCase();
+}
+
 /**
  * The worktree a workspace path belongs to.
  *
@@ -129,16 +140,17 @@ function agentsForTabs(tabs: readonly RailTab[]): readonly PaneAgent[] {
  * `/repo-two` to `/repo`, so the boundary has to be a separator or the end.
  */
 export function worktreeForPath(paths: readonly string[], workspacePath: string): string | null {
+  const workspace = checkoutKey(workspacePath);
   let best: string | null = null;
+  let longest = -1;
   for (const candidate of paths) {
+    const root = checkoutKey(candidate);
     if (
-      workspacePath === candidate ||
-      workspacePath.startsWith(`${candidate}/`) ||
-      workspacePath.startsWith(`${candidate}\\`)
+      (workspace === root || workspace.startsWith(root.endsWith("/") ? root : root + "/")) &&
+      root.length > longest
     ) {
-      if (best === null || candidate.length > best.length) {
-        best = candidate;
-      }
+      best = candidate;
+      longest = root.length;
     }
   }
   return best;
@@ -166,7 +178,7 @@ export function groupCoversHistoryPath(
   if (owner === null) {
     return false;
   }
-  if (owner === path) {
+  if (checkoutKey(owner) === checkoutKey(path)) {
     return true;
   }
   if (group.kind !== "repository") {

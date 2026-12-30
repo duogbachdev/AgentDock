@@ -94,6 +94,7 @@ export const TRANSFER_FALLBACK_ROWS = 24;
 
 /** Optional transaction boundary for the transient agent launcher. */
 export interface PaneCreationOptions {
+  readonly resumeProfile?: string;
   readonly focus?: boolean;
   readonly canCommit?: () => boolean;
   readonly cwd?: string;

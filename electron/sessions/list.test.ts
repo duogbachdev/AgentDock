@@ -2,7 +2,7 @@ import { mkdirSync, mkdtempSync, rmSync, utimesSync, writeFileSync } from "node:
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { clearSessionsCache, listSessions } from "./list";
+import { codexHistoryPage, clearSessionsCache, listSessions } from "./list";
 import { CLAUDE_RESTORE_SCAN, readClaudeRecord } from "../resume/claude";
 import type { FileCandidate } from "../resume/head";
 import { CLAUDE_DIR, CLAUDE_PROJECTS_DIR, TRANSCRIPT_EXTENSION } from "../usage/model";
@@ -116,6 +116,46 @@ describe("listSessions", () => {
     claudeSession(home, "a", "/work", "one", T0);
     await listSessions(home, 500, readers);
     expect(reads).toBe(2);
+  });
+
+  it("finds Codex sessions across account boundaries without changing the folder rule", async () => {
+    const { connectDirectories, historyHome, accountHome } =
+      await import("../agent-limits/profile-directories");
+    const id = "aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee";
+    const root = path.join(home, "profiles");
+    const saved = process.env.CODEX_HOME;
+    process.env.CODEX_HOME = path.join(home, "system");
+    try {
+      connectDirectories(root, () => ({
+        profiles: [{ name: "Work", color: "blue", id }],
+        assignments: [{ folder: home, id }],
+      }));
+      for (const [label, dir] of [
+        ["system", process.env.CODEX_HOME],
+        [id, historyHome(id)!],
+      ]) {
+        const sessions = path.join(dir, "sessions");
+        mkdirSync(sessions, { recursive: true });
+        writeFileSync(
+          path.join(sessions, "rollout-example.jsonl"),
+          JSON.stringify({
+            type: "session_meta",
+            payload: { cwd: home, id: label, source: "cli" },
+          }) + "\n",
+        );
+      }
+      const page = await codexHistoryPage(home, 0);
+      expect(page.entries).toHaveLength(2);
+      for (const row of page.entries) expect(row.codexProfile?.id).toBe(row.sessionId);
+      expect(historyHome("system")).toBeUndefined();
+      expect(accountHome(home)).toBe(path.join(root, id));
+      expect(() => historyHome("../unknown")).toThrow("Codex profile unavailable.");
+      await expect(codexHistoryPage(home, -1)).rejects.toThrow("Invalid history offset");
+    } finally {
+      connectDirectories("", () => ({ profiles: [], assignments: [] }));
+      if (saved === undefined) delete process.env.CODEX_HOME;
+      else process.env.CODEX_HOME = saved;
+    }
   });
 
   it("answers an empty snapshot when no state directory exists", async () => {

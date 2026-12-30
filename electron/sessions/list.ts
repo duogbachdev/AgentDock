@@ -13,6 +13,7 @@
  * cache persists working directories since 2026-10-14 (owner decision), but
  * never titles or any other conversation text.
  */
+import { historyProfiles } from "../agent-limits/profile-directories";
 import { CLAUDE_RESTORE_SCAN, listClaudeFiles, readClaudeRecord } from "../resume/claude";
 import { CODEX_RESTORE_SCAN, listCodexFiles, readCodexRecord } from "../resume/codex";
 import { fileCacheKey, type FileCandidate, type SessionRecord } from "../resume/head";
@@ -28,6 +29,8 @@ import {
 const CLAUDE_HISTORY_SCAN = { ...CLAUDE_RESTORE_SCAN, withTitle: true };
 const CODEX_HISTORY_SCAN = {
   ...CODEX_RESTORE_SCAN,
+  // Newer CLIs can put lengthy project instructions before the first user message.
+  headBytes: 256 * 1024,
   withTitle: true,
   // Archived means the user put it away (spec §1.3).
   includeArchived: false,
@@ -114,6 +117,7 @@ async function collect(
   limit: number,
   read: (file: FileCandidate) => SessionRecord | null,
   into: SessionEntry[],
+  profileFor?: ReturnType<typeof historyProfiles>,
 ): Promise<void> {
   let sinceBreath = 0;
   for (const file of files.slice(0, limit)) {
@@ -135,7 +139,7 @@ async function collect(
     }
     const entry = toEntry(agent, record);
     if (entry !== null) {
-      into.push(entry);
+      into.push(profileFor ? { ...entry, codexProfile: profileFor(entry.sourcePath) } : entry);
     }
   }
 }
@@ -165,7 +169,7 @@ export async function listSessions(
 
   const entries: SessionEntry[] = [];
   await collect("claude", claudeFiles, capped, readers.claude, entries);
-  await collect("codex", codexFiles, capped, readers.codex, entries);
+  await collect("codex", codexFiles, capped, readers.codex, entries, historyProfiles(home));
   entries.sort((left, right) => right.lastActivityMs - left.lastActivityMs);
 
   return {
@@ -174,4 +178,33 @@ export async function listSessions(
     totals: { claude: claudeFiles.length, codex: codexFiles.length },
     limit: capped,
   };
+}
+
+// One stable listing per picker. Do not re-stat the entire tree on every page.
+const pickers = new WeakMap<object, readonly FileCandidate[]>();
+/** A bounded page for the explicit picker. Offset counts files, including skipped exec runs. */
+export async function codexHistoryPage(
+  home: string,
+  offset: unknown,
+  owner?: object,
+): Promise<SessionsSnapshot> {
+  if (typeof offset !== "number" || !Number.isSafeInteger(offset) || offset < 0)
+    throw Error("Invalid history offset");
+  const files =
+    (owner && offset > 0 ? pickers.get(owner) : undefined) ?? listCodexFiles(home, false);
+  const entries: SessionEntry[] = [];
+  const limit = 500;
+  if (owner) {
+    if (offset + limit < files.length) pickers.set(owner, files);
+    else pickers.delete(owner);
+  }
+  await collect(
+    "codex",
+    files.slice(offset, offset + limit),
+    limit,
+    DEFAULT_READERS.codex,
+    entries,
+    historyProfiles(home),
+  );
+  return { entries, totals: { codex: files.length, claude: 0 }, limit };
 }

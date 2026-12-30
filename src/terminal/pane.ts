@@ -1,3 +1,4 @@
+import { openCodexHistory, resumeShortcut } from "../sessions/codex-picker";
 import { Terminal } from "@xterm/xterm";
 import { FitAddon } from "@xterm/addon-fit";
 import { SearchAddon } from "@xterm/addon-search";
@@ -277,6 +278,7 @@ export function createPane(
   const serializeAddon = new SerializeAddon();
   term.loadAddon(serializeAddon);
 
+  const resumeKey = resumeShortcut();
   let activeAgent: string | null = null;
   let capturePasteWrite: ((write: Promise<boolean>) => void) | null = null;
 
@@ -285,6 +287,17 @@ export function createPane(
   function forwardData(data: string): Promise<boolean> {
     const fromUser = userInput || keyInput === data;
     if (keyInput === data) keyInput = null;
+    if (
+      fromUser &&
+      resumeKey(data, activeAgent === "codex", () => {
+        const buffer = term.buffer.active;
+        return buffer.getLine(buffer.baseY + buffer.cursorY)?.translateToString(true) ?? "";
+      })
+    ) {
+      // Keep the original command in the input. Escape then Enter opens the CLI's own picker.
+      openCodexHistory();
+      return Promise.resolve(true);
+    }
     const write = events.onData(id, data, fromUser);
     capturePasteWrite?.(write);
     capturePasteWrite = null;

@@ -31,6 +31,7 @@ export interface ResumeSessionDeps {
 
 /** One pane to resume from a resolver answer (`resume_lookup`'s `ResumeRef`). */
 export interface ResumeTarget {
+  readonly resumeProfile?: string;
   readonly agent: string;
   readonly cwd: string;
   /** The project the tab belongs to; the rail's tail request is keyed on it. */
@@ -66,7 +67,10 @@ export async function resumeFromRef(
   if (built === null) {
     return false;
   }
-  if (target.ref.kind === "id" && (target.ref.id === "" || !built.includes(target.ref.id))) {
+  if (
+    target.ref.kind === "id" &&
+    (!/^[a-zA-Z0-9._][a-zA-Z0-9._-]{0,127}$/.test(target.ref.id) || !built.includes(target.ref.id))
+  ) {
     return false;
   }
   const command = applyResumeFlags(built, target.launchCommand ?? null);
@@ -74,6 +78,7 @@ export async function resumeFromRef(
     layout: BUILT_IN_PRESET.layout,
     cwds: [target.cwd],
     paneCommands: [command],
+    ...(target.resumeProfile !== undefined ? { resumeProfile: target.resumeProfile } : {}),
     workspacePath: target.workspacePath,
   });
   // The rail's turn line, same reason as session restore (2026-08-17): this
@@ -94,6 +99,7 @@ export function resumeSession(entry: SessionEntry, deps: ResumeSessionDeps): Pro
   return resumeFromRef(
     {
       agent: entry.agent,
+      resumeProfile: entry.agent === "codex" ? entry.codexProfile?.id : undefined,
       cwd: entry.cwd,
       workspacePath: entry.cwd,
       ref: { kind: "id", id: entry.sessionId },

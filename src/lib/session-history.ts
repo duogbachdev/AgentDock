@@ -16,6 +16,7 @@ export const SESSION_AGENT_LABELS: Readonly<Record<SessionAgent, string>> = Obje
 });
 
 export interface SessionEntry {
+  readonly codexProfile?: { readonly id: string; readonly name: string };
   readonly agent: SessionAgent;
   readonly sessionId: string;
   readonly cwd: string;
@@ -79,7 +80,16 @@ export function asSessionsSnapshot(raw: unknown): SessionsSnapshot | null {
     ) {
       continue;
     }
+    const profile = entry.codexProfile as Record<string, unknown> | undefined;
+    if (
+      profile !== undefined &&
+      (!profile || typeof profile.id !== "string" || typeof profile.name !== "string")
+    )
+      continue;
     entries.push({
+      ...(profile
+        ? { codexProfile: { id: profile.id as string, name: profile.name as string } }
+        : {}),
       agent: entry.agent,
       sessionId: entry.sessionId,
       cwd: entry.cwd,

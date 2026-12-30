@@ -13,6 +13,7 @@ export const SESSION_AGENTS: readonly SessionAgent[] = Object.freeze(["claude", 
  *  with no recorded directory cannot be resumed in the right place, so it is
  *  dropped rather than shown (spec §1.4). */
 export interface SessionEntry {
+  readonly codexProfile?: { readonly id: string; readonly name: string };
   readonly agent: SessionAgent;
   readonly sessionId: string;
   readonly cwd: string;

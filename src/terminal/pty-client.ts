@@ -16,7 +16,12 @@ export interface PtySessionCwd {
 
 /** PTY + process-info seam used by TabManager / TerminalManager / close paths. */
 export interface PtyClient {
-  spawnShell(opts: { cols: number; rows: number; cwd: string | null }): Promise<number>;
+  spawnShell(opts: {
+    resumeProfile?: string;
+    cols: number;
+    rows: number;
+    cwd: string | null;
+  }): Promise<number>;
   writePty(id: number, data: string): Promise<void>;
   resizePty(id: number, cols: number, rows: number): Promise<void>;
   killPty(id: number): Promise<void>;
@@ -124,8 +129,13 @@ export function createTauriPtyClient(): PtyClient {
       }
     : {};
   return {
-    spawnShell({ cols, rows, cwd }) {
-      return invoke<number>("spawn_shell", { cols, rows, cwd });
+    spawnShell({ cols, rows, cwd, resumeProfile }) {
+      return invoke<number>("spawn_shell", {
+        cols,
+        rows,
+        cwd,
+        ...(resumeProfile !== undefined ? { resumeProfile } : {}),
+      });
     },
     writePty(id, data) {
       return invoke("write_pty", { id, data });

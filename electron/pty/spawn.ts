@@ -1,4 +1,4 @@
-import { accountHome } from "../agent-limits/profile-directories";
+import { accountHome, historyHome } from "../agent-limits/profile-directories";
 import { profileEnv } from "../agent-limits/codex-cli";
 /**
  * Shell spawning — the port of `spawn_shell` in `src-tauri/src/pty.rs`.
@@ -16,6 +16,7 @@ import * as macos from "../platform/macos";
 import * as windows from "../platform/windows";
 
 export interface SpawnOptions {
+  readonly resumeProfile?: string;
   readonly cols: number;
   readonly rows: number;
   readonly cwd: string | null;
@@ -47,11 +48,16 @@ export function validateSpawnOptions(payload: unknown): SpawnOptions {
   if (typeof payload !== "object" || payload === null) {
     throw new TypeError("Invalid spawn_shell payload.");
   }
-  const { cols, rows, cwd } = payload as Record<string, unknown>;
+  const { cols, rows, cwd, resumeProfile } = payload as Record<string, unknown>;
   const validCols = validateDimension(cols, "cols", "spawn_shell");
   const validRows = validateDimension(rows, "rows", "spawn_shell");
   if (typeof cwd !== "string" && cwd !== null) {
     throw new TypeError("Invalid spawn_shell cwd.");
+  }
+  if (resumeProfile !== undefined) {
+    if (typeof resumeProfile !== "string" || !cwd) throw Error("Invalid Codex profile");
+    historyHome(resumeProfile);
+    return { cols: validCols, rows: validRows, cwd, resumeProfile };
   }
   return { cols: validCols, rows: validRows, cwd };
 }
@@ -206,7 +212,10 @@ export function spawnShell(options: SpawnOptions, pane?: PaneEnv): SpawnedShell 
   const shellResolvedAt = performance.now();
   const home = platform().userHome();
   const cwd = resolveSpawnCwd(options.cwd, home);
-  const assigned = accountHome(cwd);
+  if (options.resumeProfile !== undefined && cwd !== options.cwd)
+    throw Error("Session folder unavailable.");
+  const assigned =
+    options.resumeProfile === undefined ? accountHome(cwd) : historyHome(options.resumeProfile);
   const base = assigned ? profileEnv(assigned) : process.env;
   const cwdResolvedAt = performance.now();
   const session = pty.spawn(launch.executable, [...launch.args], {

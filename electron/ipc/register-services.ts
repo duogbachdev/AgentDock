@@ -17,7 +17,7 @@ import { readStarState, starRepository } from "../github-star";
 import { resolveResume, validateResumeRequests } from "../resume/resolve";
 import { resolveSessionTails } from "../resume/session-tail";
 import { createClaudeRegistry } from "../agent-registry/claude-registry";
-import { listSessions } from "../sessions/list";
+import { codexHistoryPage, listSessions } from "../sessions/list";
 import { resolvePaths, openEditor } from "../links";
 import { listExternalApps, openInApp } from "../external-apps";
 import { workspaceForPath } from "../fs/workspace-for-path";
@@ -148,8 +148,10 @@ export function registerServices(deps: RegisterServicesDeps): void {
       throw new Error("the usage scan failed", { cause: error });
     }
   });
-  ipcMain.handle(CHANNELS.sessionsList, (_event, { limit }) =>
-    listSessions(app.getPath("home"), typeof limit === "number" ? limit : undefined),
+  ipcMain.handle(CHANNELS.sessionsList, (_event, { limit, codexOffset }) =>
+    codexOffset !== undefined
+      ? codexHistoryPage(app.getPath("home"), codexOffset, _event.sender)
+      : listSessions(app.getPath("home"), typeof limit === "number" ? limit : undefined),
   );
   ipcMain.handle(CHANNELS.suspendMenuAccelerators, (event, { suspended }) => {
     deps.setRecording(event.sender.id, suspended === true);

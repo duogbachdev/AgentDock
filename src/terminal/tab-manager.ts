@@ -822,7 +822,7 @@ export function createTabManager(
     layout: SerializedNode | null,
     cwds: readonly (string | null)[] = [],
     workspacePath: string | null = null,
-    options: Pick<MaterializeIntent, "canCommit" | "focusOnInit"> = {},
+    options: Pick<MaterializeIntent, "canCommit" | "focusOnInit" | "resumeProfile"> = {},
   ): Promise<TabEntry | null> {
     if (options.canCommit?.() === false) return null;
     const container = document.createElement("div");
@@ -834,11 +834,13 @@ export function createTabManager(
       if (layout === null) {
         await manager.initFresh(cwds[0] ?? null, {
           canCommit: options.canCommit,
+          ...(options.resumeProfile !== undefined ? { resumeProfile: options.resumeProfile } : {}),
           focus: options.focusOnInit,
         });
       } else {
         await manager.initFromLayout(layout, cwds, {
           canCommit: options.canCommit,
+          ...(options.resumeProfile !== undefined ? { resumeProfile: options.resumeProfile } : {}),
           focus: options.focusOnInit,
         });
       }

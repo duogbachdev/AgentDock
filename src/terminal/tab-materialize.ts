@@ -118,6 +118,7 @@ export interface MaterializeChrome {
  * TabManager.materialize owns the implementation.
  */
 export interface MaterializeIntent {
+  readonly resumeProfile?: string;
   /** Transient launcher only; defaults preserve restore/preset behavior. */
   readonly canCommit?: () => boolean;
   readonly focusOnInit?: boolean;

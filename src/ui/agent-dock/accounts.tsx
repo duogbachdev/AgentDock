@@ -1,3 +1,4 @@
+import { openCodexHistory } from "../../sessions/codex-picker";
 import { FolderDefaults } from "./folder-defaults";
 import { useSignal } from "@preact/signals";
 import { useState } from "preact/hooks";
@@ -420,6 +421,18 @@ export function AccountLink({
         {left !== null ? (
           <span className={left < 20 ? "text-amber-500" : "tabular-nums"}>{left}%</span>
         ) : null}
+      </Button>
+      <Button
+        variant="ghost"
+        size="sm"
+        className="ml-auto h-6 shrink-0 text-xs text-muted-foreground"
+        title="Resume Codex across folders and accounts"
+        onClick={(e) => {
+          e.stopPropagation();
+          openCodexHistory();
+        }}
+      >
+        Resume
       </Button>
     </div>
   );

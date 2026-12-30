@@ -111,7 +111,7 @@ export function SessionsList({ onResume }: SessionsListProps) {
         <ul class="sessions-list__rows" aria-label="Past sessions">
           {rows.map((entry) => (
             <SessionRow
-              key={`${entry.agent}-${entry.sessionId}`}
+              key={entry.sourcePath}
               entry={entry}
               dead={deadProjects.value.has(entry.cwd)}
               homeDir={homeDir}

@@ -22,12 +22,18 @@ export function sessionsHostAvailable(): boolean {
   );
 }
 
-export async function listSessions(limit: number): Promise<SessionsListResult> {
+export async function listSessions(
+  limit: number,
+  codexOffset?: number,
+): Promise<SessionsListResult> {
   if (!sessionsHostAvailable()) {
     return { status: "unsupported" };
   }
   try {
-    const raw = await invoke<unknown>("sessions_list", { limit });
+    const raw = await invoke<unknown>(
+      "sessions_list",
+      codexOffset === undefined ? { limit } : { limit, codexOffset },
+    );
     const snapshot = asSessionsSnapshot(raw);
     return snapshot === null
       ? { status: "error", error: new Error("Invalid sessions_list response") }

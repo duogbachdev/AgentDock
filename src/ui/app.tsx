@@ -3,6 +3,7 @@ import { AgentLaunchPage } from "../launcher/agent-launch-page";
 import { installStageLauncherCloseGuard } from "../launcher/stage-launcher-close-guard";
 import { stageLauncherEnabled } from "../launcher/stage-launcher-enabled";
 import { StageLauncherBar } from "../launcher/stage-launcher-bar";
+import { CodexHistoryDialog } from "./sessions/codex-history-dialog";
 import { StageLauncherForm } from "../launcher/stage-launcher-form";
 import {
   createStageLauncherActions,
@@ -3304,6 +3305,19 @@ export function App({ boot = { kind: "normal" } }: { boot?: BootMode } = {}) {
               />
             </div>
           ) : null}
+          <CodexHistoryDialog
+            onResume={async (entry) => {
+              const [exists] = await defaultPtyClient.dirsExist([entry.cwd]);
+              if (!exists || !(await resumeSessionEntry(entry, new Set()))) return false;
+              if (!shownWorkspaces.value.some((item) => item.path === entry.cwd))
+                rememberOnRail(entry.cwd);
+              dismissStageOverlays();
+              boardOpen.value = false;
+              closeStageForm();
+              requestAnimationFrame(() => tabsRef.current?.focusActive());
+              return true;
+            }}
+          />
           <PersistErrorBar />
           <WorkspaceDrop
             enabled={taskOperationPending.value === null && !boardSelectionPending.value}

@@ -25,3 +25,23 @@ export function codexDirectories(home: string) {
     ...read().profiles.map((p) => profileDirectory(base, p.id)),
   ];
 }
+
+// Resolve only registered IDs. A history row must never choose a filesystem path.
+export function historyHome(id: string): string | undefined {
+  if (id === "system") return undefined;
+  if (!base || !read().profiles.some((p) => p.id === id)) throw Error("Codex profile unavailable.");
+  return profileDirectory(base, id);
+}
+
+export function historyProfiles(home: string) {
+  const directories = codexDirectories(home);
+  const profiles = [
+    { id: "system", name: "System default" },
+    ...read().profiles.map(({ id, name }) => ({ id, name })),
+  ];
+  return (file: string) => {
+    const index = directories.findIndex((root) => file.startsWith(path.resolve(root) + path.sep));
+    if (index < 0) throw Error("Unknown Codex history location.");
+    return profiles[index];
+  };
+}

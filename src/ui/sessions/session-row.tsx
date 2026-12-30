@@ -49,7 +49,10 @@ export function SessionRow({ entry, dead, homeDir, onResume }: SessionRowProps) 
         <span class="session-row__body">
           <span class="session-row__title">{name}</span>
           <span class="session-row__meta">
-            <span class="session-row__agent">{SESSION_AGENT_LABELS[entry.agent]}</span>
+            <span class="session-row__agent">
+              {SESSION_AGENT_LABELS[entry.agent]}
+              {entry.codexProfile ? " · " + entry.codexProfile.name : ""}
+            </span>
             <span class="session-row__path">
               {homeDir === "" ? entry.cwd : tildify(entry.cwd, homeDir)}
             </span>

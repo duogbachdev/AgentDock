@@ -52,6 +52,11 @@ function repo(
 }
 
 describe("worktreeForPath", () => {
+  it("keeps Windows tabs visible when Git uses a different separator and case", () => {
+    expect(worktreeForPath(["C:/Repo", "C:/Repo/web"], "c:\\repo\\web\\src")).toBe("C:/Repo/web");
+    expect(worktreeForPath(["C:/Repo"], "c:\\repo-old")).toBeNull();
+    expect(worktreeForPath(["/Repo"], "/repo")).toBeNull();
+  });
   it("takes the longest matching prefix, so a nested worktree wins", () => {
     const paths = ["/repo", "/repo/packages/web"];
     expect(worktreeForPath(paths, "/repo/packages/web/src")).toBe("/repo/packages/web");
