@@ -2,7 +2,17 @@ name: AgentDock Windows
 on:
   push:
     branches: [main]
-    paths: [package.json, .github/workflows/windows.yml]
+    tags: ["v*"]
+    paths:
+      [
+        package.json,
+        package-lock.json,
+        ".github/workflows/*.yml",
+        "scripts/*windows*",
+        "scripts/check-release-assets.ps1",
+        ".github/signpath/*",
+        "electron/windows-signature*",
+      ]
   workflow_dispatch:
     inputs:
       draft:
@@ -23,7 +33,7 @@ concurrency:
 
 jobs:
   windows:
-    if: github.ref == 'refs/heads/main'
+    if: github.repository == 'duogbachdev/AgentDock' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v'))
     runs-on: windows-latest
     timeout-minutes: 90
     permissions:
@@ -31,24 +41,45 @@ jobs:
       actions: read
     outputs:
       version: ${{ steps.version.outputs.version }}
+      draft: ${{ steps.version.outputs.draft }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          fetch-depth: 0
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
           cache: npm
-      - id: version
+      - name: Check release version, branch and signing policy
+        id: version
+        env:
+          DRAFT: ${{ inputs.draft }}
+          SIGN_REQUESTED: ${{ inputs.signpath }}
+          SIGNPATH_ENABLED: ${{ vars.SIGNPATH_ENABLED }}
+          SIGNPATH_REQUIRED: ${{ vars.SIGNPATH_REQUIRED }}
+        run: node scripts/windows-release.mjs
+      - name: Check SignPath configuration before building
+        if: steps.version.outputs.sign == 'true'
+        env:
+          TOKEN: ${{ secrets.SIGNPATH_API_TOKEN }}
+          ORG: ${{ vars.SIGNPATH_ORGANIZATION_ID }}
+          PROJECT: ${{ vars.SIGNPATH_PROJECT_SLUG }}
+          POLICY: ${{ vars.SIGNPATH_POLICY_SLUG }}
+          APP_CONFIG: ${{ vars.SIGNPATH_APP_CONFIG }}
+          SETUP_CONFIG: ${{ vars.SIGNPATH_SETUP_CONFIG }}
         run: |
-          $v = (Get-Content package.json -Raw | ConvertFrom-Json).version
-          if ($v -notmatch '^\d+\.\d+\.\d+$') { throw 'Expected a stable version' }
-          "version=$v" >> $env:GITHUB_OUTPUT
+          foreach ($key in 'TOKEN','ORG','PROJECT','POLICY','APP_CONFIG','SETUP_CONFIG') {
+            if ([string]::IsNullOrWhiteSpace([Environment]::GetEnvironmentVariable($key))) {
+              throw "Missing SignPath configuration for $key"
+            }
+          }
+      - run: node --test scripts/windows-release.check.mjs
       - run: npm ci
       - name: Test Windows integration
         run: >
           npx --no-install vitest run --maxWorkers=2 --testTimeout=35000 --hookTimeout=90000
-          electron/updater/ electron/ipc/register-updater.test.ts src/updater/
+          src/ui/command-settings/command-settings-about.test.tsx electron/windows-signature.test.ts electron/updater/ electron/ipc/register-updater.test.ts src/updater/
           src/lib/notice-center.test.ts src/terminal/agent-notifier.test.ts
           scripts/electron-ipc-contract.test.ts scripts/localize-renderer.test.mjs
           src/lib/quota.test.ts src/lib/quit-guard.test.ts electron/quit-flow.test.ts
@@ -61,7 +92,7 @@ jobs:
           npx --no-install electron-builder --config electron-builder.windows.yml --win --x64 --dir --config.directories.output=dist-electron-app/ci --publish never
           node scripts/check-windows-package.mjs dist-electron-app/ci
       - name: Upload application for approval
-        if: inputs.signpath
+        if: steps.version.outputs.sign == 'true'
         id: unsigned_app
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -69,7 +100,7 @@ jobs:
           path: dist-electron-app/ci/win-unpacked/AgentDock.exe
           if-no-files-found: error
       - name: Sign application
-        if: inputs.signpath
+        if: steps.version.outputs.sign == 'true'
         uses: signpath/github-action-submit-signing-request@f6fab66967157cd0cb21458b70a4dcf0d0c273eb # v3
         with:
           api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
@@ -77,20 +108,23 @@ jobs:
           project-slug: ${{ vars.SIGNPATH_PROJECT_SLUG }}
           signing-policy-slug: ${{ vars.SIGNPATH_POLICY_SLUG }}
           artifact-configuration-slug: ${{ vars.SIGNPATH_APP_CONFIG }}
+          parameters: |
+            version: "${{ steps.version.outputs.version }}"
           github-artifact-id: ${{ steps.unsigned_app.outputs.artifact-id }}
           wait-for-completion: true
+          wait-for-completion-timeout-in-seconds: 1800
           output-artifact-directory: signed-app
       - name: Verify signed app
-        if: inputs.signpath
+        if: steps.version.outputs.sign == 'true'
         run: |
-          if ((Get-AuthenticodeSignature signed-app/AgentDock.exe).Status -ne 'Valid') { throw 'Invalid app signature' }
+          ./scripts/verify-windows-signature.ps1 signed-app/AgentDock.exe '${{ steps.version.outputs.version }}'
           Copy-Item signed-app/AgentDock.exe dist-electron-app/ci/win-unpacked/AgentDock.exe -Force
       - name: Build NSIS from the same Windows application
         run: >
           npx --no-install electron-builder --config electron-builder.windows.yml --win nsis --x64
           --prepackaged dist-electron-app/ci/win-unpacked --config.directories.output=dist-electron-app/ci --publish never
       - name: Upload installer for approval
-        if: inputs.signpath
+        if: steps.version.outputs.sign == 'true'
         id: unsigned_setup
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -98,7 +132,7 @@ jobs:
           path: dist-electron-app/ci/*-setup.exe
           if-no-files-found: error
       - name: Sign installer
-        if: inputs.signpath
+        if: steps.version.outputs.sign == 'true'
         uses: signpath/github-action-submit-signing-request@f6fab66967157cd0cb21458b70a4dcf0d0c273eb # v3
         with:
           api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
@@ -106,16 +140,22 @@ jobs:
           project-slug: ${{ vars.SIGNPATH_PROJECT_SLUG }}
           signing-policy-slug: ${{ vars.SIGNPATH_POLICY_SLUG }}
           artifact-configuration-slug: ${{ vars.SIGNPATH_SETUP_CONFIG }}
+          parameters: |
+            version: "${{ steps.version.outputs.version }}"
           github-artifact-id: ${{ steps.unsigned_setup.outputs.artifact-id }}
           wait-for-completion: true
+          wait-for-completion-timeout-in-seconds: 1800
           output-artifact-directory: signed-setup
       - name: Verify installer and regenerate its block map
-        if: inputs.signpath
+        if: steps.version.outputs.sign == 'true'
         run: |
           $name = 'AgentDock-${{ steps.version.outputs.version }}-win-x64-setup.exe'
-          if ((Get-AuthenticodeSignature "signed-setup/$name").Status -ne 'Valid') { throw 'Invalid installer signature' }
+          ./scripts/verify-windows-signature.ps1 "signed-setup/$name" '${{ steps.version.outputs.version }}'
           Copy-Item "signed-setup/$name" "dist-electron-app/ci/$name" -Force
           node -e "const f=process.argv[1];require('app-builder-lib/out/targets/blockmap/blockmap.js').buildBlockMap(f,'gzip',f+'.blockmap')" "dist-electron-app/ci/$name"
+      - name: Save commit changelog for the draft
+        if: steps.version.outputs.draft == 'true'
+        run: Copy-Item release-notes.md dist-electron-app/ci/
       - name: Verify ZIP and hash final artifacts
         run: python scripts/windows-assets.py dist-electron-app/ci
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -127,8 +167,9 @@ jobs:
             dist-electron-app/ci/*-setup.exe.blockmap
             dist-electron-app/ci/*-portable.zip
             dist-electron-app/ci/SHA256SUMS.txt
+            dist-electron-app/ci/release-notes.md
   draft:
-    if: github.event_name == 'workflow_dispatch' && inputs.draft && github.repository == 'duogbachdev/AgentDock'
+    if: needs.windows.outputs.draft == 'true'
     needs: windows
     permissions:
       actions: read
@@ -147,6 +188,6 @@ jobs:
           cd assets
           sha256sum -c SHA256SUMS.txt
           gh release create "v$VERSION" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --draft \
-            --title "AgentDock $VERSION for Windows x64" --generate-notes \
+            --title "AgentDock $VERSION for Windows x64" --notes-file release-notes.md \
             ./*-setup.exe ./*-setup.exe.blockmap ./*-portable.zip SHA256SUMS.txt
           echo "Verify this draft and attach the locally signed latest.yml before publishing." >> "$GITHUB_STEP_SUMMARY"

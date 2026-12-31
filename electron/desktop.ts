@@ -1,4 +1,5 @@
 import { app, BrowserWindow, ipcMain, Menu, net, Tray } from "electron";
+import { inspectWindowsSignature } from "./windows-signature";
 import { join } from "node:path";
 import { existsSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import { CHANNELS, EVENTS } from "./ipc/channels";
@@ -129,6 +130,13 @@ export function desktopService(windows: Map<string, BrowserWindow>) {
     ipcMain.handle(CHANNELS.desktopTools, () =>
       win ? discoverAgentsWindows(["git", "codex", "claude"]).map((x) => x.name) : [],
     );
+    let pending: ReturnType<typeof inspectWindowsSignature> | undefined;
+    ipcMain.handle(CHANNELS.desktopSignature, () => {
+      if (!win || !app.isPackaged) return "unknown";
+      return (pending ??= inspectWindowsSignature().finally(() => {
+        pending = undefined;
+      }));
+    });
     ipcMain.handle(CHANNELS.desktopRelease, async () => {
       const res = await net.fetch(
         "https://api.github.com/repos/duogbachdev/AgentDock/releases/latest",

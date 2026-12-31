@@ -1,5 +1,10 @@
 import { Button } from "../controls/button";
-import { openFeedback, openReleaseNotes, useAboutUpdate } from "../settings/sections/about-section";
+import {
+  openFeedback,
+  openReleaseNotes,
+  useAboutUpdate,
+  useSignatureNote,
+} from "../settings/sections/about-section";
 import { RowShell } from "./command-settings-live-row";
 
 /**
@@ -8,6 +13,7 @@ import { RowShell } from "./command-settings-live-row";
  */
 export function AboutRows() {
   const update = useAboutUpdate();
+  const signature = useSignatureNote();
   return (
     <>
       <RowShell
@@ -15,7 +21,7 @@ export function AboutRows() {
         active={false}
         changed={false}
         label="Check for updates"
-        crumb={update.desc === "" ? null : update.desc}
+        crumb={[update.desc, signature].filter(Boolean).join(" · ") || null}
         reset={null}
         control={
           <Button variant="outline" size="sm" disabled={update.disabled} onClick={update.press}>

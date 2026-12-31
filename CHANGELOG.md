@@ -1,3 +1,12 @@
+# AgentDock 2.17.0 for Windows
+
+- Check the running application's Windows signature in Settings → About in English and Vietnamese.
+- Build a Windows release draft from a stable version tag and generate release notes from commit history.
+- Prepare separate SignPath requests for the application and installer, with an optional mandatory signing policy. SignPath approval is pending.
+- Verify assets and local update authorization before publishing through Actions. Sync download links, checksums and structured data on both landing pages after publication.
+
+[Windows release guide](docs/operations/agentdock-windows.md) · [Hướng dẫn tiếng Việt](docs/operations/windows-2.16.vi.md)
+
 # AgentDock 2.16.0 for Windows
 
 - Open the notification center from the bell to review completed tasks, requests for input, terminal errors, Codex quota alerts and updates. Jump to a live pane, filter unread items or mark all as read.

@@ -1,5 +1,7 @@
 import { desktop, say, downloadPercent } from "../../../lib/desktop";
 import { invoke } from "../../../host/bridge";
+import { useEffect } from "preact/hooks";
+import type { SignatureStatus } from "../../../lib/signature-status";
 import { useSignal } from "@preact/signals";
 import { openUrl } from "../../../host/shell-host";
 import { appVersion } from "../../../updater/app-version";
@@ -206,11 +208,42 @@ export async function openFeedback(): Promise<void> {
  * macOS — so on Windows both were unreachable, and the chrome button only
  * appears once an update has already been found.
  */
+export function useSignatureNote() {
+  const win = desktop.value.win;
+  const state = useSignal<SignatureStatus | "checking">("checking");
+  useEffect(() => {
+    if (!win) return;
+    let active = true;
+    void invoke<SignatureStatus>("desktop_signature")
+      .catch(() => "unknown" as const)
+      .then((result) => {
+        if (active) state.value = result;
+      });
+    return () => {
+      active = false;
+    };
+  }, [win, state]);
+  if (!win) return null;
+  switch (state.value) {
+    case "valid":
+      return say("Valid Windows signature", "Chữ ký Windows hợp lệ");
+    case "unsigned":
+      return say("Unsigned Windows app", "Ứng dụng Windows chưa ký số");
+    case "invalid":
+      return say("Invalid Windows signature", "Chữ ký Windows không hợp lệ");
+    case "checking":
+      return say("Checking Windows signature…", "Đang kiểm tra chữ ký Windows…");
+    default:
+      return say("Cannot verify Windows signature", "Không thể xác minh chữ ký Windows");
+  }
+}
+
 export function AboutSection() {
+  const signature = useSignatureNote();
   const update = useAboutUpdate();
   return (
     <>
-      <ConfigRow label="Check for updates" desc={update.desc}>
+      <ConfigRow label="Check for updates" desc={update.desc} note={signature}>
         <Button
           type="button"
           variant="outline"

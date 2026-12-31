@@ -14,6 +14,7 @@ export const CHANNELS = {
   notificationOpenSettings: "notification_open_settings",
   desktopOptions: "desktop_options",
   desktopTools: "desktop_tools",
+  desktopSignature: "desktop_signature",
   desktopRelease: "desktop_release",
   historySearch: "history_search",
   codexAccounts: "codex_accounts",

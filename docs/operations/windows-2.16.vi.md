@@ -1,8 +1,8 @@
-# AgentDock 2.16.0 cho Windows x64
+# AgentDock 2.17.0 cho Windows x64
 
 ## Cập nhật từ ứng dụng
 
-Thoát hẳn bản cũ rồi chạy bộ cài EXE. Người dùng 2.15.0 cần nâng cấp thủ công lần này. Bản cài 2.16.0 kiểm tra bản ổn định công khai trên [GitHub của AgentDock](https://github.com/duogbachdev/AgentDock/releases) khi khởi động và mỗi 6 giờ. Chỉ phiên bản cao hơn được đề xuất. Trong **Cài đặt → Giao diện**, có thể tắt tự kiểm tra và thông báo cập nhật riêng biệt.
+Thoát hẳn bản cũ rồi chạy bộ cài EXE. Người dùng 2.15.0 cần nâng cấp thủ công lần này. Từ 2.16.0, bản cài kiểm tra bản ổn định công khai trên [GitHub của AgentDock](https://github.com/duogbachdev/AgentDock/releases) khi khởi động và mỗi 6 giờ. Chỉ phiên bản cao hơn được đề xuất. Trong **Cài đặt → Giao diện**, có thể tắt tự kiểm tra và thông báo cập nhật riêng biệt.
 
 1. Bấm biểu tượng chuông trên thanh công cụ hoặc mở **Cài đặt → Giới thiệu → Kiểm tra**.
 2. Bấm **Tải bản mới** để tải ngay trong ứng dụng. Xem phần trăm tải. Nếu mạng bị ngắt, bấm tải lại.
@@ -10,6 +10,8 @@ Thoát hẳn bản cũ rồi chạy bộ cài EXE. Người dùng 2.15.0 cần n
 4. Bản ZIP giữ cách nâng cấp thủ công. Chọn **Xem bản tải** và giải nén bản mới vào thư mục trống. Bản portable không tự biến thành bản cài đặt.
 
 Chuông ghi nhận tác vụ hoàn thành, yêu cầu xác nhận, lỗi, hạn mức và phiên bản mới. Nhấn thông báo để mở đúng pane còn hoạt động, trang tài khoản hoặc phần giới thiệu. Có thể lọc chưa đọc, đánh dấu đã đọc, xóa hết. Tối đa 100 mục mỗi cửa sổ, chỉ giữ trong bộ nhớ. Các cảnh báo hạn mức phụ thuộc tùy chọn cảnh báo và dữ liệu CLI.
+
+Trong **Cài đặt → Giới thiệu**, AgentDock 2.17.0 kiểm tra chữ ký Windows của chính tệp ứng dụng đang chạy. Kết quả có thể là hợp lệ, chưa ký, không hợp lệ hoặc không thể xác minh. Chữ ký của bản cập nhật được kiểm tra riêng.
 
 ## Đăng ký SignPath Foundation
 
@@ -32,7 +34,7 @@ Gợi ý mô tả kèm câu hỏi về điều kiện tham gia
 
 > AgentDock is an MIT-licensed Windows workspace for coding CLIs with per-project Codex profiles, local session search, quota monitoring and English/Vietnamese localization. It is based on SpaceVibe Deck 2.13.0 (mxrsv/spacevibe-deck, commit 45b7d4d2). Our repository is an independent import and upstream distributes an unsigned Windows installer. Can this project qualify under your modified upstream software rules? We intend to sign our application executable and NSIS installer from GitHub Actions with manual approval, excluding third-party binaries from individual signing.
 
-4. Sau khi được duyệt, theo [hướng dẫn GitHub của SignPath](https://docs.signpath.io/trusted-build-systems/github), kết nối kho với Trusted Build System và cho phép quy trình Windows trên nhánh main. Thiết lập phê duyệt thủ công. Tạo hai cấu hình artifact dạng ZIP, mỗi ZIP chứa một tệp ở thư mục gốc. Cấu hình ứng dụng nhắm AgentDock.exe, cấu hình bộ cài nhắm AgentDock-*-win-x64-setup.exe. Kiểm tra metadata ProductName và ProductVersion theo điều kiện SignPath. Chỉ ký các tệp của dự án.
+4. Sau khi được duyệt, theo [hướng dẫn GitHub của SignPath](https://docs.signpath.io/trusted-build-systems/github), kết nối kho với Trusted Build System và cho phép quy trình Windows trên nhánh main và các tag phiên bản được bảo vệ. Dùng [app.xml](../../.github/signpath/app.xml) và [setup.xml](../../.github/signpath/setup.xml) làm cấu hình tương ứng. Quy trình truyền tham số version, ví dụ 2.17.0. Thiết lập phê duyệt thủ công. Tạo hai cấu hình artifact dạng ZIP, mỗi ZIP chứa một tệp ở thư mục gốc. Cấu hình ứng dụng nhắm AgentDock.exe, cấu hình bộ cài nhắm AgentDock-*-win-x64-setup.exe. Kiểm tra metadata ProductName và ProductVersion theo điều kiện SignPath. Chỉ ký các tệp của dự án.
 5. Trong GitHub → Settings → Secrets and variables → Actions, tạo secret SIGNPATH_API_TOKEN chỉ có quyền gửi yêu cầu ký. Đặt các giá trị do SignPath cấp vào Variables theo bảng dưới đây. Không đưa token vào mã nguồn hoặc ảnh chụp.
 
 | Variable | Giá trị |
@@ -43,11 +45,11 @@ Gợi ý mô tả kèm câu hỏi về điều kiện tham gia
 | SIGNPATH_APP_CONFIG | Slug cấu hình ký ứng dụng |
 | SIGNPATH_SETUP_CONFIG | Slug cấu hình ký bộ cài |
 
-6. Vào Actions → AgentDock Windows → Run workflow trên main. Chọn signpath sau khi đã cấu hình xong, duyệt lần lượt hai yêu cầu. Khi ký lỗi, job dừng. Bỏ chọn signpath để build bản chưa ký. Chọn draft nếu muốn tạo bản nháp GitHub Release. Kiểm tra lại tệp bằng Get-AuthenticodeSignature. SmartScreen vẫn có thể cảnh báo với tệp mới kể cả sau khi ký.
+6. Giữ `SIGNPATH_ENABLED` và `SIGNPATH_REQUIRED` trống khi đang chờ duyệt. Sau khi cấu hình, chạy **AgentDock Windows** trên main, chỉ chọn **signpath** để thử hai lượt duyệt, mỗi lượt chờ tối đa 30 phút. Đặt `SIGNPATH_ENABLED=true` để tự gửi cả hai yêu cầu cho bản nháp. Đặt `SIGNPATH_REQUIRED=true` để luôn yêu cầu ký khi tạo bản nháp và chặn bản chưa ký trong quy trình công bố. Nếu đã yêu cầu ký mà gặp lỗi, quy trình dừng. Windows SmartScreen vẫn có thể cảnh báo.
 
 ## Phát hành từ máy của chủ dự án
 
-Workflow được kích hoạt sau khi tệp được đẩy lên GitHub. Thay đổi package.json hoặc tệp workflow trên main sẽ chạy kiểm thử và tạo artifact. Chỉ khi chủ động bật draft mới tạo bản phát hành nháp. Không tự công bố. Giữ nguyên appId, tên tệp và khóa công khai giữa các phiên bản.
+Bảo vệ main và tag `v*` trên GitHub. Đẩy commit tăng phiên bản và lockfile lên main trước. Khi đẩy tag khớp phiên bản, ví dụ `v2.17.0`, **AgentDock Windows** sẽ kiểm thử, build, tạo ghi chú từ các commit và chuẩn bị bản nháp. Có thể chạy thủ công trên main với **draft**. Không tạo hai bản nháp cho cùng phiên bản.
 
 **Khóa xác thực cập nhật riêng biệt với chứng thư Windows.** Tệp %LOCALAPPDATA%\AgentDockRelease\update-key.dpapi được Windows DPAPI bảo vệ theo tài khoản trên máy tạo khóa. Khóa công khai nằm trong electron/updater/agentdock-public.json. Không chia sẻ khóa riêng, không commit, không đưa lên GitHub Actions. Giữ bản sao lưu an toàn của hồ sơ Windows có khả năng khôi phục DPAPI. Chỉ sao chép tệp .dpapi sang máy khác thường không đủ. Mất khóa sẽ phải phát hành bản cài chuyển khóa thủ công. Không chạy lại lệnh init cho dự án đang phát hành.
 
@@ -58,5 +60,8 @@ Workflow được kích hoạt sau khi tệp được đẩy lên GitHub. Thay �
 node scripts/authorize-windows.mjs sign dist-electron-app/review
 ```
 
-3. Đính kèm latest.yml vừa tạo vào **cùng bản nháp** với bộ cài EXE, blockmap tương ứng, ZIP và SHA256SUMS.txt. Tệp latest.yml có chữ ký Ed25519 ràng buộc đúng version, nền tảng, tên tệp, kích thước và SHA-512 bộ cài. Không dùng tệp của lần build khác, không chỉnh sửa bộ cài sau khi ký. Bản build cục bộ 2.16.0 đã kèm tệp này.
-4. Bổ sung ghi chú phát hành, xác nhận tag vX.Y.Z đúng commit, rồi chủ dự án tự chọn Publish release và đặt làm Latest. Chưa có latest.yml hợp lệ thì app sẽ từ chối bản cập nhật. Không thay nội dung của tag đã phát hành, hãy tăng phiên bản nếu cần sửa.
+3. Đính kèm latest.yml vừa tạo vào **cùng bản nháp** với bộ cài EXE, blockmap tương ứng, ZIP và SHA256SUMS.txt. Tệp latest.yml có chữ ký Ed25519 ràng buộc đúng version, nền tảng, tên tệp, kích thước và SHA-512 bộ cài. Không dùng tệp của lần build khác, không chỉnh sửa bộ cài sau khi ký. Bản build cục bộ 2.17.0 đã kèm tệp này.
+4. Kiểm tra ghi chú phát hành và tag, rồi vào **Actions → AgentDock Windows publication → Run workflow** trên main. Nhập tag và chọn **publish-draft**. Quy trình kiểm tra năm tệp, gồm chữ ký Windows của bộ cài và ứng dụng trong ZIP, SHA-256 và chữ ký của `latest.yml`, trước khi công bố. Bấm trực tiếp Publish trên trang GitHub sẽ bỏ qua bước chặn trước khi công bố.
+5. Sau khi công bố, quy trình cập nhật link, SHA-256, phiên bản, thông báo ký số và thông tin có cấu trúc trên cả hai trang tiếng Anh và tiếng Việt. Nếu cần thử lại, chọn **sync-pages** với tag mới nhất. Quy trình này không phát hành lại. Giữ GitHub Pages ở thư mục gốc nhánh gh-pages và cấp cho workflow quyền ghi Contents và Pages.
+
+Không sửa tệp của phiên bản đã công bố. Nếu build lại trên Actions, hãy tạo lại `latest.yml` từ đúng bộ cài của lần chạy đó.

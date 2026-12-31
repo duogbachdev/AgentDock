@@ -1,0 +1,102 @@
+name: AgentDock Windows publication
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Stable version tag, e.g. v2.17.0
+        required: true
+        type: string
+      action:
+        description: Publish only after attaching the locally authorized latest.yml
+        type: choice
+        options: [sync-pages, publish-draft]
+        default: sync-pages
+
+permissions:
+  contents: read
+
+concurrency:
+  group: agentdock-publication
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    if: >-
+      github.repository == 'duogbachdev/AgentDock' &&
+      ((github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') ||
+       (github.event_name == 'release' && !github.event.release.prerelease))
+    runs-on: windows-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    env:
+      TAG: ${{ inputs.tag || github.event.release.tag_name }}
+      MODE: ${{ inputs.action || 'sync-pages' }}
+      SIGNPATH_REQUIRED: ${{ vars.SIGNPATH_REQUIRED }}
+    outputs:
+      report: ${{ steps.release.outputs.report }}
+      rev: ${{ steps.release.outputs.rev }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - name: Download the exact release assets without executing them
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/github-windows.mjs download
+      - name: Verify Authenticode, SHA-256 and local update authorization
+        id: release
+        run: |
+          ./scripts/check-release-assets.ps1 assets $env:TAG report.json
+          "report=$(Get-Content report.json -Raw)" >> $env:GITHUB_OUTPUT
+          "rev=$(git rev-parse HEAD)" >> $env:GITHUB_OUTPUT
+      - name: Publish only on explicit dispatch
+        if: inputs.action == 'publish-draft'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/github-windows.mjs publish
+  pages:
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pages: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: ${{ needs.verify.outputs.rev }}
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: gh-pages
+          path: site
+      - name: Update both languages for the latest public release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPORT: ${{ needs.verify.outputs.report }}
+        run: |
+          set -euo pipefail
+          printf '%s' "$REPORT" > report.json
+          tag=$(jq -r .tag report.json)
+          [[ "$(gh api "repos/$GITHUB_REPOSITORY/releases/latest" --jq .tag_name)" == "$tag" ]]
+          node scripts/windows-pages.mjs site report.json
+          cd site
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- index.html vi/index.html
+          if ! git diff --cached --quiet; then
+            git commit -m "Update Windows downloads and checksums for $tag"
+            git push origin HEAD:gh-pages
+          fi
+          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
