@@ -670,15 +670,15 @@ h2 {
 }
 .explore {
   display: grid;
-  grid-template-columns: 35% 59%;
+  grid-template-columns: 36% 61%;
   align-items: center;
-  gap: 6%;
+  gap: 3%;
   margin-top: 42px;
 }
 .choice {
   width: 100%;
   gap: 16px;
-  padding: 21px 19px;
+  padding: 14px 15px;
   align-items: flex-start;
   border-radius: 13px;
   color: var(--muted);
@@ -753,9 +753,9 @@ p {
 #shot img {
   display: block;
   position: absolute;
-  inset: 6%;
-  width: 88%;
-  height: 88%;
+  inset: 3%;
+  width: 94%;
+  height: 94%;
   object-fit: contain;
   filter: drop-shadow(0 10px 12px #0006);
 }
@@ -1073,6 +1073,12 @@ samp {
   }
   .choice {
     padding: 16px;
+  }
+  .choice[aria-pressed="false"] span span {
+    display: none;
+  }
+  .choice:not([aria-pressed="true"]) {
+    padding-block: 10px;
   }
   .section {
     padding: 72px 0;
