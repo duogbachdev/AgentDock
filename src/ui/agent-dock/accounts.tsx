@@ -1,3 +1,5 @@
+import { tr, say } from "../../lib/desktop";
+import { Dashboard, Suggestion } from "./quota";
 import { openCodexHistory } from "../../sessions/codex-picker";
 import { FolderDefaults } from "./folder-defaults";
 import { useSignal } from "@preact/signals";
@@ -61,9 +63,9 @@ function Quota({ reading }: { reading?: AgentLimitReading }) {
         return (
           <div key={i} className="grid gap-1">
             <div className="flex flex-wrap items-center justify-between gap-1 text-xs tabular-nums">
-              <span className={left < 20 ? "text-amber-500" : "text-foreground"}>
+              <span className={left <= 20 ? "text-amber-500" : "text-foreground"}>
                 {limitWindowLabel(w.durationMinutes)} · {left}% left
-                {left < 20 ? " · Low quota" : ""}
+                {left <= 20 ? " · Low quota" : ""}
               </span>
               <span className="text-muted-foreground">
                 Resets{" "}
@@ -78,7 +80,7 @@ function Quota({ reading }: { reading?: AgentLimitReading }) {
             <div className="h-1 overflow-hidden rounded-full bg-muted">
               <div
                 className={
-                  "h-full rounded-full " + (left < 20 ? "bg-amber-500" : "bg-foreground/70")
+                  "h-full rounded-full " + (left <= 20 ? "bg-amber-500" : "bg-foreground/70")
                 }
                 style={{ width: left + "%" }}
               />
@@ -236,7 +238,7 @@ function AccountCard({ profile }: { profile: CodexProfile }) {
       ) : null}
       <div className="flex flex-wrap items-center justify-between gap-1 text-xs text-muted-foreground">
         <span role="status" className="truncate">
-          {info.email ?? labels[info.state]}
+          {info.email ?? tr(labels[info.state])}
         </span>
         {info.limits?.observedAtMs ? (
           <span>Updated {new Date(info.limits.observedAtMs).toLocaleTimeString()}</span>
@@ -250,7 +252,9 @@ function AccountCard({ profile }: { profile: CodexProfile }) {
           disabled={busy || !!linked || info.state !== "connected"}
           onClick={() => void updateAccounts("assign", id, folder)}
         >
-          {linked ? "Assigned to this folder" : "Use " + name + " for this folder"}
+          {linked
+            ? "Assigned to this folder"
+            : say("Use " + name + " for this folder", "Dùng " + name + " cho thư mục này")}
         </Button>
       )}
     </section>
@@ -295,6 +299,7 @@ export function AccountsSection() {
           Refresh quota
         </Button>
       </div>
+      <Dashboard system={snapshot.find((r) => r.agent === "codex")} />
       {accountError.value && (
         <p role="alert" className="text-xs text-destructive">
           {accountError.value}
@@ -317,7 +322,7 @@ export function AccountsSection() {
             </Button>
           </div>
           <span className="text-xs text-muted-foreground">
-            New terminals use {selected?.name ?? "System default"}
+            New terminals use {selected?.name ?? tr("System default")}
             {active && folderKey(active.folder) !== folderKey(folder) ? " (inherited)" : ""}.
             Existing terminals keep their account.
           </span>
@@ -372,7 +377,7 @@ export function AccountsSection() {
                 <span className="truncate">{a.folder}</span>
               </Button>
               <span className="max-w-32 truncate">
-                {data.profiles.find((p) => p.id === a.id)?.name ?? "System default"}
+                {data.profiles.find((p) => p.id === a.id)?.name ?? tr("System default")}
               </span>
               <Button
                 variant="ghost"
@@ -403,7 +408,7 @@ export function AccountLink({
   const left = windows.length
     ? Math.floor(100 - Math.max(...windows.map((w) => w.usedPercent)))
     : null;
-  const text = profile?.name ?? (folder ? "System default" : "Accounts");
+  const text = profile?.name ?? tr(folder ? "System default" : "Accounts");
   return (
     <div className={"ui-preset flex min-w-0 items-center " + (compact ? "pl-6" : "")}>
       <Button
@@ -422,6 +427,7 @@ export function AccountLink({
           <span className={left < 20 ? "text-amber-500" : "tabular-nums"}>{left}%</span>
         ) : null}
       </Button>
+      {folder && (!compact || (left !== null && left <= 20)) && <Suggestion folder={folder} />}
       <Button
         variant="ghost"
         size="sm"

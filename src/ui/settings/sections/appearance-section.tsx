@@ -1,3 +1,4 @@
+import { DesktopSettings } from "../../desktop";
 import { Minus, Plus } from "@phosphor-icons/react";
 import { clampFontSize, type TabBarPosition } from "../../../settings/settings-schema";
 import { FONT_SIZE_STEPPER, TAB_BAR_CHOICES } from "../../../settings/settings-rows";
@@ -19,6 +20,7 @@ export function AppearanceSection() {
 
   return (
     <div class="appearance-studio__controls">
+      <DesktopSettings />
       <SettingsGroup settingKey="themeId">
         <ThemeGallery />
       </SettingsGroup>

@@ -3,6 +3,8 @@ import { AgentLaunchPage } from "../launcher/agent-launch-page";
 import { installStageLauncherCloseGuard } from "../launcher/stage-launcher-close-guard";
 import { stageLauncherEnabled } from "../launcher/stage-launcher-enabled";
 import { StageLauncherBar } from "../launcher/stage-launcher-bar";
+import { tr } from "../lib/desktop";
+import { SetupWizard } from "./desktop";
 import { CodexHistoryDialog } from "./sessions/codex-history-dialog";
 import { StageLauncherForm } from "../launcher/stage-launcher-form";
 import {
@@ -1095,10 +1097,10 @@ export function App({ boot = { kind: "normal" } }: { boot?: BootMode } = {}) {
     const answering = (copy: ConfirmCopy) => ({
       ask: (text: string) =>
         ask(text, {
-          title: copy.title,
+          title: tr(copy.title),
           kind: "warning" as const,
-          okLabel: copy.okLabel,
-          cancelLabel: "Cancel",
+          okLabel: tr(copy.okLabel),
+          cancelLabel: tr("Cancel"),
         }),
     });
     installQuitGuard({
@@ -3305,6 +3307,7 @@ export function App({ boot = { kind: "normal" } }: { boot?: BootMode } = {}) {
               />
             </div>
           ) : null}
+          <SetupWizard />
           <CodexHistoryDialog
             onResume={async (entry) => {
               const [exists] = await defaultPtyClient.dirsExist([entry.cwd]);

@@ -1,6 +1,7 @@
 import { useSignal } from "@preact/signals";
 import { Button } from "../controls/button";
 import { Input } from "../controls/input";
+import { tr, say } from "../../lib/desktop";
 import { efforts, isModelId, type CodexAssignment } from "../../lib/codex-accounts";
 import { updateAccounts } from "./account-store";
 export function FolderDefaults({ assignment }: { assignment: CodexAssignment }) {
@@ -10,9 +11,9 @@ export function FolderDefaults({ assignment }: { assignment: CodexAssignment }) 
     model.value !== (assignment.model ?? "") || effort.value !== (assignment.effort ?? "");
   return (
     <details className="mt-1 text-xs text-muted-foreground">
-      <summary className="cursor-pointer">
-        Launch defaults · {assignment.model || "Default model"} ·{" "}
-        {assignment.effort || "Default reasoning"}
+      <summary>
+        Launch defaults · {assignment.model || tr("Default model")} ·{" "}
+        {assignment.effort || say("Default reasoning", "Suy luận mặc định")}
       </summary>
       <div className="mt-2 grid gap-2">
         <Input
@@ -41,7 +42,7 @@ export function FolderDefaults({ assignment }: { assignment: CodexAssignment }) 
                 effort.value = level;
               }}
             >
-              {level || "Default"}
+              {level || tr("Default")}
             </Button>
           ))}
         </div>

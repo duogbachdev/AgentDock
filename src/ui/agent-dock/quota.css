@@ -1,0 +1,77 @@
+.ad-dashboard {
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.ad-dashboard header,
+.ad-suggest {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+}
+.ad-dashboard header strong {
+  font-weight: 600;
+  font-size: 14px;
+}
+.ad-dashboard header label {
+  cursor: pointer;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.ad-quota-scroll {
+  overflow-x: auto;
+  margin: 10px 0;
+}
+.ad-dashboard table {
+  width: 100%;
+  text-align: left;
+  border-collapse: collapse;
+}
+.ad-dashboard th,
+.ad-dashboard td {
+  font-weight: 400;
+  padding: 8px 9px 8px 0;
+  white-space: nowrap;
+}
+.ad-dashboard td:first-child {
+  max-width: 132px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ad-dashboard td:last-child,
+.ad-dashboard th:last-child {
+  text-align: right;
+  padding-right: 0;
+}
+.ad-dashboard th,
+.ad-dashboard small,
+.ad-dashboard label {
+  font-size: 12px;
+  color: var(--muted-foreground);
+}
+.ad-meter {
+  min-width: 115px;
+}
+.ad-meter small {
+  float: right;
+  margin-left: 8px;
+}
+.ad-meter div {
+  margin-top: 4px;
+  height: 4px;
+  background: var(--muted);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.ad-meter i {
+  height: 100%;
+  display: block;
+}
+.ad-suggest {
+  margin-top: 12px;
+  padding: 10px;
+  background: var(--muted);
+  border-radius: 7px;
+}

@@ -1,3 +1,4 @@
+import { desktop, tr } from "../lib/desktop";
 import { ask } from "../host/dialog-host";
 import { baseName } from "../lib/path-name";
 import type { PaneProcessInfo } from "../lib/process-info";
@@ -127,6 +128,21 @@ export function confirmMessage(
   busyPanes: number = names.length,
   dirtyFiles: readonly string[] = [],
 ): string {
+  if (desktop.value.language === "vi") {
+    const reason = [
+      busyPanes
+        ? busyPanes + " khung đang chạy" + (names.length ? " (" + names.join(", ") + ")" : "")
+        : "",
+      dirtyFiles.length
+        ? "Tệp chưa lưu: " +
+          dirtyFiles.slice(0, MAX_NAMED_FILES).map(baseName).join(", ") +
+          (dirtyFiles.length > MAX_NAMED_FILES ? "…" : "")
+        : "",
+    ]
+      .filter(Boolean)
+      .join(". ");
+    return reason + ". Vẫn muốn " + tr(action).toLowerCase() + "?";
+  }
   const subject = [busyPhrase(names, busyPanes), dirtyFilesPhrase(dirtyFiles)]
     .filter((phrase): phrase is string => phrase !== null)
     .join(", and ");
@@ -141,6 +157,14 @@ export function confirmMessage(
  * exactly how one of them gets it and the other does not.
  */
 export function unknownMessage(action: string, dirtyFiles: readonly string[] = []): string {
+  if (desktop.value.language === "vi")
+    return (
+      "Không thể xác định các tiến trình terminal còn chạy hay không. " +
+      (dirtyFiles.length ? "Có " + dirtyFiles.length + " tệp chưa lưu. " : "") +
+      "Vẫn muốn " +
+      tr(action).toLowerCase() +
+      "?"
+    );
   const dirty = dirtyFilesPhrase(dirtyFiles);
   const subject =
     dirty === null
@@ -170,10 +194,10 @@ async function askCloseCensus(census: CloseCensus, copy: ConfirmCopy): Promise<b
     (copy.detail === undefined ? "" : `\n\n${copy.detail}`);
   try {
     return await ask(message, {
-      title: copy.title,
+      title: tr(copy.title),
       kind: "warning",
-      okLabel: copy.okLabel,
-      cancelLabel: "Cancel",
+      okLabel: tr(copy.okLabel),
+      cancelLabel: tr("Cancel"),
     });
   } catch (err: unknown) {
     console.error("Close prompt failed:", err);

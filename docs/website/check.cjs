@@ -84,6 +84,19 @@ async function checkDiscovery(browser, base) {
       assert.equal(app.softwareVersion, require("../../package.json").version);
       assert.equal(app.downloadUrl, await page.locator(".actions a").first().getAttribute("href"));
       assert.equal(app.image, image);
+      const screenshots = await page
+        .locator(".choice")
+        .evaluateAll((nodes) =>
+          nodes.map((b) => new URL(b.dataset.src, document.baseURI).pathname.split("/").pop()),
+        );
+      assert.deepEqual(
+        app.screenshot,
+        screenshots.map((name) => home + "assets/" + name),
+      );
+      assert.equal(screenshots.length, 4);
+      const file = await ctx.request.get(base + "assets/" + screenshots[0]);
+      assert.equal(file.status(), 200);
+      assert.equal((await file.body()).readUInt32BE(16), 1200);
     }
     assert.equal(images.size, 2);
     console.log("Sitemap, canonical URLs, alternate languages, app data and both social cards OK");
@@ -134,10 +147,14 @@ async function checkDiscovery(browser, base) {
         assert.equal(px, 0, "overflow " + locale + " " + width);
       }
       assert.equal(await page.locator("html").getAttribute("lang"), locale);
-      for (const [id, key] of ["workspace", "accounts", "resume"].entries()) {
+      for (const [id, key] of ["quota", "history", "background", "tools"].entries()) {
         await page.locator(".choice").nth(id).click();
         await page.locator("#shot img").evaluate((el) => el.decode());
-        assert((await page.locator("#shot img").getAttribute("src")).includes(key + ".png"));
+        assert(
+          (await page.locator("#shot img").getAttribute("src")).endsWith(
+            key + "-" + locale + "-" + require("../../package.json").version + ".png",
+          ),
+        );
         await page.locator("#shot").click();
         assert(await page.locator("#zoom").isVisible());
         await page.keyboard.press("Escape");
@@ -178,7 +195,7 @@ async function checkDiscovery(browser, base) {
           ),
         ),
       );
-      console.log(locale, "OK, 9 widths, 3 screenshots, demo, checksum, FAQ, downloads");
+      console.log(locale, "OK, 9 widths, 4 screenshots, demo, checksum, FAQ, downloads");
     }
     await page.setViewportSize({ width: 390, height: 844 });
     await page.locator(".hamburger").click();

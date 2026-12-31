@@ -27,7 +27,12 @@ const write = (name, value) => fs.writeFileSync(path.join(out, name), value);
 const copy = (src, dest) =>
   fs.copyFileSync(path.join(root, src), path.join(assets, dest ?? path.basename(src)));
 copy(".github/assets/icon.svg");
-for (const key of ["workspace", "accounts", "resume"]) copy("docs/images/" + key + ".png");
+const gallery = ["quota", "history", "background", "tools"];
+const screenshot = (key, lang) => key + "-" + lang + "-" + version + ".png";
+for (const lang of ["en", "vi"]) {
+  for (const key of gallery)
+    copy("docs/images/" + version + "/" + key + "-" + lang + ".png", screenshot(key, lang));
+}
 for (const key of ["codex", "claude", "gemini", "opencode", "copilot"])
   copy("src/assets/agent-" + key + ".svg", key + ".svg");
 for (const key of ["latin", "vietnamese", "latin-ext"])
@@ -130,6 +135,7 @@ const demos = [
     "search.test.ts",
   ],
 ];
+const langName = (t, english, vietnamese) => (t === vi ? vietnamese : english);
 function preview(t, a) {
   const panel = (d, i) => `<div class="session" id="session-${i}" ${i ? "hidden" : ""}>
  <div class="console"><div class="bar"><img src="${a}${d[4]}.svg" alt="">${d[5]}<span>•••</span></div>
@@ -148,7 +154,7 @@ function preview(t, a) {
  <div><em>➜</em> <b>${d[0]}</b> <i>git:(${d[1]})</i> <span class="cursor"></span></div></div></div></div>`;
   return `<figure class="demo" aria-label="${t.demo}"><div class="app">
  <div class="winbar"><img src="${a}icon.svg" alt="">AgentDock <small>v${version}</small><span>—　□　×</span></div>
- <div class="desk"><aside aria-label="${t.projects}"><div class="tools"><span>${icon("branch")} Worktree</span><span>${icon("folder")} Folder</span><span>${icon("plus")} Agent</span></div>
+ <div class="desk"><aside aria-label="${t.projects}"><div class="tools"><span>${icon("branch")} Worktree</span><span>${icon("folder")} ${langName(t, "Folder", "Thư mục")}</span><span>${icon("plus")} ${langName(t, "Agent", "Trợ lý")}</span></div>
  ${demos.map((d, i) => `<button class="project" aria-pressed="${i === 0}" aria-controls="session-${i}">${icon("folder")}${d[0]}<small>${icon("branch")}${d[1]}</small><small><u></u>${d[2]} <b>${d[3]}</b></small></button>`).join("")}</aside>
  ${demos.map(panel).join("")}</div></div><figcaption>${t.demo}</figcaption></figure>`;
 }
@@ -169,7 +175,7 @@ function render(t, lang) {
 <html lang="${lang}"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-${metadata(t, lang, { version, repo, installer: dl + files[0], release })}
+${metadata(t, lang, { version, repo, installer: dl + files[0], release, shots: gallery.map((key) => screenshot(key, lang)) })}
 <meta name="theme-color" content="#060910">
 <link rel="icon" type="image/png" sizes="192x192" href="${a}icon-192.png">
 <link rel="apple-touch-icon" href="${a}icon-192.png">
@@ -213,10 +219,10 @@ ${preview(t, a)}
     )
     .join("")}</div>
 </section>
-<section id="features" class="wrap section"><div class="eyebrow">${t.features}</div><h2>${t.featuresTitle}</h2>
+<section id="features" class="wrap section"><div class="eyebrow">${t.features} · v${version}</div><h2>${t.featuresTitle}</h2>
 <div class="explore"><div class="choices">
-${t.cards.map(([symbol, label, detail], i) => `<button class="choice" aria-pressed="${i === 0}" aria-controls="shot" data-alt="${t.cards[i][3]}" data-src="${a + ["workspace", "accounts", "resume"][i]}.png">${icon(symbol)}<span><strong>${label}</strong><span>${detail}</span></span></button>`).join("")}</div>
-<figure class="shot"><button id="shot" aria-label="${t.zoom}"><img src="${a}workspace.png" alt="${t.cards[0][3]}" loading="lazy"><span>${icon("expand")}</span></button><figcaption>${t.data}</figcaption></figure>
+${t.cards.map(([symbol, label, detail], i) => `<button class="choice" aria-pressed="${i === 0}" aria-controls="shot" data-alt="${t.cards[i][3]}" data-src="${a + screenshot(gallery[i], lang)}">${icon(symbol)}<span><strong>${label}</strong><span>${detail}</span></span></button>`).join("")}</div>
+<figure class="shot"><button id="shot" aria-label="${t.zoom}"><img src="${a + screenshot(gallery[0], lang)}" alt="${t.cards[0][3]}" loading="lazy"><span>${icon("expand")}</span></button><figcaption>${t.data} · ${t.zoom}</figcaption></figure>
 </div></section>
 <section class="start" id="start"><div class="wrap section"><div class="eyebrow">${t.nav[1]}</div>
 <h2>${t.stepsTitle}</h2>

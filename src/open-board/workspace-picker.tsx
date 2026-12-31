@@ -1,3 +1,4 @@
+import { tr } from "../lib/desktop";
 import { CaretDown, Check, Folder, FolderPlus, type Icon } from "@phosphor-icons/react";
 import { useSignal } from "@preact/signals";
 import { useEffect, useLayoutEffect, useRef } from "preact/hooks";
@@ -51,7 +52,7 @@ export function WorkspacePicker(props: WorkspacePickerProps) {
   const paths = pickerPaths(props.value, props.paths);
   const labelOf = (path: string): string => props.labels?.get(path) ?? workspaceLabel(path);
   const labels = paths.map(labelOf);
-  const current = props.value === null ? "Choose a folder" : labelOf(props.value);
+  const current = props.value === null ? tr("Choose a folder") : labelOf(props.value);
   const menuRows = (): HTMLButtonElement[] =>
     Array.from(root.current?.querySelectorAll<HTMLButtonElement>('[role^="menuitem"]') ?? []);
 

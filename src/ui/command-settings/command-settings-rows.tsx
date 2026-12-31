@@ -10,6 +10,7 @@ import { PageResetBar } from "../settings/page-reset-bar";
 import { SETTINGS_CATEGORIES } from "../settings/settings-categories";
 import { SettingsGroup } from "../settings/settings-group";
 import { ThemeGallery } from "../settings/theme-gallery";
+import { DesktopSettings } from "../desktop";
 import { AboutRows } from "./command-settings-about";
 import { AddCommandRow } from "./command-settings-add-command";
 import { AgentsRefresh } from "./command-settings-agent-row";
@@ -215,6 +216,7 @@ export function PieceMount({
     case "theme":
       return (
         <LegacyBox area={area} label="Theme">
+          <DesktopSettings />
           <SettingsGroup settingKey="themeId">
             <ThemeGallery />
           </SettingsGroup>

@@ -19,7 +19,7 @@ function escape(s) {
     .replaceAll(">", "&gt;");
 }
 
-export function metadata(t, lang, { version, repo, installer, release }) {
+export function metadata(t, lang, { version, repo, installer, release, shots }) {
   const canonical = pages[lang];
   const image = home + "assets/" + shareFile(lang);
   const title = escape(t.title),
@@ -61,7 +61,7 @@ export function metadata(t, lang, { version, repo, installer, release }) {
         downloadUrl: installer,
         license: repo + "/blob/main/LICENSE",
         image,
-        screenshot: home + "assets/workspace.png",
+        screenshot: shots.map((file) => home + "assets/" + file),
         featureList: t.cards.map((card) => card[1]),
         offers: { "@type": "Offer", price: 0, priceCurrency: "USD", url: release },
       },

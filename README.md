@@ -6,31 +6,33 @@
   <strong>English</strong> · <a href="README.vi.md">Tiếng Việt</a>
 </p>
 <p align="center">
-  Run coding agents side by side on Windows, choose a Codex account for each project,<br />and see remaining quota right next to the folder name.
+  Run Codex and Claude Code side by side on Windows.<br />Pick a profile per project, compare quotas and keep terminals running in the tray.
 </p>
 <p align="center">
-  <strong><a href="https://github.com/duogbachdev/AgentDock/releases/download/v2.14.2/AgentDock-2.14.2-win-x64-setup.exe">Download for Windows x64</a></strong>
-  &nbsp; · &nbsp; <a href="https://github.com/duogbachdev/AgentDock/releases/download/v2.14.2/AgentDock-2.14.2-win-x64-portable.zip">Portable ZIP</a>
-  &nbsp; · &nbsp; <a href="https://github.com/duogbachdev/AgentDock/releases/tag/v2.14.2">v2.14.2</a>
+  <strong><a href="https://github.com/duogbachdev/AgentDock/releases/download/v2.15.0/AgentDock-2.15.0-win-x64-setup.exe">Download for Windows x64</a></strong>
+  &nbsp; · &nbsp; <a href="https://github.com/duogbachdev/AgentDock/releases/download/v2.15.0/AgentDock-2.15.0-win-x64-portable.zip">Portable ZIP</a>
+  &nbsp; · &nbsp; <a href="https://github.com/duogbachdev/AgentDock/releases/tag/v2.15.0">v2.15.0</a>
   &nbsp; · &nbsp; <a href="https://agentdock.duogbach.tech/">Website</a>
   &nbsp; · &nbsp; <a href="LICENSE">MIT</a>
 </p>
 
-**New in 2.14.2** · [Resume conversations](#resume-a-codex-conversation) · [Run projects in parallel](#run-two-projects-at-once)
+**New in 2.15.0** · [Background mode](#keep-work-running) · [Account suggestions](#compare-codex-accounts) · [Search messages](#find-a-conversation) · [Setup](#get-started)
 
-![Three projects with two Codex accounts in the sidebar, a coding session on the left and test results on the right.](docs/images/workspace.png)
+![AgentDock comparing five-hour and weekly quotas for Personal, Studio and Lab and recommending Studio for atlas-web.](docs/images/2.15.0/quota-en.png)
 
-*Windows screenshots use sample data and simulated terminal output. The Resume dialog shows v2.14.2. The workspace, New task and Accounts views show v2.14.1.*
+*Windows screenshots show AgentDock 2.15.0 with sample accounts, conversations and projects.*
 
-## What you can do
+## What’s new
 
-| Task | How it works |
+| When you want to… | In AgentDock |
 | --- | --- |
-| Resume a saved chat | Search local Codex conversations across folders and profiles, then reopen one in its original folder. |
-| Work across projects | Open local folders, clone a repository or create a Git worktree for a separate branch. |
-| Code and test side by side | Run Codex or Claude Code in one pane and your usual shell in another. Browse files and review changes in Explorer. |
-| Separate work and personal accounts | Give each Codex profile a name and color. Assign it to a folder so new sessions start with the right sign-in. |
-| Check limits before starting | See the remaining percentage and reset time for each available quota window. The sidebar highlights low quota below 20%. |
+| Leave a build running | Close the last window to keep the terminals running in the Windows tray. |
+| Choose a Codex profile | Compare the suggested account with the current one before confirming a folder change. |
+| Check quota at a glance | See remaining percentages and reset countdowns, with optional alerts at 20%, 10%, 5% and reset. |
+| Find a previous answer | Search stored messages, pin a chat, mark favorites or give a conversation a local name. |
+| Set up another computer | Use the setup wizard to check for Codex, Claude Code and Git and open their installation guides. |
+| Switch languages | Select English or Vietnamese without changing what runs in the terminal. |
+| Check for a new version | In **Settings → About**, check GitHub on demand and choose when to download. |
 
 ## Get started
 
@@ -39,58 +41,56 @@
 <details>
 <summary>Verify the Windows download with PowerShell</summary>
 
-In the download folder, run the command for your file and compare the result with its entry in [SHA256SUMS.txt](https://github.com/duogbachdev/AgentDock/releases/download/v2.14.2/SHA256SUMS.txt).
+In the download folder, run the command for your file and compare the result with its entry in [SHA256SUMS.txt](https://github.com/duogbachdev/AgentDock/releases/download/v2.15.0/SHA256SUMS.txt).
 
 ```powershell
-Get-FileHash .\AgentDock-2.14.2-win-x64-setup.exe -Algorithm SHA256
-Get-FileHash .\AgentDock-2.14.2-win-x64-portable.zip -Algorithm SHA256
+Get-FileHash .\AgentDock-2.15.0-win-x64-setup.exe -Algorithm SHA256
+Get-FileHash .\AgentDock-2.15.0-win-x64-portable.zip -Algorithm SHA256
 ```
 
 </details>
 
-1. **Install AgentDock.** Run the Windows x64 installer, or extract the entire portable ZIP and open `AgentDock.exe`. Keep the extracted files together.
-2. **Set up a CLI.** Install [Codex CLI](https://developers.openai.com/codex/cli/) or another supported agent separately. Restart AgentDock if it was open during installation. You can also use **Terminal** on its own.
-3. **Open a trusted project.** On **New task**, choose **Open folder…** or **Clone repository…**. Check the folder and account above the agent buttons, then select **Codex**, **Claude Code** or **Terminal**.
+1. **Install AgentDock.** Run the Windows x64 setup file or extract the entire ZIP and open `AgentDock.exe`. If you’re upgrading, finish active tasks and quit the previous version first.
+2. **Choose your language and tools.** The wizard checks for [Codex CLI](https://developers.openai.com/codex/cli/), [Claude Code](https://code.claude.com/docs/en/setup) and [Git](https://git-scm.com/download/win). Install the tools you use separately. Quit from the tray and reopen if a newly installed CLI is missing.
+3. **Start a task.** On **New task**, choose **Open folder…**, clone a repository or create a Git worktree. Select a trusted folder, check the account and open Codex, Claude Code or a plain terminal.
 
-On first use, Codex may ask you to configure its [Windows sandbox](https://developers.openai.com/codex/windows/). Choose the default setup with administrator approval when available. The non-admin option provides weaker isolation.
+![Setup wizard showing the detected tools and links to installation guides.](docs/images/2.15.0/tools-en.png)
 
-![New task with atlas-web selected, the Studio profile and buttons for Claude Code, Codex and Terminal](docs/images/start.png)
+Codex may ask you to set up its [Windows sandbox](https://developers.openai.com/codex/windows/) on first use. Try asking *“Find the test command for this project. Leave files unchanged.”* Press **Ctrl+Shift+D** to run tests in a second pane. Use Explorer to inspect files and changes.
 
-Try a first prompt such as *“Find the test command for this project and explain what it runs. Leave the files unchanged.”* Press **Ctrl+Shift+D** to open a second pane and run the command yourself.
+## Keep work running
 
-## Resume a Codex conversation
+Open a second project with **Folder**, launch another agent and switch between projects in the sidebar. Both sessions stay active. With **Run in background** enabled, closing the last window hides AgentDock in the Windows system tray. Click the tray icon to return.
 
-1. Click **Resume** on **New task** or beside a folder’s assigned account. In a Codex terminal, you can also type `/resume` at an empty prompt and press **Enter**.
-2. Search by first message, folder, profile name or session ID. The list loads older conversations in batches. Use **Show more** to see more matches.
-3. Select a conversation. AgentDock opens a new tab in the original folder with the original Codex profile. The folder’s default account stays the same. Check the signed-in account with `/status`.
+Right-click the tray icon and select **Quit AgentDock** to exit. Closing a terminal, quitting the app or shutting down Windows stops the affected commands. Resume can reopen a saved chat, but you must restart interrupted commands.
 
-![Resume Codex showing two conversations from different folders and profiles](docs/images/resume.png)
+![Appearance settings for language, background mode, Windows startup and setup.](docs/images/2.15.0/background-en.png)
 
-**Where history comes from.** AgentDock reads saved, unarchived interactive sessions in the system Codex home and your added profiles. A chat started in Orca or another terminal appears only if Codex saved it in one of those locations. AgentDock cannot recover deleted chats or read another app’s private history. If the CLI opens its own picker, use the **Resume** button for the cross-profile list.
+Use **Settings → Appearance** to change the language, disable background mode, start AgentDock with Windows or reopen the setup wizard.
 
-## Run two projects at once
+## Compare Codex accounts
 
-Keep the first session open. Click **Folder**, add the second project, then launch an agent there. Click either session in the sidebar to switch. Both terminals keep running, even when the projects use different Codex accounts.
+1. Select **Settings → Accounts → Add account**, name the profile, choose a color and sign in with ChatGPT in your browser.
+2. Click **Choose folder…** and select a project. The dashboard compares the lowest remaining percentage across the available windows of each connected profile. In the example above, Studio has 88% left for five hours and 72% for the week. Its score is 72%.
+3. To accept a suggestion, choose **Use account… → Confirm**. You can also pick a profile yourself. Open a **new terminal** and run `/status` in Codex to check the account.
 
-Version 2.14.2 also fixes a Windows issue that could hide a running tab when Git and the folder picker used different path separators or capitalization.
+The most specific folder rule wins. Running terminals keep their original account, even after `cd`. Assign worktrees outside the folder tree separately. Set a model and reasoning effort in **Launch defaults** if needed.
 
-**Closing a terminal or quitting AgentDock stops its processes.** Resume restores a saved conversation. An interrupted command needs to be started again.
-
-## Codex accounts by folder
-
-For example, use **Studio** for `atlas-web` and `orbit-api`, and **Personal** for `pocket-notes`. Each project remembers its assignment.
-
-1. Go to **Settings → Accounts → Add account**. Pick a name and color, select **Sign in with ChatGPT** and finish in the browser. Verify the email on the account card.
-2. Select **Choose folder…**, pick `atlas-web` and click **Use Studio for this folder**. Repeat for the other folders. Optionally set a model and reasoning effort under **Launch defaults**.
-3. Open a **new terminal** in that folder. In Codex, run `/status` to confirm the account. To change it later, click the account label in the sidebar or right-click the branch and choose **Change Codex account**.
-
-![Accounts settings with Studio assigned to atlas-web, two quota windows per account and a low quota warning for Personal](docs/images/accounts.png)
-
-**Reading the percentages.** Personal has 14% left in the five-hour window and 82% in the weekly window in this example. The sidebar shows the lower value. Use **Refresh quota** to check again. Profiles signed into the same ChatGPT account share its limits. AgentDock never rotates accounts automatically.
-
-**Which account wins?** The closest matching folder rule applies to new terminals. Existing terminals keep their original account, even after `cd`. Assign worktrees outside the folder tree separately.
+A dash means no recent reading. **Refresh quota** checks added profiles. The system default is shown separately and excluded from suggestions. Multiple profiles signed into the same account share its limits. Windows notifications must be enabled to receive alerts. A reset alert needs a fresh reading.
 
 [Account setup, storage and troubleshooting](docs/operations/codex-accounts.md)
+
+## Find a conversation
+
+Click **Resume** on **New task** or next to an assigned account. In Codex, you can also enter `/resume` at an empty prompt.
+
+- Search by title, folder, profile or session ID. Turn on **Search message content** to include stored user and assistant messages.
+- Use the pin, star and pencil to pin a chat, mark a favorite or rename it locally. **Favorites only** narrows the list.
+- Choose a result to open a new tab with the original folder and profile. The current folder assignment stays unchanged.
+
+![Resume Codex with message search, four conversations, a pin and a favorite.](docs/images/2.15.0/history-en.png)
+
+AgentDock reads saved, unarchived Codex conversations from the system Codex home and added profiles. A session from Orca or another terminal appears only if it was saved there. Deleted conversations and private histories in other apps cannot be recovered. Use **Resume** if the CLI shows its own picker.
 
 ## Windows shortcuts
 
@@ -106,7 +106,7 @@ For example, use **Studio** for `atlas-web` and `orbit-api`, and **Personal** fo
 
 - **Permissions.** Fresh installs use each CLI’s default approvals and sandbox settings. Existing presets and sessions are preserved. Review **Settings → Agents** before granting extra access.
 - **Local profiles.** Each added profile has its own `CODEX_HOME` under `%APPDATA%\AgentDock Terminal\codex-profiles`. Keep this directory private. Processes running as your Windows user can still access other profiles.
-- **Network and updates.** AgentDock sends no usage analytics or crash reports to the upstream developer. CLIs and online features contact their respective services. Download updates manually from [Releases](https://github.com/duogbachdev/AgentDock/releases).
+- **Network and updates.** AgentDock sends no usage analytics or crash reports to the upstream developer. CLIs and online features contact their respective services. Choose **Settings → About → Check** to query GitHub for a stable version. Select **View downloads** to open its release page. AgentDock never downloads or installs updates automatically. Get builds from [Releases](https://github.com/duogbachdev/AgentDock/releases).
 
 ## Build from source
 

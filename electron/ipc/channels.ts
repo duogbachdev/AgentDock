@@ -12,6 +12,10 @@
 export const CHANNELS = {
   attentionBadgeSet: "attention_badge_set",
   notificationOpenSettings: "notification_open_settings",
+  desktopOptions: "desktop_options",
+  desktopTools: "desktop_tools",
+  desktopRelease: "desktop_release",
+  historySearch: "history_search",
   codexAccounts: "codex_accounts",
   agentLimitsSnapshot: "agent_limits_snapshot",
   spawnShell: "spawn_shell",
@@ -240,6 +244,7 @@ export const CHANNELS = {
 
 /** Events: main → renderer, fire and forget. */
 export const EVENTS = {
+  desktopChanged: "desktop-changed",
   notificationActivated: "notification:activated",
   ptyOutput: "pty:output",
   ptyExit: "pty:exit",

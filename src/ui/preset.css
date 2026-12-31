@@ -26,6 +26,7 @@
 @source "./project-rail";
 @source "./command-settings";
 @source "./agent-dock";
+@source "./desktop";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 @import "@fontsource-variable/inter/wght.css";

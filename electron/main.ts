@@ -1,4 +1,5 @@
 import "./windows-profile";
+import { desktopService } from "./desktop";
 
 // Logging must never be the crash. A dev run whose terminal is gone (or a
 // build started from one) gets EIO/EPIPE on every console write, and an
@@ -107,6 +108,7 @@ const MONACO_SMOKE = process.env.DECK_MONACO_SMOKE === "1";
 const MONACO_SMOKE_RENDERER_DIR = path.join(__dirname, "..", "..", "dist-monaco-smoke-renderer");
 
 const windows = new Map<string, BrowserWindow>();
+const desktop = desktopService(windows);
 const registry = new WindowRegistry();
 const quitFlight = new QuitFlight();
 // Per-window, separate from the app-wide quit prompt: two windows may prompt
@@ -351,6 +353,10 @@ function createWindow(label: string): BrowserWindow {
       // and already killed the panes through `prepareForInstall`. Prompting
       // again would ask a question the user has answered and deadlock the
       // install behind it.
+      return;
+    }
+    if (desktop.minimize(window)) {
+      event.preventDefault();
       return;
     }
     // Abort FIRST, census second. `window_close.rs` states the order is
@@ -775,6 +781,7 @@ app.on("second-instance", () => {
     if (existing.isMinimized()) {
       existing.restore();
     }
+    existing.show();
     existing.focus();
   }
 });
@@ -792,6 +799,7 @@ app.whenReady().then(async () => {
   }
   // Every initial shell must inherit a bound endpoint and the installation's
   // hook script. Registration failure keeps registry-based discovery available.
+  desktop.start();
   await hookServer.listen();
   // Same reason: the wrappers must exist before any pane's shell asks for them.
   agentShell = await provisionAgentShell(app.getPath("userData"), undefined, undefined, {
@@ -832,6 +840,7 @@ app.on("before-quit", (event) => {
   // default unconditionally — so the two paths are fixed differently on
   // purpose.
   if (paneIds.length === 0 && !dirtyFiles.anyDirty()) {
+    desktop.exit();
     return;
   }
   // No window can answer, so there is nobody to prompt. Rust's `exit_policy`
@@ -846,6 +855,8 @@ app.on("before-quit", (event) => {
   event.preventDefault();
   // Exactly one window is asked, behind the app-wide in-flight lock: a second
   // quit while the dialog is open must do nothing.
+  const target = windows.get(label);
+  if (target && !target.isVisible()) target.show();
   const requestId = quitFlight.tryBegin(label);
   if (requestId === null) {
     return;
@@ -860,7 +871,12 @@ app.on("before-quit", (event) => {
     // Sent even when nothing is busy: the renderer auto-confirms a census that
     // is empty in BOTH dimensions, but only after flushing debounced state to
     // disk. Every window's unsaved files, deduplicated — quit ends them all.
-    if (!emitTo(label, EVENTS.quitRequested, censusFor(requestId, infos, dirtyFiles.all()))) {
+    // PowerShell functions and built-ins can be active without any child process.
+    // Let a Windows quit guard count open terminals even when the census says idle.
+    const census = censusFor(requestId, infos, dirtyFiles.all());
+    const request =
+      process.platform === "win32" ? { ...census, openTerminals: paneIds.length } : census;
+    if (!emitTo(label, EVENTS.quitRequested, request)) {
       quitFlight.finish(requestId);
     }
   })();

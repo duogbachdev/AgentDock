@@ -1,3 +1,4 @@
+import { initDesktop } from "./lib/desktop";
 import { observeAccounts } from "./ui/agent-dock/account-store";
 import { render } from "preact";
 import "@xterm/xterm/css/xterm.css";
@@ -20,6 +21,7 @@ async function main(): Promise<void> {
   // effect would paint the Open board for one frame in a window whose whole
   // job is to show an adopted pane.
   const boot = await defaultTransferClient.windowBootMode();
+  await initDesktop(boot.kind === "normal").catch(() => {});
   await initSettings();
   // Before the first render, so the frame is laid out at the stored zoom.
   bindGuiZoom();
@@ -45,7 +47,7 @@ async function main(): Promise<void> {
   if (!root) {
     throw new Error("#root element not found");
   }
-  await observeAccounts();
+  await observeAccounts(boot.kind === "normal");
   render(<App boot={boot} />, root);
 }
 

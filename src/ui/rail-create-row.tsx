@@ -1,3 +1,4 @@
+import { tr } from "../lib/desktop";
 import { FolderPlus, GitFork, Plus, type Icon } from "@phosphor-icons/react";
 import { useEffect, useRef } from "preact/hooks";
 import {
@@ -104,7 +105,7 @@ function CreateButton({
         }}
       >
         <DeckIcon icon={icon} size={ROW_ICON} />
-        {!column && <span>{verb}</span>}
+        {!column && <span>{tr(verb)}</span>}
       </button>
       {!column && tooltip.anchor !== null && (
         <ActionTooltip

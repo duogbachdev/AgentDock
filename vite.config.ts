@@ -2,6 +2,7 @@
 // typed. Importing it from "vite" instead would make the `test` block below a
 // type error, and dropping that block silently breaks 276 component tests.
 import { defineConfig } from "vitest/config";
+import { localizedRenderer } from "./scripts/localize-renderer.mjs";
 import preact from "@preact/preset-vite";
 import tailwindcss from "@tailwindcss/vite";
 import { fileURLToPath } from "node:url";
@@ -32,7 +33,7 @@ export default defineConfig(async () => ({
   // Tailwind compiles only a stylesheet that imports it (`src/ui/preset.css`); `styles.css`
   // and its partials pass through untouched. The `@` alias is the one the shadcn CLI writes
   // into generated imports (`components.json`).
-  plugins: [presetControlsInTests, preact(), tailwindcss()],
+  plugins: [presetControlsInTests, localizedRenderer(), preact(), tailwindcss()],
   resolve: { alias: { "@": fileURLToPath(new URL("./src", import.meta.url)) } },
   // Relative asset paths: Electron loads index.html over file://, where the
   // default absolute "/assets/..." resolves to the filesystem root, 404s, and

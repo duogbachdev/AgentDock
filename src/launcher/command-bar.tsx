@@ -1,3 +1,4 @@
+import { AccountLink } from "../ui/agent-dock/accounts";
 import { CaretDown, DownloadSimple, FolderOpen, GitBranch, Warning } from "@phosphor-icons/react";
 import { useLayoutEffect, useRef, useState } from "preact/hooks";
 import type { AgentOption } from "../lib/agent-catalog";
@@ -294,6 +295,7 @@ export function CommandBar(props: CommandBarProps) {
           <Kbd>⇧</Kbd> adds
         </span>
       </div>
+      <AccountLink folder={currentPath} />
       {props.failure ? (
         <div class="command-bar__failure" role="alert">
           <DeckIcon icon={Warning} size={ROW_ICON} />

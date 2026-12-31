@@ -1,3 +1,5 @@
+import { desktop, say } from "../../../lib/desktop";
+import { invoke } from "../../../host/bridge";
 import { useSignal } from "@preact/signals";
 import { openUrl } from "../../../host/shell-host";
 import { appVersion } from "../../../updater/app-version";
@@ -40,6 +42,7 @@ const CHECK_RESULT_DESC: Readonly<Record<UpdateCheckResult, string>> = {
  * Settings' About rows: both are doors onto the one state machine.
  */
 export function useAboutUpdate() {
+  const answer = useSignal("");
   const controller = activeUpdateController.value;
   const busy = useSignal(false);
   const lastCheck = useSignal<UpdateCheckResult | null>(null);
@@ -77,6 +80,40 @@ export function useAboutUpdate() {
 
   const working = phase === "downloading" || phase === "installing";
   const version = appVersion.value;
+  if (desktop.value.win) {
+    const tag = answer.value.startsWith("v") ? answer.value : "";
+    return {
+      desc:
+        "AgentDock " +
+        desktop.value.version +
+        " · " +
+        (tag
+          ? say("Available: ", "Bản mới: ") + tag
+          : answer.value === "current"
+            ? say("Up to date", "Đang dùng bản mới nhất")
+            : answer.value === "error"
+              ? say("Cannot reach GitHub", "Không kết nối được GitHub")
+              : say("Manual updates only", "Chỉ cập nhật thủ công")),
+      label: busy.value
+        ? say("Checking…", "Đang kiểm tra…")
+        : tag
+          ? say("View downloads ↗", "Xem bản tải ↗")
+          : say("Check", "Kiểm tra"),
+      disabled: busy.value,
+      press: async () => {
+        if (busy.value) return;
+        busy.value = true;
+        try {
+          if (tag) await openUrl(RELEASE_NOTES_URL + "/tag/" + tag);
+          else answer.value = (await invoke<string | null>("desktop_release")) ?? "current";
+        } catch {
+          answer.value = "error";
+        } finally {
+          busy.value = false;
+        }
+      },
+    };
+  }
   if (controller === null) {
     return {
       desc: version ? `AgentDock ${version} · Manual updates only` : "Manual updates only",

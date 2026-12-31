@@ -4,12 +4,12 @@ export const en = {
   skip: "Skip to content",
   language: "Language",
   title: "AgentDock — Codex & Claude Code Terminal for Windows",
-  meta: "Run Codex and Claude Code in parallel on Windows. Assign ChatGPT accounts by folder, track quotas and resume chats. Download AgentDock for free.",
+  meta: "Run Codex and Claude Code on Windows. Keep terminals running in the tray, compare account quotas and search saved Codex chats. Free in English and Vietnamese.",
   share: "One terminal for",
   new: "What’s new",
   headline: ["All your coding agents.", "One terminal."],
   intro:
-    "Run Codex and Claude Code side by side in AgentDock. Choose a ChatGPT account per project and resume saved chats on Windows.",
+    "Run Codex and Claude Code side by side on Windows. Choose an account per project, check quota and keep working in the background.",
   get: "Download for Windows",
   portable: "Portable ZIP",
   free: "Free and open source",
@@ -19,25 +19,31 @@ export const en = {
   agents: "Works with the tools you already use",
   more: "and other CLIs",
   features: "Inside AgentDock",
-  featuresTitle: "Keep each project in context.",
+  featuresTitle: "From your first launch to your next session.",
   cards: [
     [
-      "panels",
-      "Parallel terminals",
-      "Run a test suite next to a coding agent. Switch to another folder while both keep running, or use a Git worktree for a separate branch.",
-      "A Codex session and test results in adjacent terminal panes.",
-    ],
-    [
       "user",
-      "Accounts and quota",
-      "Assign work and personal Codex profiles to different folders. See remaining quota and reset times before starting the next task.",
-      "Account settings with per-folder assignments and quota windows.",
+      "Compare Codex quotas",
+      "See five-hour and weekly limits together. AgentDock suggests a profile for your folder and waits for your confirmation before switching.",
+      "Quota dashboard recommending Studio for atlas-web after comparing three Codex profiles.",
     ],
     [
       "history",
-      "Resume a conversation",
-      "Search by first message, folder, profile or session ID. Reopen the conversation in its original folder and profile without changing your project defaults.",
-      "Resume picker with saved conversations from two profiles.",
+      "Find a previous answer",
+      "Search saved messages, pin a conversation or mark it as a favorite. Rename it locally and reopen it with the original folder and account.",
+      "Codex conversation picker with message search, a pinned chat and a favorite.",
+    ],
+    [
+      "panels",
+      "Close the window, keep working",
+      "Leave terminals running in the Windows system tray. Click the AgentDock icon to return to the same sessions.",
+      "Settings for background mode, Windows startup and language.",
+    ],
+    [
+      "globe",
+      "Set up in your language",
+      "Choose English or Vietnamese. The setup wizard checks for Codex, Claude Code and Git and links to each tool’s install guide.",
+      "Setup wizard with detected Codex CLI, Claude Code and Git installations.",
     ],
   ],
   zoom: "Enlarge screenshot",
@@ -50,8 +56,8 @@ export const en = {
       "Choose the Windows x64 installer, or extract the entire ZIP and open <code>AgentDock.exe</code>. The build is unsigned. Check the file before opening it.",
     ],
     [
-      "Connect your CLI",
-      'Install <a href="https://developers.openai.com/codex/cli/">Codex CLI</a> or Claude Code separately. For Codex, open <b>Settings → Accounts → Add account</b> and sign in with ChatGPT.',
+      "Check your tools",
+      'Choose a language in setup, then install <a href="https://developers.openai.com/codex/cli/">Codex CLI</a> or Claude Code. For Codex, sign in under <b>Settings → Accounts</b>.',
     ],
     [
       "Choose a project",
@@ -69,8 +75,12 @@ export const en = {
       "Yes. In <b>Settings → Accounts</b>, choose a folder and assign its profile. Open a new terminal for the change to take effect. Existing terminals keep their profile. Profiles using the same ChatGPT account share its limits.",
     ],
     [
-      "What happens when I switch projects or quit?",
-      "Switching projects keeps your sessions running. Closing a terminal or quitting the app stops its processes. Use <b>Resume</b> or type <code>/resume</code> at an empty Codex prompt to continue a saved conversation. Restart interrupted commands yourself.",
+      "When does AgentDock alert me about quota?",
+      "Enable alerts in <b>Settings → Accounts</b> and allow Windows notifications. Added profiles can alert you at 20%, 10% and 5% remaining, and when a new reading confirms a reset. A dash means there is no recent reading.",
+    ],
+    [
+      "What happens when I close the window?",
+      "With background mode on, closing the last window keeps your projects running. Right-click the tray icon and choose <b>Quit AgentDock</b> to stop them. <b>Resume</b> or <code>/resume</code> reopens a saved chat. Restart interrupted commands yourself.",
     ],
     [
       "Can I reopen conversations from another terminal?",
@@ -83,6 +93,10 @@ export const en = {
     [
       "Where does my data go?",
       'Profiles are stored locally. AgentDock does not send usage analytics or crash reports to the upstream developer. CLIs and online features communicate with their own services. <a href="https://github.com/duogbachdev/AgentDock#privacy-and-updates">Privacy and updates ↗</a>',
+    ],
+    [
+      "How do I update AgentDock?",
+      "Open <b>Settings → About → Check</b> to check GitHub. If a newer version is available, choose <b>View downloads</b> to open its release page. You decide when to download and install.",
     ],
   ],
   bottom: "Bring your projects together.",
@@ -102,18 +116,19 @@ export const en = {
   last: "Latest release",
   launch: "Open the project guide",
 };
+
 export const vi = {
   nav: ["Tính năng", "Cách dùng", "Hỏi đáp"],
   menu: "Trình đơn",
   skip: "Đến nội dung",
   language: "Ngôn ngữ",
   title: "AgentDock — Terminal cho Codex và Claude Code trên Windows",
-  meta: "Tải AgentDock miễn phí cho Windows để chạy Codex và Claude Code song song, gán tài khoản ChatGPT theo thư mục, xem hạn mức và tiếp tục hội thoại đã lưu.",
+  meta: "Chạy Codex và Claude Code trên Windows, giữ terminal chạy nền, so sánh hạn mức từng tài khoản và tìm tin nhắn cũ. Tải AgentDock miễn phí, có giao diện tiếng Việt.",
   share: "Một terminal cho",
   new: "Có gì mới",
   headline: ["Nhiều trợ lý lập trình.", "Một terminal."],
   intro:
-    "Chạy Codex và Claude Code song song trên Windows với AgentDock. Chọn tài khoản ChatGPT cho từng dự án và mở lại hội thoại đã lưu.",
+    "Chạy Codex và Claude Code song song trên Windows. Chọn tài khoản cho từng dự án, xem hạn mức và giữ terminal chạy nền.",
   get: "Tải cho Windows",
   portable: "Bản ZIP",
   free: "Miễn phí và mã nguồn mở",
@@ -123,25 +138,31 @@ export const vi = {
   agents: "Dùng cùng các công cụ bạn quen thuộc",
   more: "và các CLI khác",
   features: "Bên trong AgentDock",
-  featuresTitle: "Mỗi dự án một không gian riêng.",
+  featuresTitle: "Từ lần mở đầu tiên đến phiên tiếp theo.",
   cards: [
     [
-      "panels",
-      "Terminal song song",
-      "Chạy kiểm thử bên cạnh phiên lập trình AI. Cả hai vẫn hoạt động khi bạn chuyển sang thư mục khác. Dùng Git worktree để làm việc trên một nhánh riêng.",
-      "Phiên Codex và kết quả kiểm thử trong hai khung terminal.",
-    ],
-    [
       "user",
-      "Tài khoản và hạn mức",
-      "Gán tài khoản Codex công việc và cá nhân cho các thư mục khác nhau. Xem hạn mức còn lại và thời điểm đặt lại trước khi bắt đầu việc mới.",
-      "Màn hình gán hồ sơ theo thư mục và xem hạn mức từng tài khoản.",
+      "So sánh hạn mức Codex",
+      "Xem hạn mức 5 giờ và tuần. AgentDock gợi ý hồ sơ cho từng thư mục và chờ bạn xác nhận trước khi đổi.",
+      "Bảng hạn mức gợi ý Studio cho thư mục atlas-web sau khi so sánh ba hồ sơ Codex.",
     ],
     [
       "history",
-      "Tiếp tục hội thoại",
-      "Tìm theo tin nhắn đầu tiên, thư mục, hồ sơ hoặc mã phiên. Mở lại đúng thư mục và hồ sơ ban đầu mà vẫn giữ tài khoản mặc định của dự án.",
-      "Danh sách hội thoại đã lưu từ hai hồ sơ Codex.",
+      "Tìm lại một câu trả lời",
+      "Tìm trong tin nhắn đã lưu. Ghim, đổi tên hoặc đánh dấu yêu thích rồi mở lại đúng thư mục và tài khoản.",
+      "Danh sách hội thoại Codex với bộ lọc nội dung, ghim và đánh dấu yêu thích.",
+    ],
+    [
+      "panels",
+      "Đóng cửa sổ, giữ phiên chạy",
+      "Để các terminal tiếp tục chạy trong khay hệ thống Windows. Nhấp biểu tượng AgentDock để quay lại.",
+      "Cài đặt chạy nền, khởi động cùng Windows và lựa chọn ngôn ngữ.",
+    ],
+    [
+      "globe",
+      "Thiết lập bằng tiếng Việt",
+      "Chọn tiếng Việt hoặc tiếng Anh. Trình thiết lập kiểm tra Codex, Claude Code và Git, kèm hướng dẫn cài từng công cụ.",
+      "Trình thiết lập tiếng Việt đã tìm thấy Codex CLI, Claude Code và Git.",
     ],
   ],
   zoom: "Phóng to ảnh",
@@ -154,12 +175,12 @@ export const vi = {
       "Chạy bộ cài Windows x64 hoặc giải nén toàn bộ ZIP rồi mở <code>AgentDock.exe</code>. Bản này chưa ký số. Hãy kiểm tra tệp trước khi mở.",
     ],
     [
-      "Kết nối công cụ AI",
-      'Cài riêng <a href="https://developers.openai.com/codex/cli/">Codex CLI</a> hoặc Claude Code. Với Codex, vào <b>Settings → Accounts → Add account</b> rồi đăng nhập ChatGPT.',
+      "Kiểm tra công cụ",
+      'Chọn ngôn ngữ khi thiết lập, sau đó cài <a href="https://developers.openai.com/codex/cli/">Codex CLI</a> hoặc Claude Code. Với Codex, đăng nhập ở <b>Cài đặt → Tài khoản</b>.',
     ],
     [
       "Chọn dự án",
-      "Nhấn <b>Open folder</b>, chọn thư mục bạn tin cậy và mở trợ lý AI. Nhấn <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>D</kbd> để chia đôi terminal.",
+      "Nhấn <b>Mở thư mục</b>, chọn thư mục bạn tin cậy và mở trợ lý AI. Nhấn <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>D</kbd> để chia đôi terminal.",
     ],
   ],
   faqTitle: "Câu hỏi thường gặp",
@@ -170,11 +191,15 @@ export const vi = {
     ],
     [
       "Tôi có thể dùng tài khoản ChatGPT riêng cho mỗi dự án không?",
-      "Có. Vào <b>Settings → Accounts</b>, chọn thư mục và gán hồ sơ. Mở terminal mới để áp dụng. Các terminal đang mở vẫn giữ hồ sơ cũ. Những hồ sơ đăng nhập cùng tài khoản ChatGPT dùng chung hạn mức.",
+      "Có. Vào <b>Cài đặt → Tài khoản</b>, chọn thư mục và gán hồ sơ. Mở terminal mới để áp dụng. Các terminal đang mở vẫn giữ hồ sơ cũ. Những hồ sơ đăng nhập cùng tài khoản ChatGPT dùng chung hạn mức.",
     ],
     [
-      "Khi tôi chuyển dự án hoặc thoát ứng dụng thì sao?",
-      "Khi chuyển dự án, các phiên vẫn chạy. Đóng terminal hoặc thoát ứng dụng sẽ dừng các tiến trình tương ứng. Nhấn <b>Resume</b> hoặc gõ <code>/resume</code> ở dòng nhập trống của Codex để tiếp tục hội thoại đã lưu. Bạn cần chạy lại lệnh đã bị gián đoạn.",
+      "Khi nào tôi nhận được cảnh báo hạn mức?",
+      "Bật cảnh báo trong <b>Cài đặt → Tài khoản</b> và cho phép thông báo Windows. Các hồ sơ đã thêm có thể báo khi còn 20%, 10%, 5% và khi có dữ liệu mới xác nhận hạn mức đã đặt lại. Dấu gạch ngang nghĩa là chưa có số liệu mới.",
+    ],
+    [
+      "Đóng cửa sổ có dừng tác vụ không?",
+      "Khi bật chạy nền, bạn có thể đóng cửa sổ cuối và để các dự án tiếp tục chạy. Muốn dừng hẳn, nhấp chuột phải vào biểu tượng ở khay hệ thống rồi chọn <b>Thoát AgentDock</b>. Dùng <b>Tiếp tục</b> hoặc <code>/resume</code> để mở lại hội thoại đã lưu. Lệnh đã dừng cần được chạy lại.",
     ],
     [
       "Tôi có thể mở lại hội thoại từ terminal khác không?",
@@ -187,6 +212,10 @@ export const vi = {
     [
       "Dữ liệu của tôi được lưu ở đâu?",
       'Hồ sơ được lưu trên máy. AgentDock không gửi thống kê sử dụng hay báo cáo sự cố cho tác giả dự án gốc. Các CLI và tính năng trực tuyến vẫn kết nối với dịch vụ tương ứng. <a href="https://github.com/duogbachdev/AgentDock/blob/main/README.vi.md#quyền-riêng-tư-và-cập-nhật">Quyền riêng tư và cập nhật ↗</a>',
+    ],
+    [
+      "Cập nhật AgentDock bằng cách nào?",
+      "Vào <b>Cài đặt → Giới thiệu → Kiểm tra</b> để kiểm tra phiên bản trên GitHub. Khi có bản mới, chọn <b>Xem bản tải</b> để mở trang phát hành. Ứng dụng không tự tải hay tự cài đặt.",
     ],
   ],
   bottom: "Đưa các dự án về một nơi.",

@@ -273,3 +273,18 @@ describe("installQuitGuard", () => {
     expect(quit.cancel).not.toHaveBeenCalled();
   });
 });
+
+it("asks before quitting an apparently idle Windows shell and honors cancel", async () => {
+  const request = closeRequestOrNull({ ...idleRequest, openTerminals: 1 });
+  expect(request?.openTerminals).toBe(1);
+  const deps = {
+    ask: vi.fn().mockResolvedValue(false),
+    flush: vi.fn(),
+    confirm: vi.fn(),
+    cancel: vi.fn(),
+  };
+  await createQuitFlow(deps)(request!);
+  expect(deps.ask).toHaveBeenCalledWith(expect.stringContaining("terminals (1)"));
+  expect(deps.cancel).toHaveBeenCalledWith(idleRequest.requestId);
+  expect(deps.confirm).not.toHaveBeenCalled();
+});

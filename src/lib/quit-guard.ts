@@ -1,3 +1,4 @@
+import { say } from "./desktop";
 import { listen, type UnlistenFn } from "../host/bridge";
 import {
   confirmMessage,
@@ -15,6 +16,7 @@ import {
  * result travels with the request so the dialog never has to ask twice.
  */
 export interface CloseRequest {
+  readonly openTerminals?: number;
   readonly requestId: number;
   /** Distinct process names, already deduplicated by Rust. */
   readonly busyProcesses: readonly string[];
@@ -71,6 +73,11 @@ export function closeRequestOrNull(raw: unknown): CloseRequest | null {
   }
   return {
     requestId: value.requestId,
+    ...(typeof value.openTerminals === "number" &&
+    Number.isSafeInteger(value.openTerminals) &&
+    value.openTerminals > 0
+      ? { openTerminals: value.openTerminals }
+      : {}),
     busyProcesses: names as string[],
     busyPanes: value.busyPanes,
     fullyNamed: value.fullyNamed,
@@ -120,7 +127,12 @@ export function createQuitFlow(
     // panes with `fullyNamed: false` — and auto-confirming there kills agents
     // with no prompt. `quit-flow.ts`'s `allIdle` states the rule ("`unknown` is
     // NOT idle") but nothing enforced it on this side.
-    if (request.fullyNamed && request.busyPanes === 0 && request.dirtyFiles.length === 0) {
+    if (
+      !request.openTerminals &&
+      request.fullyNamed &&
+      request.busyPanes === 0 &&
+      request.dirtyFiles.length === 0
+    ) {
       await finish(true);
       return;
     }
@@ -132,15 +144,27 @@ export function createQuitFlow(
     let accepted = false;
     try {
       const message =
-        (request.fullyNamed
-          ? confirmMessage(
-              request.busyProcesses,
-              copy.action,
-              request.busyPanes,
-              request.dirtyFiles,
+        request.openTerminals &&
+        request.fullyNamed &&
+        request.busyPanes === 0 &&
+        request.dirtyFiles.length === 0
+          ? say(
+              "Quitting will close all open terminals (" +
+                request.openTerminals +
+                ") and stop their commands. Quit AgentDock?",
+              "Thoát sẽ đóng tất cả terminal đang mở (" +
+                request.openTerminals +
+                ") và dừng lệnh đang chạy. Thoát AgentDock?",
             )
-          : unknownMessage(copy.action, request.dirtyFiles)) +
-        (copy.detail === undefined ? "" : `\n\n${copy.detail}`);
+          : (request.fullyNamed
+              ? confirmMessage(
+                  request.busyProcesses,
+                  copy.action,
+                  request.busyPanes,
+                  request.dirtyFiles,
+                )
+              : unknownMessage(copy.action, request.dirtyFiles)) +
+            (copy.detail === undefined ? "" : `\n\n${copy.detail}`);
       accepted = await deps.ask(message);
     } catch (err: unknown) {
       console.error("Close prompt failed:", err);

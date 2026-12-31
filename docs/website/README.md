@@ -13,7 +13,7 @@ node docs/website/check.cjs
 
 The build outputs a static site in `docs/website/dist`. Preview checks use Chrome and Playwright, a temporary localhost server, and isolated browser contexts. Screenshots go to the ignored `dist-electron-app/page-checks` directory. To run against the public site pass the URL including its trailing slash as the first argument to the check.
 
-Edit `copy.mjs` for translations, `build.mjs` for markup, and `site.css` and `site.js` for styling and interaction. Real screenshots come from `docs/images`. The interactive terminal in the hero uses sample project data and never executes commands. The build copies bundled Inter font files and the license.
+Edit `copy.mjs` for translations, `build.mjs` for markup, and `site.css` and `site.js` for styling and interaction. The interactive gallery uses localized screenshots from `docs/images/<version>` with the suffixes `-en.png` and `-vi.png`. Capture both languages on an isolated profile with sample data before changing versions. The build copies each shot to a versioned asset URL. The interactive terminal in the hero uses sample project data and never executes commands. The build copies bundled Inter font files and the license.
 
 ## Search and link previews
 

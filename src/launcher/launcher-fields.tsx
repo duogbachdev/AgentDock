@@ -1,3 +1,4 @@
+import { tr } from "../lib/desktop";
 import { ArrowUp, ArrowsOutSimple, CaretDown, Folder } from "@phosphor-icons/react";
 import type { AgentOption } from "../lib/agent-catalog";
 import { AGENT_LOGOS } from "../lib/agent-logos";
@@ -249,7 +250,7 @@ export function LauncherFields(props: LauncherFieldsProps) {
   }
 
   const workspaceName =
-    draft.workspacePath === null ? "Choose a folder" : workspaceLabel(draft.workspacePath);
+    draft.workspacePath === null ? tr("Choose a folder") : workspaceLabel(draft.workspacePath);
 
   return (
     <div class={`nt-composer ${props.compact ? "nt-composer--compact" : ""}`}>

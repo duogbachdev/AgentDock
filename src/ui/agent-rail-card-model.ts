@@ -3,6 +3,7 @@
  * checkout ordering and naming. The parent rail model owns tabs/projects;
  * this module owns the checkout boundary so neither file grows into both domains.
  */
+import { tr } from "../lib/desktop";
 import { BUILTIN_AGENTS } from "../lib/agent-catalog";
 import type { PaneAgent } from "../lib/process-info";
 import { SESSION_AGENTS, type SessionEntry } from "../lib/session-history";
@@ -148,7 +149,7 @@ export function stateWord(
   if (state === "ended" && typeof exitCode === "number" && exitCode !== 0) {
     return `Exited ${exitCode}`;
   }
-  return state === "idle" && pane.confidence === "unknown" ? "No signal" : STATE_WORD[state];
+  return tr(state === "idle" && pane.confidence === "unknown" ? "No signal" : STATE_WORD[state]);
 }
 
 /**

@@ -1,0 +1,82 @@
+.ad-wizard {
+  margin: auto;
+  width: min(92vw, 550px);
+  max-height: 88vh;
+  overflow: auto;
+  background: var(--bg-surface, #191919);
+  color: var(--text, #eee);
+  border: 1px solid var(--hair-strong, #444);
+  border-radius: 14px;
+  padding: 24px;
+  font: inherit;
+  font-size: 13px;
+  line-height: 1.55;
+  box-shadow: 0 20px 70px #0005;
+}
+.ad-wizard::backdrop {
+  background: #0009;
+}
+.ad-wizard[open] {
+  display: block;
+}
+.ad-wizard header,
+.ad-wizard footer,
+.ad-tool,
+.ad-languages {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.ad-wizard header {
+  justify-content: space-between;
+  color: var(--text-muted, #aaa);
+  font-size: 12px;
+}
+.ad-wizard h2 {
+  font-size: 21px;
+  line-height: 1.3;
+  font-weight: 600;
+  margin: 20px 0 10px;
+}
+.ad-wizard p,
+.ad-wizard ol {
+  color: var(--text-muted, #aaa);
+  margin: 12px 0 18px;
+}
+.ad-wizard ol {
+  padding-left: 20px;
+  list-style: decimal;
+}
+.ad-wizard li {
+  margin-bottom: 12px;
+}
+.ad-wizard footer {
+  padding-top: 16px;
+  margin-top: 20px;
+}
+.ad-wizard footer span,
+.ad-tool strong {
+  flex: 1;
+}
+.ad-wizard .ad-languages {
+  margin: 16px 0;
+}
+.ad-tool {
+  padding: 10px 0;
+  font-size: 12px;
+}
+.ad-tool span {
+  color: var(--text-muted, #aaa);
+  margin-right: 8px;
+}
+.ad-tool .ad-ok {
+  color: #37b485;
+}
+.ad-preferences {
+  margin-bottom: 10px;
+}
+.ad-preferences .cfg-row,
+.ad-wizard .cfg-row {
+  white-space: normal;
+}

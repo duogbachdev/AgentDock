@@ -22,6 +22,8 @@ files:
   - "!node_modules/@sentry/**"
   - "!node_modules/electron-updater/**"
 extraResources:
+  - from: build/icon.ico
+    to: agentdock.ico
   - from: LICENSE
     to: LICENSE-AgentDock.txt
 win:

@@ -1,3 +1,18 @@
+# AgentDock 2.15.0 for Windows
+
+- Keep sessions running in the Windows system tray, optionally start with Windows and confirm quit with terminals open.
+- Compare Codex quotas and reset times, get alerts and review a suggested profile before assigning a folder.
+- Search saved Codex messages and organize conversations with pins, favorites and local names.
+- Set up tools in English or Vietnamese and switch languages in Appearance.
+- Check this repository for stable releases on demand. Downloads and installation remain manual.
+
+[English and Vietnamese guide](docs/operations/windows-2.15.md)
+
+# AgentDock 2.14.2 for Windows
+
+- Resume saved local Codex sessions in their original profiles.
+- Keep running terminals visible while switching between Windows projects.
+
 # AgentDock 2.14.1 for Windows
 
 - Use the normal confirmation and sandbox settings of each CLI on fresh installations. Existing custom commands stay intact.

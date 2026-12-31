@@ -4,6 +4,7 @@
  * token usage and session history, plus the accelerator-suspend signal a
  * Shortcuts row sends while recording a chord.
  */
+import { searchMessages } from "../sessions/search";
 import { createAccounts } from "../agent-limits/codex-accounts";
 import path from "node:path";
 import { app, BrowserWindow, ipcMain, type IpcMainInvokeEvent } from "electron";
@@ -148,6 +149,9 @@ export function registerServices(deps: RegisterServicesDeps): void {
       throw new Error("the usage scan failed", { cause: error });
     }
   });
+  ipcMain.handle(CHANNELS.historySearch, (event, { query }) =>
+    searchMessages(app.getPath("home"), event.sender, query),
+  );
   ipcMain.handle(CHANNELS.sessionsList, (_event, { limit, codexOffset }) =>
     codexOffset !== undefined
       ? codexHistoryPage(app.getPath("home"), codexOffset, _event.sender)
