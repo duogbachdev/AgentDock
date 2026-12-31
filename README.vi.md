@@ -9,16 +9,25 @@
   Chạy Codex và Claude Code song song trên Windows.<br />Gán tài khoản theo dự án, theo dõi hạn mức và giữ terminal chạy khi đóng cửa sổ.
 </p>
 <p align="center">
-  <strong><a href="https://github.com/duogbachdev/AgentDock/releases/download/v2.16.0/AgentDock-2.16.0-win-x64-setup.exe">Tải bộ cài Windows x64</a></strong>
-  &nbsp; · &nbsp; <a href="https://github.com/duogbachdev/AgentDock/releases/download/v2.16.0/AgentDock-2.16.0-win-x64-portable.zip">Bản ZIP di động</a>
-  &nbsp; · &nbsp; <a href="https://github.com/duogbachdev/AgentDock/releases/tag/v2.16.0">v2.16.0</a>
+  <strong><a href="https://github.com/duogbachdev/AgentDock/releases/download/v2.17.0/AgentDock-2.17.0-win-x64-setup.exe">Tải bộ cài Windows x64</a></strong>
+  &nbsp; · &nbsp; <a href="https://github.com/duogbachdev/AgentDock/releases/download/v2.17.0/AgentDock-2.17.0-win-x64-portable.zip">Bản ZIP di động</a>
+  &nbsp; · &nbsp; <a href="https://github.com/duogbachdev/AgentDock/releases/tag/v2.17.0">v2.17.0</a>
   &nbsp; · &nbsp; <a href="https://agentdock.duogbach.tech/vi/">Trang giới thiệu</a>
   &nbsp; · &nbsp; <a href="LICENSE">MIT</a>
 </p>
 
-**Mới trong 2.16.0** · [Trung tâm thông báo](#trung-tâm-thông-báo) · [Cập nhật trong ứng dụng](#cập-nhật-trong-ứng-dụng) · [Bắt đầu](#bắt-đầu-sử-dụng)
+[Bắt đầu](#bắt-đầu-sử-dụng) · [Cập nhật trong ứng dụng](#cập-nhật-trong-ứng-dụng) · [Tài khoản và hạn mức](#so-sánh-tài-khoản-codex) · [Tiếp tục hội thoại](#tìm-lại-hội-thoại)
 
-> **Đang dùng 2.15.0 hoặc cũ hơn?** Lưu công việc, thoát hẳn AgentDock ở khay hệ thống rồi chạy bộ cài 2.16.0 một lần. Từ phiên bản này, bạn có thể tải và cài các bản mới ngay trong ứng dụng. Bản ZIP vẫn cập nhật thủ công.
+## Có gì mới trong 2.17.0?
+
+Mở **Cài đặt → Giới thiệu** để xem chữ ký Windows của ứng dụng đang chạy. AgentDock cho biết chữ ký hợp lệ, chưa ký, chữ ký không hợp lệ hoặc Windows chưa thể xác minh.
+
+![Mục Giới thiệu của AgentDock 2.17.0 cho biết bản ZIP đang chạy chưa có chữ ký Windows.](docs/images/2.17.0/about-vi.png)
+
+**Bản Windows này chưa ký số.** Quy trình ký qua SignPath đã được chuẩn bị và đang chờ duyệt. Khi cập nhật trong ứng dụng, AgentDock kiểm tra riêng chữ ký của người duy trì trên tệp thông tin cập nhật và mã SHA-512 của bộ cài.
+
+- **Đã cài 2.16.0?** Vào **Cài đặt → Giới thiệu → Kiểm tra** để tải bản mới. Cài đặt khi bạn có thể dừng các phiên terminal.
+- **Đang dùng 2.15.0 hoặc cũ hơn?** Thoát hẳn từ khay hệ thống và chạy bộ cài một lần. Với bản di động, giải nén ZIP mới vào thư mục trống.
 
 ## Trung tâm thông báo
 
@@ -47,11 +56,11 @@ AgentDock chặn cài đặt nếu còn tệp chưa lưu trong trình chỉnh s�
 <details>
 <summary>Kiểm tra tệp tải về bằng PowerShell</summary>
 
-Mở PowerShell tại thư mục tải về, chạy lệnh tương ứng và đối chiếu kết quả với đúng tên tệp trong [SHA256SUMS.txt](https://github.com/duogbachdev/AgentDock/releases/download/v2.16.0/SHA256SUMS.txt).
+Mở PowerShell tại thư mục tải về, chạy lệnh tương ứng và đối chiếu kết quả với đúng tên tệp trong [SHA256SUMS.txt](https://github.com/duogbachdev/AgentDock/releases/download/v2.17.0/SHA256SUMS.txt).
 
 ```powershell
-Get-FileHash .\AgentDock-2.16.0-win-x64-setup.exe -Algorithm SHA256
-Get-FileHash .\AgentDock-2.16.0-win-x64-portable.zip -Algorithm SHA256
+Get-FileHash .\AgentDock-2.17.0-win-x64-setup.exe -Algorithm SHA256
+Get-FileHash .\AgentDock-2.17.0-win-x64-portable.zip -Algorithm SHA256
 ```
 
 </details>
@@ -115,7 +124,7 @@ AgentDock đọc các phiên Codex đã lưu và chưa đưa vào kho lưu trữ
 - **Quyền thực thi.** Khi cài mới, AgentDock dùng cơ chế xác nhận và giới hạn truy cập mặc định của từng CLI. Các cấu hình và phiên đã lưu được giữ nguyên. Kiểm tra **Cài đặt → Trợ lý** trước khi cấp thêm quyền.
 - **Hồ sơ trên máy.** Mỗi hồ sơ thêm vào có `CODEX_HOME` riêng trong `%APPDATA%\AgentDock Terminal\codex-profiles`. Hãy giữ kín thư mục này. Tiến trình chạy dưới cùng người dùng Windows vẫn có thể đọc các hồ sơ khác.
 - **Kết nối mạng.** AgentDock không gửi thống kê sử dụng hoặc báo cáo sự cố cho tác giả dự án gốc. Các CLI và tính năng trực tuyến kết nối với dịch vụ tương ứng. Bản cài kiểm tra [GitHub của AgentDock](https://github.com/duogbachdev/AgentDock/releases) theo tùy chọn của bạn. Ứng dụng chỉ tải và cài khi bạn yêu cầu.
-- **Xác minh bản cập nhật.** Ứng dụng kiểm tra chữ ký Ed25519 của `latest.yml` và mã SHA-512 của bộ cài. Bản 2.16.0 chưa có chữ ký Windows Authenticode nên SmartScreen vẫn có thể cảnh báo. Với ZIP, tải bản mới rồi giải nén vào thư mục trống.
+- **Xác minh bản cập nhật.** Ứng dụng kiểm tra chữ ký Ed25519 của `latest.yml` và mã SHA-512 của bộ cài. Bản 2.17.0 chưa có chữ ký Windows Authenticode nên SmartScreen vẫn có thể cảnh báo. Với ZIP, tải bản mới rồi giải nén vào thư mục trống.
 
 ## Tự biên dịch từ mã nguồn
 
@@ -130,7 +139,13 @@ npm run build:windows
 
 Bộ cài và thư mục ứng dụng đã giải nén nằm trong `dist-electron-app/`. Quá trình này không tự đăng bản phát hành. Xem [hướng dẫn build trên Windows bằng tiếng Anh](docs/operations/agentdock-windows.md) dành cho AgentDock. Các tài liệu Deck cũ mô tả dự án gốc.
 
-[GitHub Actions cho Windows](.github/workflows/windows.yml) chạy kiểm thử và tạo bộ cài, ZIP, blockmap cùng mã SHA-256. Người duy trì duyệt và công bố bản phát hành. [Quy trình phát hành và SignPath](docs/operations/windows-2.16.vi.md).
+### Quy trình phát hành Windows
+
+1. Khi đẩy tag phiên bản ổn định, [GitHub Actions](.github/workflows/windows.yml) chạy kiểm thử, đóng gói ứng dụng và tạo ghi chú từ các commit.
+2. Khi bật SignPath, ứng dụng và bộ cài cần hai lượt phê duyệt riêng. Chế độ bắt buộc ký chặn bản chưa ký trong quy trình công bố.
+3. Người duy trì xác thực bộ cài cuối cùng trên máy cá nhân. [Quy trình công bố](.github/workflows/publish-windows.yml) kiểm tra các tệp, phát hành khi được yêu cầu rồi đồng bộ link tải và mã SHA-256 trên cả hai trang ngôn ngữ.
+
+[Hướng dẫn phát hành và cấu hình SignPath](docs/operations/windows-2.16.vi.md)
 
 ## Hỗ trợ và ghi công
 

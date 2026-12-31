@@ -9,16 +9,25 @@
   Run Codex and Claude Code side by side on Windows.<br />Pick a profile per project, compare quotas and keep terminals running in the tray.
 </p>
 <p align="center">
-  <strong><a href="https://github.com/duogbachdev/AgentDock/releases/download/v2.16.0/AgentDock-2.16.0-win-x64-setup.exe">Download for Windows x64</a></strong>
-  &nbsp; · &nbsp; <a href="https://github.com/duogbachdev/AgentDock/releases/download/v2.16.0/AgentDock-2.16.0-win-x64-portable.zip">Portable ZIP</a>
-  &nbsp; · &nbsp; <a href="https://github.com/duogbachdev/AgentDock/releases/tag/v2.16.0">v2.16.0</a>
+  <strong><a href="https://github.com/duogbachdev/AgentDock/releases/download/v2.17.0/AgentDock-2.17.0-win-x64-setup.exe">Download for Windows x64</a></strong>
+  &nbsp; · &nbsp; <a href="https://github.com/duogbachdev/AgentDock/releases/download/v2.17.0/AgentDock-2.17.0-win-x64-portable.zip">Portable ZIP</a>
+  &nbsp; · &nbsp; <a href="https://github.com/duogbachdev/AgentDock/releases/tag/v2.17.0">v2.17.0</a>
   &nbsp; · &nbsp; <a href="https://agentdock.duogbach.tech/">Website</a>
   &nbsp; · &nbsp; <a href="LICENSE">MIT</a>
 </p>
 
-**New in 2.16.0** · [Notification center](#notification-center) · [In-app updates](#in-app-updates) · [Get started](#get-started)
+[Get started](#get-started) · [In-app updates](#in-app-updates) · [Profiles and quotas](#compare-codex-accounts) · [Resume a chat](#find-a-conversation)
 
-> **Upgrading from 2.15.0 or earlier?** Save your work, quit AgentDock from the system tray and run the 2.16.0 installer once. You can download and install future versions from the app. Portable ZIP users continue to upgrade manually.
+## What’s new in 2.17.0
+
+Open **Settings → About** to check the Windows signature of the running app. AgentDock distinguishes a valid signature, an unsigned app, an invalid signature and a check that Windows could not complete.
+
+![AgentDock 2.17.0 About showing the unsigned Windows app status in the portable edition.](docs/images/2.17.0/about-en.png)
+
+**This Windows release is unsigned.** SignPath integration is ready for testing once approved. AgentDock verifies in-app updates separately, using the maintainer’s signed update manifest and the installer’s SHA-512 digest.
+
+- **Installed 2.16.0?** Go to **Settings → About → Check**, then download and install when your terminals can stop.
+- **On 2.15.0 or earlier?** Quit from the tray and run the installer once. For portable editions, extract the new ZIP to a fresh folder.
 
 ## Notification center
 
@@ -47,11 +56,11 @@ Unsaved changes in the built-in editor block installation. Turn scheduled checks
 <details>
 <summary>Verify the Windows download with PowerShell</summary>
 
-In the download folder, run the command for your file and compare the result with its entry in [SHA256SUMS.txt](https://github.com/duogbachdev/AgentDock/releases/download/v2.16.0/SHA256SUMS.txt).
+In the download folder, run the command for your file and compare the result with its entry in [SHA256SUMS.txt](https://github.com/duogbachdev/AgentDock/releases/download/v2.17.0/SHA256SUMS.txt).
 
 ```powershell
-Get-FileHash .\AgentDock-2.16.0-win-x64-setup.exe -Algorithm SHA256
-Get-FileHash .\AgentDock-2.16.0-win-x64-portable.zip -Algorithm SHA256
+Get-FileHash .\AgentDock-2.17.0-win-x64-setup.exe -Algorithm SHA256
+Get-FileHash .\AgentDock-2.17.0-win-x64-portable.zip -Algorithm SHA256
 ```
 
 </details>
@@ -115,7 +124,7 @@ AgentDock reads saved, unarchived Codex conversations from the system Codex home
 - **Permissions.** Fresh installs use each CLI’s default approvals and sandbox settings. Existing presets and sessions are preserved. Review **Settings → Agents** before granting extra access.
 - **Local profiles.** Each added profile has its own `CODEX_HOME` under `%APPDATA%\AgentDock Terminal\codex-profiles`. Keep this directory private. Processes running as your Windows user can still access other profiles.
 - **Network.** AgentDock sends no usage analytics or crash reports to the upstream developer. CLIs and online features contact their own services. Installed copies check [AgentDock releases on GitHub](https://github.com/duogbachdev/AgentDock/releases) according to your preferences. Downloads and installation require your input.
-- **Update verification.** The app checks the Ed25519 signature on `latest.yml` and the installer’s SHA-512 digest. Version 2.16.0 has no Windows Authenticode signature, so SmartScreen may warn. For portable upgrades, download the new ZIP and extract it to an empty folder.
+- **Update verification.** The app checks the Ed25519 signature on `latest.yml` and the installer’s SHA-512 digest. Version 2.17.0 has no Windows Authenticode signature, so SmartScreen may warn. For portable upgrades, download the new ZIP and extract it to an empty folder.
 
 ## Build from source
 
@@ -130,7 +139,13 @@ npm run build:windows
 
 The installer and unpacked app appear in `dist-electron-app/`. Local builds do not publish anything. See the [Windows build guide](docs/operations/agentdock-windows.md) for this distribution. Older Deck documents describe the upstream project.
 
-The [Windows workflow](.github/workflows/windows.yml) runs tests and builds the installer, ZIP, blockmap and SHA-256 checksums. Maintainers review and publish each release. See the [release guide](docs/operations/agentdock-windows.md).
+### How Windows releases are built
+
+1. Pushing a stable version tag starts the [Windows build](.github/workflows/windows.yml). It tests the app and drafts release notes from commits.
+2. When enabled, SignPath requests separate approvals for the app and installer. Mandatory signing blocks unsigned releases in the publication workflow.
+3. The maintainer authorizes the final installer locally. The [publication workflow](.github/workflows/publish-windows.yml) verifies the assets and publishes on request, then updates both download pages and their checksums.
+
+[Release and signing guide](docs/operations/agentdock-windows.md)
 
 ## Support and credits
 
