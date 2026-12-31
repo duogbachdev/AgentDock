@@ -31,7 +31,7 @@ export function notes(history, signed) {
       const text = subject
         .join(" ")
         .replace(/[@<>]/g, (char) => "&#" + char.charCodeAt(0) + ";")
-        .replace(/[\x00-\x1f]/g, " ")
+        .replace(/\p{Cc}/gu, " ")
         .slice(0, 250);
       return "- " + text + " (" + id.slice(0, 10) + ")";
     });
