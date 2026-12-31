@@ -12,9 +12,18 @@ const version = () =>
     : (JSON.parse(readFileSync(join(__dirname, "../../package.json"), "utf8")).version as string);
 export function desktopService(windows: Map<string, BrowserWindow>) {
   const path = join(app.getPath("userData"), "desktop-options.json");
+  const installed =
+    win && app.isPackaged && existsSync(join(process.resourcesPath, "agentdock-nsis.txt"));
   let tray: Tray | undefined;
   let exiting = false;
-  let prefs = { language: "en", background: win, setupDone: false, alerts: true };
+  let prefs = {
+    language: "en",
+    background: win,
+    setupDone: false,
+    alerts: true,
+    checkUpdates: true,
+    updateAlerts: true,
+  };
   function show() {
     const window = [...windows.values()].find((w) => !w.isVisible()) ?? [...windows.values()][0];
     if (!window || window.isDestroyed()) return;
@@ -67,6 +76,7 @@ export function desktopService(windows: Map<string, BrowserWindow>) {
     return {
       ...prefs,
       win,
+      installed,
       startup:
         win &&
         app.isPackaged &&
@@ -84,6 +94,8 @@ export function desktopService(windows: Map<string, BrowserWindow>) {
           background: win && p.background !== false,
           setupDone: p.setupDone === true,
           alerts: p.alerts !== false,
+          checkUpdates: p.checkUpdates !== false,
+          updateAlerts: p.updateAlerts !== false,
         };
       } catch {
         prefs.background = false;
@@ -99,6 +111,8 @@ export function desktopService(windows: Map<string, BrowserWindow>) {
         if (snapshot().startup !== p.startup) throw Error("Startup setting not applied");
       }
       const next = { ...prefs };
+      if (typeof p.checkUpdates === "boolean") next.checkUpdates = p.checkUpdates;
+      if (typeof p.updateAlerts === "boolean") next.updateAlerts = p.updateAlerts;
       if (p.language === "vi" || p.language === "en") next.language = p.language;
       if (typeof p.background === "boolean" && win) next.background = p.background;
       if (typeof p.setupDone === "boolean") next.setupDone = p.setupDone;
@@ -139,6 +153,8 @@ export function desktopService(windows: Map<string, BrowserWindow>) {
   return {
     start,
     show,
+    installed,
+    vietnamese: () => prefs.language === "vi",
     exit: () => {
       exiting = true;
     },

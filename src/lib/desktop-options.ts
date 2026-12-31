@@ -1,5 +1,8 @@
 export interface DesktopOptions {
   win: boolean;
+  installed?: boolean;
+  checkUpdates?: boolean;
+  updateAlerts?: boolean;
   language: "en" | "vi";
   background: boolean;
   setupDone: boolean;

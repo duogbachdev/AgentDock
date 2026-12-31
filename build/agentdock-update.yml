@@ -1,0 +1,4 @@
+provider: github
+owner: duogbachdev
+repo: AgentDock
+updaterCacheDirName: agentdock-terminal-updater

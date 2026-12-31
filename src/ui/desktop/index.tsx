@@ -53,6 +53,24 @@ export function DesktopSettings() {
             checked={d.startup}
             onToggle={() => void saveDesktop({ startup: !d.startup })}
           />
+          {d.installed && (
+            <>
+              <ToggleRow
+                label={say("Check for updates automatically", "Tự kiểm tra cập nhật")}
+                desc={say(
+                  "Check duogbachdev/AgentDock on GitHub at startup and every six hours. Download and install only on request.",
+                  "Kiểm tra duogbachdev/AgentDock trên GitHub khi mở ứng dụng và mỗi 6 giờ. Chỉ tải và cài khi bạn yêu cầu.",
+                )}
+                checked={d.checkUpdates !== false}
+                onToggle={() => void saveDesktop({ checkUpdates: d.checkUpdates === false })}
+              />
+              <ToggleRow
+                label={say("Update notifications", "Thông báo cập nhật")}
+                checked={d.updateAlerts !== false}
+                onToggle={() => void saveDesktop({ updateAlerts: d.updateAlerts === false })}
+              />
+            </>
+          )}
           <ConfigRow label={say("Setup wizard", "Thiết lập ban đầu")}>
             <Button
               size="sm"

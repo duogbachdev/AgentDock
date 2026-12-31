@@ -1,4 +1,4 @@
-import { desktop, say } from "../../../lib/desktop";
+import { desktop, say, downloadPercent } from "../../../lib/desktop";
 import { invoke } from "../../../host/bridge";
 import { useSignal } from "@preact/signals";
 import { openUrl } from "../../../host/shell-host";
@@ -66,6 +66,7 @@ export function useAboutUpdate() {
           break;
         case "available":
         case "download-failed":
+          downloadPercent.value = 0;
           await controller.download();
           break;
         default:
@@ -80,6 +81,43 @@ export function useAboutUpdate() {
 
   const working = phase === "downloading" || phase === "installing";
   const version = appVersion.value;
+  if (desktop.value.installed && controller) {
+    const labels: Record<UpdatePhase, string> = {
+      hidden: say("Check", "Kiểm tra"),
+      "check-failed": say("Retry", "Thử lại"),
+      available: say("Download", "Tải bản mới"),
+      downloading: downloadPercent.value + "%",
+      downloaded: say("Install & relaunch", "Cài và mở lại"),
+      "download-failed": say("Retry download", "Tải lại"),
+      installing: say("Installing…", "Đang cài…"),
+      "install-failed": cannotRetry
+        ? say("Reopen AgentDock", "Mở lại ứng dụng")
+        : say("Retry install", "Thử cài lại"),
+      "relaunch-failed": say("Relaunch", "Mở lại"),
+    };
+    const status =
+      phase.endsWith("failed") || (phase === "hidden" && lastCheck.value === "failed")
+        ? say("Update failed. See release notes.", "Cập nhật thất bại. Xem ghi chú phát hành.")
+        : phase === "hidden"
+          ? lastCheck.value === "current"
+            ? say("Up to date", "Đang dùng bản mới nhất")
+            : lastCheck.value === "unsupported"
+              ? say("Unavailable", "Không khả dụng")
+              : "GitHub"
+          : (phase === "downloaded"
+              ? say("Ready", "Sẵn sàng")
+              : phase === "downloading"
+                ? say("Downloading", "Đang tải")
+                : say("New version", "Bản mới")) +
+            " " +
+            view?.availableVersion;
+    return {
+      desc: "AgentDock " + desktop.value.version + " · " + status,
+      label: busy.value && phase === "hidden" ? say("Checking…", "Đang kiểm tra…") : labels[phase],
+      disabled: busy.value || working || cannotRetry,
+      press: handleUpdateAction,
+    };
+  }
   if (desktop.value.win) {
     const tag = answer.value.startsWith("v") ? answer.value : "";
     return {
@@ -93,7 +131,7 @@ export function useAboutUpdate() {
             ? say("Up to date", "Đang dùng bản mới nhất")
             : answer.value === "error"
               ? say("Cannot reach GitHub", "Không kết nối được GitHub")
-              : say("Manual updates only", "Chỉ cập nhật thủ công")),
+              : say("Portable · manual updates", "Bản di động · cập nhật thủ công")),
       label: busy.value
         ? say("Checking…", "Đang kiểm tra…")
         : tag

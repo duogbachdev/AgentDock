@@ -63,6 +63,7 @@ dist-electron/
 **/codex-profiles/
 **/auth.json
 **/accounts.json
+*.dpapi
 *.pfx
 *.p12
 *.pem

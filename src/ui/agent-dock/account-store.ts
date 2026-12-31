@@ -1,4 +1,5 @@
 import { currentLimitWindows, limitWindowLabel, type LimitWindow } from "../../lib/agent-limits";
+import { postNotice } from "../../lib/notice-center";
 import { sendAgentNotification } from "../../lib/native-notification";
 import { quotaEvent, remaining } from "../../lib/quota";
 import { desktop, say } from "../../lib/desktop";
@@ -39,11 +40,13 @@ function alertChanges(view: AccountView) {
         );
     }
   }
-  if (notify && messages.length && desktop.peek().alerts)
+  if (notify && messages.length && desktop.peek().alerts) {
+    for (const message of messages) postNotice("quota", message);
     void sendAgentNotification({
       title: say("AgentDock · Codex quota", "AgentDock · Hạn mức Codex"),
       body: messages.join("\n"),
     });
+  }
 }
 let sequence = 0;
 let timer: ReturnType<typeof setTimeout> | undefined;

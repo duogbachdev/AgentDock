@@ -13,6 +13,7 @@ export const desktop = signal<DesktopOptions>({
   version: "",
 });
 export const setupOpen = signal(false);
+export const downloadPercent = signal(0);
 export const prefError = signal(false);
 export const say = (en: string, vn: string) => (desktop.value.language === "vi" ? vn : en);
 const phrases: Record<string, string> = vi;
@@ -27,6 +28,9 @@ function adopt(value: DesktopOptions) {
 }
 export async function initDesktop(normal: boolean) {
   await listen<DesktopOptions>("desktop-changed", (e) => adopt(e.payload));
+  await listen<number>("update-progress", (e) => {
+    downloadPercent.value = e.payload;
+  });
   const state = await invoke<DesktopOptions>("desktop_options");
   adopt(state);
   setupOpen.value = normal && state.win && !state.setupDone;

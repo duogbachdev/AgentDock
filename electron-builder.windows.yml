@@ -1,4 +1,4 @@
-# Local Windows builds only. Keep the upstream release pipeline separate.
+# GitHub distribution. Release preparation is separate from publication.
 extends: ./electron-builder.yml
 appId: local.agentdock.terminal
 productName: AgentDock
@@ -14,14 +14,16 @@ publish: null
 files:
   - dist/**
   - dist-electron/electron/**/*.cjs
+  - dist-electron/electron/updater/agentdock-public.json
   - dist-electron/src/**/*.cjs
   - dist-electron/electron/vendor/**
   - package.json
   - "!dist-electron/electron/crash-reporting/**"
   - "!dist-electron/electron/telemetry/**"
   - "!node_modules/@sentry/**"
-  - "!node_modules/electron-updater/**"
 extraResources:
+  - from: build/agentdock-update.yml
+    to: app-update.yml
   - from: build/icon.ico
     to: agentdock.ico
   - from: LICENSE
@@ -33,6 +35,7 @@ win:
     - target: nsis
       arch: [x64]
 nsis:
+  include: build/agentdock.nsh
   oneClick: false
   perMachine: false
   allowToChangeInstallationDirectory: true

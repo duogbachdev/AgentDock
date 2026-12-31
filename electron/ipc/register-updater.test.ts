@@ -74,6 +74,38 @@ function setup() {
 }
 
 describe("updater IPC diagnostics", () => {
+  it("accepts only a recent, same-window and same-release installation confirmation", async () => {
+    let owner = "main";
+    const prepare = vi.fn().mockRejectedValue(new Error("Test stop before install"));
+    const approve = vi.fn().mockReturnValue(true);
+    registerUpdater({
+      provider: mocks.updater,
+      labelOf: () => owner,
+      approve,
+      prepareForInstall: prepare,
+      countOutcome: () => {},
+      census: async () => censusFor(0, [], []),
+    });
+    await invoke("update_check");
+    await invoke("update_download");
+    await expect(invoke("update_install")).rejects.toThrow("Confirm the update again");
+    await expect(confirmUpdateInstall()).resolves.toBe(true);
+    owner = "secondary";
+    await expect(invoke("update_install")).rejects.toThrow("Confirm the update again");
+    await expect(confirmUpdateInstall()).resolves.toBe(true);
+    mocks.updater.checkForUpdates.mockResolvedValueOnce({
+      isUpdateAvailable: true,
+      updateInfo: { version: "1.2.2" },
+    });
+    await invoke("update_check");
+    await invoke("update_download");
+    await expect(invoke("update_install")).rejects.toThrow("Confirm the update again");
+    expect(prepare).not.toHaveBeenCalled();
+    await expect(confirmUpdateInstall()).resolves.toBe(true);
+    await expect(invoke("update_install")).rejects.toThrow("Test stop before install");
+    await expect(invoke("update_install")).rejects.toThrow("Confirm the update again");
+    expect(prepare).toHaveBeenCalledTimes(1);
+  });
   it("ships with manual updates even in a packaged app", async () => {
     const prepareForInstall = vi.fn();
     registerUpdater({

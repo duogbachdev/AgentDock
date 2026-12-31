@@ -433,6 +433,16 @@ describe("install", () => {
     return harness;
   }
 
+  it("preserves terminals when the cached installer changed", async () => {
+    const { lifecycle, updater, prepareForInstall } = await downloaded();
+    const verifyInstaller = vi.fn().mockRejectedValue(new Error("Integrity check failed"));
+    Object.assign(updater, { verifyInstaller });
+    await expect(lifecycle.install()).rejects.toThrow("Integrity check failed");
+    expect(verifyInstaller).toHaveBeenCalledWith(AVAILABLE.updateInfo.version);
+    expect(prepareForInstall).not.toHaveBeenCalled();
+    expect(lifecycle.isInstalling()).toBe(false);
+  });
+
   it("refuses to install an update that is not downloaded", async () => {
     const { lifecycle, updater } = setup();
     updater.checkResult = AVAILABLE;

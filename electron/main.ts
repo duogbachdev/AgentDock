@@ -62,6 +62,7 @@ import { registerStore } from "./ipc/register-store";
 import { registerDialogs } from "./ipc/register-dialogs";
 import { registerBrowser, reactGrabSource } from "./ipc/register-browser";
 import { registerShell } from "./ipc/register-shell";
+import { WindowsUpdater } from "./updater/agentdock-windows";
 import { registerUpdater } from "./ipc/register-updater";
 import { registerTelemetry } from "./ipc/register-telemetry";
 import { registerAccount } from "./ipc/register-account";
@@ -713,7 +714,54 @@ ipcMain.handle(CHANNELS.offerTransfer, (event, { token, targetLabel }) => {
 });
 
 // --------------------------------------------------------------- Updater
+let approvedPanes: string | null = null;
 const updater = registerUpdater({
+  approve: desktop.installed
+    ? (version, census) => {
+        const vi = desktop.vietnamese();
+        const ids = coordinator.allPanes();
+        approvedPanes = null;
+        if (census.dirtyFiles.length) {
+          dialog.showMessageBoxSync({
+            type: "warning",
+            title: "AgentDock",
+            message: vi
+              ? "Lưu các tệp đang sửa trước khi cập nhật."
+              : "Save your open changes before updating.",
+          });
+          return false;
+        }
+        const answer = dialog.showMessageBoxSync({
+          type: "question",
+          title: "AgentDock " + version,
+          defaultId: 0,
+          cancelId: 0,
+          buttons: vi ? ["Để sau", "Cài và mở lại"] : ["Later", "Install and relaunch"],
+          message: vi ? "Cài đặt AgentDock " + version + "?" : "Install AgentDock " + version + "?",
+          detail: vi
+            ? "Ứng dụng sẽ đóng tất cả cửa sổ và dừng " +
+              ids.length +
+              " phiên terminal (" +
+              census.busyPanes +
+              " đang bận). Hãy lưu công việc trước khi tiếp tục."
+            : "All windows will close and " +
+              ids.length +
+              " terminal sessions will stop (" +
+              census.busyPanes +
+              " busy). Save your work before proceeding.",
+        });
+        if (answer !== 1) return false;
+        approvedPanes = JSON.stringify(ids);
+        return true;
+      }
+    : undefined,
+  windows: desktop.installed
+    ? () =>
+        new WindowsUpdater((percent) => {
+          for (const w of windows.values())
+            if (!w.isDestroyed()) w.webContents.send(EVENTS.updateProgress, percent);
+        })
+    : undefined,
   labelOf,
   census: async () => {
     const infos = await censusOrDeny(coordinator.allPanes());
@@ -723,6 +771,12 @@ const updater = registerUpdater({
   // handler entirely, so without this the PTYs would die with the process and
   // the debounced stores would never reach disk.
   prepareForInstall: async () => {
+    if (
+      desktop.installed &&
+      (dirtyFiles.all().length || approvedPanes !== JSON.stringify(coordinator.allPanes()))
+    )
+      throw Error("Sessions changed. Confirm the update again.");
+    approvedPanes = null;
     await pty.killAll();
     // Same best-effort final snapshot the quit chain sends; before the store
     // flush so the buffer's sent-state reaches disk with everything else.

@@ -14,6 +14,7 @@
  * answer `unsupported`, which is an honest answer rather than a false one.
  */
 import { app, ipcMain, type IpcMainInvokeEvent } from "electron";
+import type { WindowsUpdater } from "../updater/agentdock-windows";
 import { CHANNELS } from "./channels";
 import {
   createUpdateLifecycle,
@@ -26,7 +27,9 @@ import type { UpdateCounterKey } from "../telemetry/model";
 import type { BusyCensus } from "../quit-flow";
 
 export interface UpdaterDependencies {
-  /** Only injected by tests. AgentDock ships without an update provider. */
+  /** Only installed Windows builds and tests provide an updater. */
+  windows?: () => WindowsUpdater;
+  approve?: (version: string, census: BusyCensus) => boolean;
   provider?: AutoUpdaterLike & { logger: { error(value: unknown): void } | null };
   /** The window a request came from, as every other register module names it. */
   labelOf(event: IpcMainInvokeEvent): string;
@@ -64,9 +67,16 @@ export interface UpdaterHandle {
 
 export function registerUpdater(deps: UpdaterDependencies): UpdaterHandle {
   const flight = new UpdateFlight();
-  ipcMain.handle(CHANNELS.updateCensus, (event) => {
-    deps.labelOf(event);
-    return deps.census();
+  let approval: { owner: string; version: string; expires: number } | undefined;
+  ipcMain.handle(CHANNELS.updateCensus, async (event) => {
+    const owner = deps.labelOf(event);
+    const census = await deps.census();
+    if (!deps.approve || !census) return census;
+    approval = undefined;
+    const version = lifecycle.readyVersion();
+    const approved = !!version && deps.approve(version, census);
+    if (approved && version) approval = { owner, version, expires: Date.now() + 60000 };
+    return { ...census, approved };
   });
   ipcMain.handle(CHANNELS.beginUpdateCheck, (event) => flight.tryBegin(deps.labelOf(event)));
   ipcMain.handle(CHANNELS.endUpdateCheck, (event) => {
@@ -82,20 +92,39 @@ export function registerUpdater(deps: UpdaterDependencies): UpdaterHandle {
   const log = createUpdaterErrorLog(app.getPath("userData"), () => lifecycle.operation());
   const lifecycle = createUpdateLifecycle({
     loadUpdater: () => {
-      if (!deps.provider) throw new Error("AgentDock updates are manual.");
+      if (deps.windows) {
+        const updater = deps.windows();
+        updater.logger = log.logger;
+        return updater;
+      }
+      if (!deps.provider) throw new Error("No update provider.");
       deps.provider.logger = log.logger;
       return deps.provider;
     },
-    supported: app.isPackaged && deps.provider !== undefined,
+    supported: app.isPackaged && !!(deps.provider || deps.windows),
     currentVersion: app.getVersion(),
     prepareForInstall: () => deps.prepareForInstall(),
     countOutcome: (outcome) => deps.countOutcome(outcome),
     report: log.report,
   });
 
-  ipcMain.handle(CHANNELS.updateCheck, () => lifecycle.check());
+  ipcMain.handle(CHANNELS.updateCheck, () => {
+    if (deps.windows && lifecycle.isInstalling()) throw Error("Installation in progress");
+    return lifecycle.check();
+  });
   ipcMain.handle(CHANNELS.updateDownload, () => lifecycle.download());
-  ipcMain.handle(CHANNELS.updateInstall, async () => {
+  ipcMain.handle(CHANNELS.updateInstall, async (event) => {
+    if (deps.approve) {
+      const token = approval;
+      approval = undefined;
+      if (
+        !token ||
+        token.owner !== deps.labelOf(event) ||
+        token.version !== lifecycle.readyVersion() ||
+        Date.now() > token.expires
+      )
+        throw Error("Confirm the update again");
+    }
     try {
       await lifecycle.install();
     } catch (error) {

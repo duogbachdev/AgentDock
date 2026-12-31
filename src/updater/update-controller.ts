@@ -89,6 +89,7 @@ export interface UpdateControllerDependencies {
    * checks", never to "nobody checks". A duplicated download is an
    * annoyance; a silently disabled updater is a security problem.
    */
+  automatic?: () => boolean;
   claim?: () => Promise<boolean>;
   /** Release the single-flight claim. Defaults to `end_update_check`. */
   releaseClaim?: () => Promise<void>;
@@ -264,6 +265,7 @@ export function createUpdateController(deps: UpdateControllerDependencies): Upda
    * window held the claim and this window therefore checked nothing.
    */
   const claimedCheck = async (): Promise<UpdateCheckResult | null> => {
+    if (deps.automatic && !deps.automatic()) return null;
     let mine = true;
     try {
       mine = await claim();

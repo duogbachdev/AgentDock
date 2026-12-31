@@ -47,6 +47,7 @@ export class InstallHandoverError extends Error {
 
 /** The `electron-updater` surface this module uses, and nothing wider. */
 export interface AutoUpdaterLike {
+  verifyInstaller?(version: string): Promise<void>;
   autoDownload: boolean;
   autoInstallOnAppQuit: boolean;
   /**
@@ -117,6 +118,7 @@ export interface UpdateLifecycle {
   install(): Promise<void>;
   /** True from the moment the install begins until it fails. */
   isInstalling(): boolean;
+  readyVersion(): string | null;
   operation(): "check" | "download" | "install";
 }
 
@@ -344,6 +346,7 @@ export function createUpdateLifecycle(deps: UpdateLifecycleDependencies): Update
     if (installInFlight !== null) {
       return installInFlight;
     }
+    const confirmedVersion = downloadedVersion;
     lastOperation = "install";
     installInFlight = new Promise<void>((_resolve, reject) => {
       // No `resolve` is captured on purpose: success ends this process. See
@@ -365,6 +368,8 @@ export function createUpdateLifecycle(deps: UpdateLifecycleDependencies): Update
       // this process makes; a count after it would die with the process.
       deps.countOutcome("installAttempted");
       try {
+        const provider = load();
+        if (provider.verifyInstaller) await provider.verifyInstaller(confirmedVersion);
         await deps.prepareForInstall();
       } catch (error: unknown) {
         installSettle?.reject(asError(error));
@@ -407,6 +412,7 @@ export function createUpdateLifecycle(deps: UpdateLifecycleDependencies): Update
     check,
     download,
     install,
+    readyVersion: () => (downloadedVersion === availableVersion ? downloadedVersion : null),
     isInstalling: () => installInFlight !== null,
     operation: () =>
       checksInFlight > 0

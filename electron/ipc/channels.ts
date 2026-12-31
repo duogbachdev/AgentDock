@@ -244,6 +244,7 @@ export const CHANNELS = {
 
 /** Events: main → renderer, fire and forget. */
 export const EVENTS = {
+  updateProgress: "update-progress",
   desktopChanged: "desktop-changed",
   notificationActivated: "notification:activated",
   ptyOutput: "pty:output",

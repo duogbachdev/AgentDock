@@ -61,6 +61,7 @@ export async function confirmUpdateInstall(): Promise<boolean> {
       console.warn("Deck: update census is unavailable; install cancelled");
       return false;
     }
+    if ("approved" in census) return census.approved === true;
     return await confirmCloseCensus(
       {
         busyProcesses: census.busyProcesses,

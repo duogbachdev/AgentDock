@@ -18,6 +18,7 @@ import type { AgentNotificationPayload } from "../lib/native-notification";
 /** Injected dependencies — kept as three plain functions so the notifier
  * stays pure and testable without touching Tauri or the settings store. */
 export interface AgentNotifierDeps {
+  record?: (notice: AttentionNotification) => void;
   /** Whether the user has enabled agent notifications (settings.agentNotifications). */
   isEnabled: () => boolean;
   /** Live window-focus state. Native notifications are background-only — the
@@ -118,6 +119,7 @@ export function createAgentNotifier(deps: AgentNotifierDeps): AgentNotifier {
       if (n.kind === "none" || n.kind === previous) {
         return;
       }
+      if (n.kind !== "warning") deps.record?.(n);
       maybeNotify(n);
     },
 

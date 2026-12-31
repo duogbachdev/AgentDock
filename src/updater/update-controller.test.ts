@@ -37,6 +37,33 @@ function setup(
 }
 
 describe("createUpdateController", () => {
+  it("reads the latest automatic preference on startup and every six hours without blocking manual checks", async () => {
+    vi.useFakeTimers();
+    try {
+      let enabled = false;
+      const check = vi.fn().mockResolvedValue(null);
+      const { controller } = setup(null, {
+        platform: "windows",
+        automatic: () => enabled,
+        claim: async () => true,
+        releaseClaim: async () => {},
+        check,
+      });
+      await controller.start();
+      await vi.advanceTimersByTimeAsync(BACKGROUND_CHECK_INTERVAL_MS);
+      expect(check).not.toHaveBeenCalled();
+      await controller.checkNow();
+      expect(check).toHaveBeenCalledTimes(1);
+      enabled = true;
+      await vi.advanceTimersByTimeAsync(BACKGROUND_CHECK_INTERVAL_MS);
+      expect(check).toHaveBeenCalledTimes(2);
+      enabled = false;
+      await vi.advanceTimersByTimeAsync(BACKGROUND_CHECK_INTERVAL_MS);
+      expect(check).toHaveBeenCalledTimes(2);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
   it("shows two consecutive check failures and clears them on a successful retry", async () => {
     const check = vi
       .fn()

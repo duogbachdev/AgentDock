@@ -82,6 +82,7 @@ import { createTerminalManager, type TerminalManager } from "./terminal-manager"
 import { createPaneInfoPoller } from "./pane-info-poller";
 import { createAgentActivity } from "./agent-activity";
 import { createAgentAttentionTracker, type PaneAttentionSnapshot } from "./agent-attention";
+import { postNotice, noteAgent } from "../lib/notice-center";
 import { createAgentNotifier, type AgentNotifier } from "./agent-notifier";
 import type { PaneAttentionSignal } from "./pane";
 import { popClosedTab, pushClosedTab, type ClosedTabSnapshot } from "./closed-tabs";
@@ -285,6 +286,7 @@ export function createTabManager(
       isEnabled: () => settings.value.agentNotifications,
       isWindowFocused: () => windowFocused,
       send: sendAgentNotification,
+      record: noteAgent,
     });
   // Working→idle can expire with no event attached (3s of silence). The 2s
   // poll usually resyncs, but a one-shot timer per pane makes the transition
@@ -3656,6 +3658,16 @@ export function createTabManager(
         // already sent (or send a bare "none"/no-op). The tracker bookkeeping
         // and `syncViews` re-render still run as before.
         const exitSnap = tracker.noteExit(id, exitCode);
+        if (typeof exitCode === "number" && exitCode !== 0) {
+          const owner = tabs.find((t) => t.manager.paneIds().includes(id));
+          if (owner)
+            postNotice(
+              "error",
+              owner.workspacePath ? workspaceLabel(owner.workspacePath) : "Terminal",
+              "Exit " + exitCode,
+              id,
+            );
+        }
         for (const tab of tabs) {
           tab.manager.handleExit(id);
         }

@@ -3,7 +3,7 @@
   "private": true,
   "description": "AgentDock terminal for coding agents, based on SpaceVibe Deck",
   "author": "AgentDock contributors",
-  "version": "2.15.0",
+  "version": "2.16.0",
   "type": "module",
   "scripts": {
     "lint": "oxlint && prettier --check .",

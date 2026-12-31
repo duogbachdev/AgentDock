@@ -1,3 +1,13 @@
+# AgentDock 2.16.0 for Windows
+
+- Open the notification center from the bell to review completed tasks, requests for input, terminal errors, Codex quota alerts and updates. Jump to a live pane, filter unread items or mark all as read.
+- Installed copies check this repository for stable updates at launch and every six hours. Download in the app, then choose when to install and relaunch. Disable scheduled checks in Settings → Appearance.
+- Verify the signed release manifest and the installer's SHA-512 digest before updating. Unsaved editor changes block installation. The confirmation lists how many terminals will stop.
+- Portable copies continue to use manual downloads. Users on 2.15.0 or earlier need to run the new installer once.
+- Build Windows artifacts with GitHub Actions. Optional SignPath integration is available for approved projects. This release is unsigned for Windows.
+
+[Windows release and verification guide](docs/operations/agentdock-windows.md) · [Hướng dẫn tiếng Việt](docs/operations/windows-2.16.vi.md)
+
 # AgentDock 2.15.0 for Windows
 
 - Keep sessions running in the Windows system tray, optionally start with Windows and confirm quit with terminals open.

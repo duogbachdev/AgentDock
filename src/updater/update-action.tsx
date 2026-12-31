@@ -1,3 +1,4 @@
+import { desktop, downloadPercent } from "../lib/desktop";
 import { getDesktopEnvironment, type DesktopPlatform } from "../lib/platform";
 import { manualUpdateHint } from "./update-attempt";
 import type { UpdatePhase, UpdateView } from "./update-controller";
@@ -78,7 +79,28 @@ export function UpdateAction(props: UpdateActionProps) {
   const busy = view.phase === "downloading" || view.phase === "installing";
   const failed = view.phase.endsWith("-failed");
   const cannotRetry = view.phase === "install-failed" && view.installRetryable === false;
-  const label = cannotRetry ? "Install failed · Reopen AgentDock" : LABELS[view.phase];
+  const vi = desktop.value.language === "vi";
+  const label = cannotRetry
+    ? vi
+      ? "Lỗi cài đặt · Mở lại AgentDock"
+      : "Install failed · Reopen AgentDock"
+    : view.phase === "downloading"
+      ? downloadPercent.value > 0
+        ? downloadPercent.value + "%"
+        : vi
+          ? "Đang tải…"
+          : LABELS.downloading
+      : vi
+        ? {
+            "check-failed": "Kiểm tra lại",
+            available: "Tải bản mới",
+            downloaded: "Cài và mở lại",
+            "download-failed": "Tải lại",
+            installing: "Đang cài…",
+            "install-failed": "Thử cài lại",
+            "relaunch-failed": "Mở lại",
+          }[view.phase]
+        : LABELS[view.phase];
   const recovery =
     view.phase === "download-failed" || view.phase === "install-failed"
       ? manualUpdateHint(props.platform ?? getDesktopEnvironment().platform)

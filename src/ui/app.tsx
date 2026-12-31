@@ -3,7 +3,8 @@ import { AgentLaunchPage } from "../launcher/agent-launch-page";
 import { installStageLauncherCloseGuard } from "../launcher/stage-launcher-close-guard";
 import { stageLauncherEnabled } from "../launcher/stage-launcher-enabled";
 import { StageLauncherBar } from "../launcher/stage-launcher-bar";
-import { tr } from "../lib/desktop";
+import { desktop, tr, downloadPercent } from "../lib/desktop";
+import { NotificationBell, NotificationCenter } from "./desktop/notification-center";
 import { SetupWizard } from "./desktop";
 import { CodexHistoryDialog } from "./sessions/codex-history-dialog";
 import { StageLauncherForm } from "../launcher/stage-launcher-form";
@@ -408,7 +409,8 @@ export function App({ boot = { kind: "normal" } }: { boot?: BootMode } = {}) {
 
   if (updaterRef.current === null) {
     updaterRef.current = createUpdateController({
-      platform: "unsupported",
+      platform: desktop.peek().installed ? "windows" : "unsupported",
+      automatic: () => desktop.peek().checkUpdates !== false,
       check: checkForUpdate,
       confirmInstall: confirmUpdateInstall,
       flush: flushSettingsSave,
@@ -421,7 +423,7 @@ export function App({ boot = { kind: "normal" } }: { boot?: BootMode } = {}) {
       },
       recordAttempt: (targetVersion) => recordUpdateAttempt(targetVersion, Date.now()),
     });
-    activeUpdateController.value = null; // Manual distribution only.
+    activeUpdateController.value = desktop.peek().installed ? updaterRef.current : null;
     void loadAppVersion();
   }
   const updater = updaterRef.current;
@@ -934,7 +936,7 @@ export function App({ boot = { kind: "normal" } }: { boot?: BootMode } = {}) {
           reportPersistError(message);
         }
       });
-      // AgentDock has no background update checks.
+      if (desktop.peek().installed) void updater.start();
     }
     // A normal window opens the board, offering the last session rather than
     // reopening it (2026-09-27); an adopt window opens on the pane it
@@ -2275,21 +2277,32 @@ export function App({ boot = { kind: "normal" } }: { boot?: BootMode } = {}) {
   // `stageLauncher` (plan F1): the last tab's close does not leave the Open board standing.
   useEffect(() => installStageLauncherCloseGuard(), []);
   const updateAction = (
-    <UpdateAction
-      view={updatePreview ?? updater.view.value}
-      onCheck={() => {
-        if (updatePreview === null) void updater.checkNow();
-      }}
-      onDownload={() => {
-        if (updatePreview === null) void updater.download();
-      }}
-      onInstall={() => {
-        if (updatePreview === null) void updater.installAndRelaunch();
-      }}
-      onRelaunch={() => {
-        if (updatePreview === null) void updater.relaunch();
-      }}
-    />
+    <>
+      <NotificationBell />
+      <UpdateAction
+        view={
+          updatePreview ??
+          (desktop.value.updateAlerts === false && updater.view.value.phase === "available"
+            ? { ...updater.view.value, phase: "hidden" }
+            : updater.view.value)
+        }
+        onCheck={() => {
+          if (updatePreview === null) void updater.checkNow();
+        }}
+        onDownload={() => {
+          if (updatePreview === null) {
+            downloadPercent.value = 0;
+            void updater.download();
+          }
+        }}
+        onInstall={() => {
+          if (updatePreview === null) void updater.installAndRelaunch();
+        }}
+        onRelaunch={() => {
+          if (updatePreview === null) void updater.relaunch();
+        }}
+      />
+    </>
   );
   /**
    * Every overlay that covers the terminal grid. The Prompt Board targets the
@@ -3308,6 +3321,7 @@ export function App({ boot = { kind: "normal" } }: { boot?: BootMode } = {}) {
             </div>
           ) : null}
           <SetupWizard />
+          <NotificationCenter focus={focusRailPane} />
           <CodexHistoryDialog
             onResume={async (entry) => {
               const [exists] = await defaultPtyClient.dirsExist([entry.cwd]);
