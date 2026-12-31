@@ -147,7 +147,7 @@ async function checkDiscovery(browser, base) {
         assert.equal(px, 0, "overflow " + locale + " " + width);
       }
       assert.equal(await page.locator("html").getAttribute("lang"), locale);
-      for (const [id, key] of ["quota", "history", "background", "tools"].entries()) {
+      for (const [id, key] of ["notifications", "background", "quota", "history"].entries()) {
         await page.locator(".choice").nth(id).click();
         await page.locator("#shot img").evaluate((el) => el.decode());
         assert(

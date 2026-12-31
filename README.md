@@ -9,30 +9,36 @@
   Run Codex and Claude Code side by side on Windows.<br />Pick a profile per project, compare quotas and keep terminals running in the tray.
 </p>
 <p align="center">
-  <strong><a href="https://github.com/duogbachdev/AgentDock/releases/download/v2.15.0/AgentDock-2.15.0-win-x64-setup.exe">Download for Windows x64</a></strong>
-  &nbsp; · &nbsp; <a href="https://github.com/duogbachdev/AgentDock/releases/download/v2.15.0/AgentDock-2.15.0-win-x64-portable.zip">Portable ZIP</a>
-  &nbsp; · &nbsp; <a href="https://github.com/duogbachdev/AgentDock/releases/tag/v2.15.0">v2.15.0</a>
+  <strong><a href="https://github.com/duogbachdev/AgentDock/releases/download/v2.16.0/AgentDock-2.16.0-win-x64-setup.exe">Download for Windows x64</a></strong>
+  &nbsp; · &nbsp; <a href="https://github.com/duogbachdev/AgentDock/releases/download/v2.16.0/AgentDock-2.16.0-win-x64-portable.zip">Portable ZIP</a>
+  &nbsp; · &nbsp; <a href="https://github.com/duogbachdev/AgentDock/releases/tag/v2.16.0">v2.16.0</a>
   &nbsp; · &nbsp; <a href="https://agentdock.duogbach.tech/">Website</a>
   &nbsp; · &nbsp; <a href="LICENSE">MIT</a>
 </p>
 
-**New in 2.15.0** · [Background mode](#keep-work-running) · [Account suggestions](#compare-codex-accounts) · [Search messages](#find-a-conversation) · [Setup](#get-started)
+**New in 2.16.0** · [Notification center](#notification-center) · [In-app updates](#in-app-updates) · [Get started](#get-started)
 
-![AgentDock comparing five-hour and weekly quotas for Personal, Studio and Lab and recommending Studio for atlas-web.](docs/images/2.15.0/quota-en.png)
+> **Upgrading from 2.15.0 or earlier?** Save your work, quit AgentDock from the system tray and run the 2.16.0 installer once. You can download and install future versions from the app. Portable ZIP users continue to upgrade manually.
 
-*Windows screenshots show AgentDock 2.15.0 with sample accounts, conversations and projects.*
+## Notification center
 
-## What’s new
+Click the **bell** in the toolbar to see which agents finished, need your input or encountered an error. Select a notification to return to the exact terminal if it is still open. A quota alert takes you to **Accounts**.
 
-| When you want to… | In AgentDock |
+![Notification center showing a Codex quota alert and the Install and relaunch action.](docs/images/2.16.0/notifications-en.png)
+
+*Screenshots show AgentDock 2.16.0 with sample data. The 2.16.1 update shown here is simulated.*
+
+Use **Unread only** to narrow the list, mark individual items as read or select **Mark all read**. Each window keeps up to 100 notifications in memory for the current session.
+
+## In-app updates
+
+| Step | What to do |
 | --- | --- |
-| Leave a build running | Close the last window to keep the terminals running in the Windows tray. |
-| Choose a Codex profile | Compare the suggested account with the current one before confirming a folder change. |
-| Check quota at a glance | See remaining percentages and reset countdowns, with optional alerts at 20%, 10%, 5% and reset. |
-| Find a previous answer | Search stored messages, pin a chat, mark favorites or give a conversation a local name. |
-| Set up another computer | Use the setup wizard to check for Codex, Claude Code and Git and open their installation guides. |
-| Switch languages | Select English or Vietnamese without changing what runs in the terminal. |
-| Check for a new version | In **Settings → About**, check GitHub on demand and choose when to download. |
+| Check | Installed copies check GitHub for stable releases at startup and every six hours. To check now, open **Settings → About → Check**. |
+| Download | Select **Download** to start the transfer and track progress while you work. |
+| Install | Save your files, let important tasks finish and select **Install & relaunch**. Review how many terminals will stop. Choose **Later** to keep them running. |
+
+Unsaved changes in the built-in editor block installation. Turn scheduled checks and update notifications on or off independently in **Settings → Appearance**.
 
 ## Get started
 
@@ -41,11 +47,11 @@
 <details>
 <summary>Verify the Windows download with PowerShell</summary>
 
-In the download folder, run the command for your file and compare the result with its entry in [SHA256SUMS.txt](https://github.com/duogbachdev/AgentDock/releases/download/v2.15.0/SHA256SUMS.txt).
+In the download folder, run the command for your file and compare the result with its entry in [SHA256SUMS.txt](https://github.com/duogbachdev/AgentDock/releases/download/v2.16.0/SHA256SUMS.txt).
 
 ```powershell
-Get-FileHash .\AgentDock-2.15.0-win-x64-setup.exe -Algorithm SHA256
-Get-FileHash .\AgentDock-2.15.0-win-x64-portable.zip -Algorithm SHA256
+Get-FileHash .\AgentDock-2.16.0-win-x64-setup.exe -Algorithm SHA256
+Get-FileHash .\AgentDock-2.16.0-win-x64-portable.zip -Algorithm SHA256
 ```
 
 </details>
@@ -54,7 +60,7 @@ Get-FileHash .\AgentDock-2.15.0-win-x64-portable.zip -Algorithm SHA256
 2. **Choose your language and tools.** The wizard checks for [Codex CLI](https://developers.openai.com/codex/cli/), [Claude Code](https://code.claude.com/docs/en/setup) and [Git](https://git-scm.com/download/win). Install the tools you use separately. Quit from the tray and reopen if a newly installed CLI is missing.
 3. **Start a task.** On **New task**, choose **Open folder…**, clone a repository or create a Git worktree. Select a trusted folder, check the account and open Codex, Claude Code or a plain terminal.
 
-![Setup wizard showing the detected tools and links to installation guides.](docs/images/2.15.0/tools-en.png)
+![Setup wizard showing the detected tools and links to installation guides.](docs/images/2.16.0/tools-en.png)
 
 Codex may ask you to set up its [Windows sandbox](https://developers.openai.com/codex/windows/) on first use. Try asking *“Find the test command for this project. Leave files unchanged.”* Press **Ctrl+Shift+D** to run tests in a second pane. Use Explorer to inspect files and changes.
 
@@ -64,11 +70,13 @@ Open a second project with **Folder**, launch another agent and switch between p
 
 Right-click the tray icon and select **Quit AgentDock** to exit. Closing a terminal, quitting the app or shutting down Windows stops the affected commands. Resume can reopen a saved chat, but you must restart interrupted commands.
 
-![Appearance settings for language, background mode, Windows startup and setup.](docs/images/2.15.0/background-en.png)
+![Appearance settings for language, background mode, Windows startup and setup.](docs/images/2.16.0/background-en.png)
 
 Use **Settings → Appearance** to change the language, disable background mode, start AgentDock with Windows or reopen the setup wizard.
 
 ## Compare Codex accounts
+
+![Quota dashboard comparing three Codex profiles and recommending Studio for atlas-web.](docs/images/2.16.0/quota-en.png)
 
 1. Select **Settings → Accounts → Add account**, name the profile, choose a color and sign in with ChatGPT in your browser.
 2. Click **Choose folder…** and select a project. The dashboard compares the lowest remaining percentage across the available windows of each connected profile. In the example above, Studio has 88% left for five hours and 72% for the week. Its score is 72%.
@@ -88,7 +96,7 @@ Click **Resume** on **New task** or next to an assigned account. In Codex, you c
 - Use the pin, star and pencil to pin a chat, mark a favorite or rename it locally. **Favorites only** narrows the list.
 - Choose a result to open a new tab with the original folder and profile. The current folder assignment stays unchanged.
 
-![Resume Codex with message search, four conversations, a pin and a favorite.](docs/images/2.15.0/history-en.png)
+![Resume Codex with message search, four conversations, a pin and a favorite.](docs/images/2.16.0/history-en.png)
 
 AgentDock reads saved, unarchived Codex conversations from the system Codex home and added profiles. A session from Orca or another terminal appears only if it was saved there. Deleted conversations and private histories in other apps cannot be recovered. Use **Resume** if the CLI shows its own picker.
 
@@ -106,7 +114,8 @@ AgentDock reads saved, unarchived Codex conversations from the system Codex home
 
 - **Permissions.** Fresh installs use each CLI’s default approvals and sandbox settings. Existing presets and sessions are preserved. Review **Settings → Agents** before granting extra access.
 - **Local profiles.** Each added profile has its own `CODEX_HOME` under `%APPDATA%\AgentDock Terminal\codex-profiles`. Keep this directory private. Processes running as your Windows user can still access other profiles.
-- **Network and updates.** AgentDock sends no usage analytics or crash reports to the upstream developer. CLIs and online features contact their respective services. Choose **Settings → About → Check** to query GitHub for a stable version. Select **View downloads** to open its release page. AgentDock never downloads or installs updates automatically. Get builds from [Releases](https://github.com/duogbachdev/AgentDock/releases).
+- **Network.** AgentDock sends no usage analytics or crash reports to the upstream developer. CLIs and online features contact their own services. Installed copies check [AgentDock releases on GitHub](https://github.com/duogbachdev/AgentDock/releases) according to your preferences. Downloads and installation require your input.
+- **Update verification.** The app checks the Ed25519 signature on `latest.yml` and the installer’s SHA-512 digest. Version 2.16.0 has no Windows Authenticode signature, so SmartScreen may warn. For portable upgrades, download the new ZIP and extract it to an empty folder.
 
 ## Build from source
 
@@ -120,6 +129,8 @@ npm run build:windows
 ```
 
 The installer and unpacked app appear in `dist-electron-app/`. Local builds do not publish anything. See the [Windows build guide](docs/operations/agentdock-windows.md) for this distribution. Older Deck documents describe the upstream project.
+
+The [Windows workflow](.github/workflows/windows.yml) runs tests and builds the installer, ZIP, blockmap and SHA-256 checksums. Maintainers review and publish each release. See the [release guide](docs/operations/agentdock-windows.md).
 
 ## Support and credits
 

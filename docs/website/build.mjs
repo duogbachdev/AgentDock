@@ -27,7 +27,7 @@ const write = (name, value) => fs.writeFileSync(path.join(out, name), value);
 const copy = (src, dest) =>
   fs.copyFileSync(path.join(root, src), path.join(assets, dest ?? path.basename(src)));
 copy(".github/assets/icon.svg");
-const gallery = ["quota", "history", "background", "tools"];
+const gallery = ["notifications", "background", "quota", "history"];
 const screenshot = (key, lang) => key + "-" + lang + "-" + version + ".png";
 for (const lang of ["en", "vi"]) {
   for (const key of gallery)
@@ -52,6 +52,7 @@ write(".nojekyll", "");
 write("robots.txt", robots);
 write("sitemap.xml", sitemap);
 const icons = {
+  bell: '<path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21a2.8 2.8 0 0 0 4 0"/>',
   git: '<path fill="currentColor" stroke="none" d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.1.79-.25.79-.56v-2.16c-3.22.7-3.9-1.36-3.9-1.36-.52-1.34-1.28-1.7-1.28-1.7-1.05-.72.08-.7.08-.7 1.16.09 1.77 1.2 1.77 1.2 1.04 1.77 2.72 1.26 3.38.96.1-.75.4-1.26.74-1.55-2.58-.3-5.28-1.28-5.28-5.73 0-1.27.45-2.3 1.19-3.12-.12-.3-.52-1.47.11-3.08 0 0 .97-.31 3.18 1.19a11 11 0 0 1 5.8 0c2.22-1.5 3.19-1.19 3.19-1.19.63 1.61.23 2.78.11 3.08.74.82 1.19 1.85 1.19 3.12 0 4.46-2.72 5.43-5.29 5.72.42.36.78 1.06.78 2.14v3.18c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"/>',
   win: '<path fill="currentColor" stroke="none" d="M1 1h10v10H1zm12 0h10v10H13zM1 13h10v10H1zm12 0h10v10H13z"/>',
   globe:

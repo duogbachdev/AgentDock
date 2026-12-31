@@ -9,30 +9,36 @@
   Chạy Codex và Claude Code song song trên Windows.<br />Gán tài khoản theo dự án, theo dõi hạn mức và giữ terminal chạy khi đóng cửa sổ.
 </p>
 <p align="center">
-  <strong><a href="https://github.com/duogbachdev/AgentDock/releases/download/v2.15.0/AgentDock-2.15.0-win-x64-setup.exe">Tải bộ cài Windows x64</a></strong>
-  &nbsp; · &nbsp; <a href="https://github.com/duogbachdev/AgentDock/releases/download/v2.15.0/AgentDock-2.15.0-win-x64-portable.zip">Bản ZIP di động</a>
-  &nbsp; · &nbsp; <a href="https://github.com/duogbachdev/AgentDock/releases/tag/v2.15.0">v2.15.0</a>
+  <strong><a href="https://github.com/duogbachdev/AgentDock/releases/download/v2.16.0/AgentDock-2.16.0-win-x64-setup.exe">Tải bộ cài Windows x64</a></strong>
+  &nbsp; · &nbsp; <a href="https://github.com/duogbachdev/AgentDock/releases/download/v2.16.0/AgentDock-2.16.0-win-x64-portable.zip">Bản ZIP di động</a>
+  &nbsp; · &nbsp; <a href="https://github.com/duogbachdev/AgentDock/releases/tag/v2.16.0">v2.16.0</a>
   &nbsp; · &nbsp; <a href="https://agentdock.duogbach.tech/vi/">Trang giới thiệu</a>
   &nbsp; · &nbsp; <a href="LICENSE">MIT</a>
 </p>
 
-**Điểm mới của 2.15.0** · [Chạy nền](#chạy-nền-trên-windows) · [Gợi ý tài khoản](#so-sánh-tài-khoản-codex) · [Tìm tin nhắn](#tìm-lại-hội-thoại) · [Thiết lập](#bắt-đầu-sử-dụng)
+**Mới trong 2.16.0** · [Trung tâm thông báo](#trung-tâm-thông-báo) · [Cập nhật trong ứng dụng](#cập-nhật-trong-ứng-dụng) · [Bắt đầu](#bắt-đầu-sử-dụng)
 
-![AgentDock so sánh hạn mức 5 giờ và hàng tuần của Personal, Studio và Lab, đồng thời gợi ý Studio cho dự án atlas-web.](docs/images/2.15.0/quota-vi.png)
+> **Đang dùng 2.15.0 hoặc cũ hơn?** Lưu công việc, thoát hẳn AgentDock ở khay hệ thống rồi chạy bộ cài 2.16.0 một lần. Từ phiên bản này, bạn có thể tải và cài các bản mới ngay trong ứng dụng. Bản ZIP vẫn cập nhật thủ công.
 
-*Ảnh chụp AgentDock 2.15.0 trên Windows sử dụng tài khoản, hội thoại và dự án mẫu.*
+## Trung tâm thông báo
 
-## Tính năng mới
+Nhấn **biểu tượng chuông** trên thanh công cụ để biết phiên nào đã hoàn thành, đang cần bạn xác nhận hoặc gặp lỗi. Chọn thông báo để quay lại đúng terminal còn mở. Cảnh báo hạn mức đưa bạn đến trang **Tài khoản**.
 
-| Bạn muốn… | Cách dùng AgentDock |
+![Trung tâm thông báo với cảnh báo hạn mức Codex và nút Cài và mở lại.](docs/images/2.16.0/notifications-vi.png)
+
+*Ảnh chụp AgentDock 2.16.0 dùng dữ liệu mẫu. Phiên bản 2.16.1 trong ảnh chỉ minh họa quy trình cập nhật.*
+
+Lọc **Chưa đọc**, đánh dấu từng mục hoặc chọn **Đọc tất cả**. Mỗi cửa sổ giữ tối đa 100 thông báo trong bộ nhớ. Danh sách mất khi bạn thoát hẳn ứng dụng.
+
+## Cập nhật trong ứng dụng
+
+| Bước | Thao tác |
 | --- | --- |
-| Để tác vụ tiếp tục chạy | Đóng cửa sổ cuối để giữ terminal chạy trong khay hệ thống Windows. |
-| Chọn hồ sơ Codex phù hợp | So sánh tài khoản gợi ý với tài khoản hiện tại rồi xác nhận trước khi đổi cho thư mục. |
-| Theo dõi hạn mức | Xem tỷ lệ còn lại, thời gian tới lần đặt lại và bật cảnh báo ở các mốc 20%, 10%, 5% và khi đặt lại. |
-| Tìm lại câu trả lời | Tìm trong nội dung tin nhắn, ghim, đánh dấu yêu thích hoặc đổi tên hội thoại trên máy. |
-| Cài trên máy mới | Dùng trình thiết lập để kiểm tra Codex, Claude Code, Git và mở hướng dẫn cài đặt. |
-| Đổi ngôn ngữ | Chuyển giữa tiếng Việt và tiếng Anh, giữ nguyên nội dung terminal. |
-| Kiểm tra phiên bản | Vào **Cài đặt → Giới thiệu**, kiểm tra GitHub khi cần và tự chọn lúc tải về. |
+| Kiểm tra | Bản cài kiểm tra bản phát hành ổn định trên GitHub khi mở ứng dụng và mỗi 6 giờ. Để kiểm tra ngay, vào **Cài đặt → Giới thiệu → Kiểm tra**. |
+| Tải | Bấm **Tải bản mới** và theo dõi tiến trình. Bạn có thể tiếp tục làm việc trong khi tải. |
+| Cài đặt | Lưu tệp, chờ tác vụ quan trọng kết thúc và chọn **Cài và mở lại**. Hộp thoại cho biết số terminal sẽ dừng. Chọn **Để sau** để giữ phiên đang chạy. |
+
+AgentDock chặn cài đặt nếu còn tệp chưa lưu trong trình chỉnh sửa tích hợp. Bạn có thể tắt riêng **Tự kiểm tra cập nhật** và **Thông báo cập nhật** trong **Cài đặt → Giao diện**.
 
 ## Bắt đầu sử dụng
 
@@ -41,11 +47,11 @@
 <details>
 <summary>Kiểm tra tệp tải về bằng PowerShell</summary>
 
-Mở PowerShell tại thư mục tải về, chạy lệnh tương ứng và đối chiếu kết quả với đúng tên tệp trong [SHA256SUMS.txt](https://github.com/duogbachdev/AgentDock/releases/download/v2.15.0/SHA256SUMS.txt).
+Mở PowerShell tại thư mục tải về, chạy lệnh tương ứng và đối chiếu kết quả với đúng tên tệp trong [SHA256SUMS.txt](https://github.com/duogbachdev/AgentDock/releases/download/v2.16.0/SHA256SUMS.txt).
 
 ```powershell
-Get-FileHash .\AgentDock-2.15.0-win-x64-setup.exe -Algorithm SHA256
-Get-FileHash .\AgentDock-2.15.0-win-x64-portable.zip -Algorithm SHA256
+Get-FileHash .\AgentDock-2.16.0-win-x64-setup.exe -Algorithm SHA256
+Get-FileHash .\AgentDock-2.16.0-win-x64-portable.zip -Algorithm SHA256
 ```
 
 </details>
@@ -54,7 +60,7 @@ Get-FileHash .\AgentDock-2.15.0-win-x64-portable.zip -Algorithm SHA256
 2. **Chọn ngôn ngữ và công cụ.** Trình thiết lập kiểm tra [Codex CLI](https://developers.openai.com/codex/cli/), [Claude Code](https://code.claude.com/docs/en/setup) và [Git](https://git-scm.com/download/win). Bạn chỉ cần cài riêng công cụ muốn dùng. Nếu AgentDock chưa nhận công cụ mới cài, hãy thoát từ khay hệ thống rồi mở lại.
 3. **Bắt đầu tác vụ.** Ở màn hình **Tác vụ mới**, chọn **Mở thư mục…**, sao chép kho mã hoặc tạo Git worktree. Chọn thư mục bạn tin cậy, kiểm tra tài khoản rồi mở Codex, Claude Code hoặc Terminal.
 
-![Trình thiết lập hiển thị ba công cụ đã tìm thấy và nút mở hướng dẫn cài đặt.](docs/images/2.15.0/tools-vi.png)
+![Trình thiết lập hiển thị ba công cụ đã tìm thấy và nút mở hướng dẫn cài đặt.](docs/images/2.16.0/tools-vi.png)
 
 Lần đầu chạy, Codex có thể yêu cầu thiết lập [sandbox trên Windows](https://developers.openai.com/codex/windows/). Hãy thử yêu cầu *“Tìm lệnh chạy kiểm thử của dự án này. Giữ nguyên các tệp.”* Nhấn **Ctrl+Shift+D** để mở thêm một khung chạy kiểm thử. Dùng trình duyệt tệp để xem mã và thay đổi.
 
@@ -64,11 +70,13 @@ Nhấn **Thư mục** để thêm dự án thứ hai rồi mở một trợ lý 
 
 Để thoát hẳn, nhấp chuột phải vào biểu tượng rồi chọn **Thoát AgentDock**. Đóng terminal, thoát ứng dụng hoặc tắt máy sẽ dừng các lệnh tương ứng. Bạn có thể mở lại hội thoại đã lưu nhưng cần chạy lại lệnh bị gián đoạn.
 
-![Cài đặt giao diện với ngôn ngữ, chạy nền, khởi động cùng Windows và thiết lập ban đầu.](docs/images/2.15.0/background-vi.png)
+![Cài đặt giao diện với ngôn ngữ, chạy nền, khởi động cùng Windows và thiết lập ban đầu.](docs/images/2.16.0/background-vi.png)
 
 Vào **Cài đặt → Giao diện** để đổi ngôn ngữ, tắt chạy nền, bật khởi động cùng Windows hoặc mở lại trình thiết lập.
 
 ## So sánh tài khoản Codex
+
+![Hạn mức của ba hồ sơ Codex và gợi ý dùng Studio cho dự án atlas-web.](docs/images/2.16.0/quota-vi.png)
 
 1. Chọn **Cài đặt → Tài khoản → Thêm tài khoản**, đặt tên, chọn màu và đăng nhập ChatGPT trên trình duyệt.
 2. Nhấn **Chọn thư mục…** rồi chọn dự án. AgentDock lấy tỷ lệ còn lại thấp nhất trong các khoảng hạn mức của mỗi hồ sơ đã kết nối để so sánh. Trong ảnh đầu trang, Studio còn 88% hạn mức 5 giờ và 72% hạn mức tuần. Mức dùng để so sánh là 72%.
@@ -88,7 +96,7 @@ Nhấn **Tiếp tục** ở màn hình **Tác vụ mới** hoặc bên cạnh t�
 - Dùng biểu tượng ghim, sao và bút để ghim, đánh dấu yêu thích hoặc đổi tên trên máy. Bật **Chỉ mục yêu thích** để lọc nhanh.
 - Chọn kết quả để mở thẻ mới với thư mục và hồ sơ ban đầu. Tài khoản mặc định của thư mục vẫn giữ nguyên.
 
-![Tiếp tục Codex với tìm kiếm nội dung, bốn hội thoại, một mục ghim và một mục yêu thích.](docs/images/2.15.0/history-vi.png)
+![Tiếp tục Codex với tìm kiếm nội dung, bốn hội thoại, một mục ghim và một mục yêu thích.](docs/images/2.16.0/history-vi.png)
 
 AgentDock đọc các phiên Codex đã lưu và chưa đưa vào kho lưu trữ trong thư mục Codex hệ thống và các hồ sơ đã thêm. Hội thoại từ Orca hoặc terminal khác chỉ xuất hiện nếu được lưu ở đó. AgentDock không thể khôi phục hội thoại đã xóa hoặc đọc lịch sử riêng của ứng dụng khác. Dùng **Tiếp tục** nếu CLI mở danh sách riêng.
 
@@ -106,7 +114,8 @@ AgentDock đọc các phiên Codex đã lưu và chưa đưa vào kho lưu trữ
 
 - **Quyền thực thi.** Khi cài mới, AgentDock dùng cơ chế xác nhận và giới hạn truy cập mặc định của từng CLI. Các cấu hình và phiên đã lưu được giữ nguyên. Kiểm tra **Cài đặt → Trợ lý** trước khi cấp thêm quyền.
 - **Hồ sơ trên máy.** Mỗi hồ sơ thêm vào có `CODEX_HOME` riêng trong `%APPDATA%\AgentDock Terminal\codex-profiles`. Hãy giữ kín thư mục này. Tiến trình chạy dưới cùng người dùng Windows vẫn có thể đọc các hồ sơ khác.
-- **Kết nối mạng và cập nhật.** AgentDock không gửi thống kê sử dụng hay báo cáo sự cố cho tác giả dự án gốc. Các CLI và tính năng trực tuyến vẫn kết nối với dịch vụ tương ứng. Chọn **Cài đặt → Giới thiệu → Kiểm tra** để xem phiên bản mới trên GitHub. AgentDock chỉ mở trang phát hành khi bạn chọn xem bản tải. Bạn tự tải và cài từ [Releases](https://github.com/duogbachdev/AgentDock/releases).
+- **Kết nối mạng.** AgentDock không gửi thống kê sử dụng hoặc báo cáo sự cố cho tác giả dự án gốc. Các CLI và tính năng trực tuyến kết nối với dịch vụ tương ứng. Bản cài kiểm tra [GitHub của AgentDock](https://github.com/duogbachdev/AgentDock/releases) theo tùy chọn của bạn. Ứng dụng chỉ tải và cài khi bạn yêu cầu.
+- **Xác minh bản cập nhật.** Ứng dụng kiểm tra chữ ký Ed25519 của `latest.yml` và mã SHA-512 của bộ cài. Bản 2.16.0 chưa có chữ ký Windows Authenticode nên SmartScreen vẫn có thể cảnh báo. Với ZIP, tải bản mới rồi giải nén vào thư mục trống.
 
 ## Tự biên dịch từ mã nguồn
 
@@ -120,6 +129,8 @@ npm run build:windows
 ```
 
 Bộ cài và thư mục ứng dụng đã giải nén nằm trong `dist-electron-app/`. Quá trình này không tự đăng bản phát hành. Xem [hướng dẫn build trên Windows bằng tiếng Anh](docs/operations/agentdock-windows.md) dành cho AgentDock. Các tài liệu Deck cũ mô tả dự án gốc.
+
+[GitHub Actions cho Windows](.github/workflows/windows.yml) chạy kiểm thử và tạo bộ cài, ZIP, blockmap cùng mã SHA-256. Người duy trì duyệt và công bố bản phát hành. [Quy trình phát hành và SignPath](docs/operations/windows-2.16.vi.md).
 
 ## Hỗ trợ và ghi công
 
