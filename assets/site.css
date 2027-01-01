@@ -1304,3 +1304,75 @@ samp {
     transition: none !important;
   }
 }
+
+.tour {
+  border-bottom: 1px solid var(--line);
+}
+.tour-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 2.25fr) minmax(300px, 1fr);
+  gap: clamp(24px, 3.5vw, 52px);
+  align-items: center;
+  margin-top: 36px;
+}
+.tour video {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  background: #0c1a33;
+  border-radius: 16px;
+  box-shadow: 0 0 0 1px #284464, 0 18px 60px #0058cc15;
+}
+.tour-info {
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.6;
+}
+.chapters {
+  display: grid;
+  gap: 4px;
+  margin: 18px 0;
+}
+.chapters button {
+  display: flex;
+  align-items: baseline;
+  gap: 15px;
+  padding: 10px 12px;
+  border-radius: 9px;
+  color: #dbe5f6;
+  font-weight: 520;
+  line-height: 1.45;
+}
+.chapters button span {
+  color: var(--blue);
+  font: 14px/1.5 ui-monospace, Consolas, monospace;
+}
+.chapters button:hover {
+  background: #101725;
+}
+.chapters button[aria-current] {
+  color: white;
+  background: #142541;
+  box-shadow: inset 3px 0 var(--blue);
+}
+.chapters button[aria-current] span {
+  color: var(--cyan);
+}
+.tour-files {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  color: var(--blue);
+  font-size: 14px;
+  font-weight: 550;
+  margin-top: 14px;
+}
+.tour-files a:hover {
+  text-decoration: underline;
+}
+@media (max-width: 960px) {
+  .tour-grid {
+    grid-template-columns: 1fr;
+    margin-top: 24px;
+  }
+}

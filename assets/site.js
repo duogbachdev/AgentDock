@@ -132,3 +132,29 @@ else {
   draw();
   window.addEventListener("resize", draw);
 }
+
+const tour = one("#demo video");
+if (tour && tour.canPlayType("video/mp4")) {
+  const chapters = all(".chapters button");
+  const updateChapter = () => {
+    const current = chapters.findLast((button) => Number(button.dataset.second) <= tour.currentTime);
+    for (const button of chapters) {
+      if (button === current && !tour.ended) button.setAttribute("aria-current", "true");
+      else button.removeAttribute("aria-current");
+    }
+  };
+  for (const button of chapters) {
+    button.addEventListener("click", () => {
+      tour.currentTime = Number(button.dataset.second);
+      // If playback is blocked, the native controls remain available.
+      tour.play().catch(() => {});
+      if (tour.getBoundingClientRect().top < 76) {
+        tour.scrollIntoView({ block: "start" });
+      }
+    });
+  }
+  tour.addEventListener("timeupdate", updateChapter);
+  tour.addEventListener("ended", updateChapter);
+  updateChapter();
+  one(".chapters").hidden = false;
+}
