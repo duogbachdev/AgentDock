@@ -18,6 +18,14 @@
 
 [Get started](#get-started) · [In-app updates](#in-app-updates) · [Profiles and quotas](#compare-codex-accounts) · [Resume a chat](#find-a-conversation)
 
+## See AgentDock in 32 seconds
+
+[![Switch projects, compare Codex quotas and find an earlier conversation in AgentDock](docs/images/2.17.0/demo-en.gif)](https://agentdock.duogbach.tech/#demo)
+
+**[Watch the English demo by chapter](https://agentdock.duogbach.tech/#demo)** · [Open MP4](https://agentdock.duogbach.tech/assets/agentdock-demo-en.mp4)
+
+The tour uses sample data. See how to assign a Codex account to a folder at **0:11** and keep sessions running after closing the window at **0:24**.
+
 ## What’s new in 2.17.0
 
 Open **Settings → About** to check the Windows signature of the running app. AgentDock distinguishes a valid signature, an unsigned app, an invalid signature and a check that Windows could not complete.

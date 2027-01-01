@@ -18,6 +18,14 @@
 
 [Bắt đầu](#bắt-đầu-sử-dụng) · [Cập nhật trong ứng dụng](#cập-nhật-trong-ứng-dụng) · [Tài khoản và hạn mức](#so-sánh-tài-khoản-codex) · [Tiếp tục hội thoại](#tìm-lại-hội-thoại)
 
+## Xem AgentDock trong 32 giây
+
+[![Chuyển dự án, so sánh hạn mức Codex và tìm lại hội thoại trong AgentDock](docs/images/2.17.0/demo-vi.gif)](https://agentdock.duogbach.tech/vi/#demo)
+
+**[Xem video tiếng Việt theo từng tính năng](https://agentdock.duogbach.tech/vi/#demo)** · [Mở MP4](https://agentdock.duogbach.tech/assets/agentdock-demo-vi.mp4)
+
+Video minh họa bằng dữ liệu mẫu. Xem cách gán tài khoản Codex cho từng thư mục ở **0:11** và giữ phiên chạy khi đóng cửa sổ ở **0:24**.
+
 ## Có gì mới trong 2.17.0?
 
 Mở **Cài đặt → Giới thiệu** để xem chữ ký Windows của ứng dụng đang chạy. AgentDock cho biết chữ ký hợp lệ, chưa ký, chữ ký không hợp lệ hoặc Windows chưa thể xác minh.
