@@ -45,7 +45,7 @@ Gợi ý mô tả kèm câu hỏi về điều kiện tham gia
 | SIGNPATH_APP_CONFIG | Slug cấu hình ký ứng dụng |
 | SIGNPATH_SETUP_CONFIG | Slug cấu hình ký bộ cài |
 
-6. Giữ `SIGNPATH_ENABLED` và `SIGNPATH_REQUIRED` trống khi đang chờ duyệt. Sau khi cấu hình, chạy **AgentDock Windows** trên main, chỉ chọn **signpath** để thử hai lượt duyệt, mỗi lượt chờ tối đa 30 phút. Đặt `SIGNPATH_ENABLED=true` để tự gửi cả hai yêu cầu cho bản nháp. Đặt `SIGNPATH_REQUIRED=true` để luôn yêu cầu ký khi tạo bản nháp và chặn bản chưa ký trong quy trình công bố. Nếu đã yêu cầu ký mà gặp lỗi, quy trình dừng. Windows SmartScreen vẫn có thể cảnh báo.
+6. Giữ `SIGNPATH_ENABLED` và `SIGNPATH_REQUIRED` trống khi chưa có quyền ký. Sau khi cấu hình, chạy **AgentDock Windows** trên main, chỉ chọn **signpath** để thử hai lượt duyệt, mỗi lượt chờ tối đa 30 phút. Đặt `SIGNPATH_ENABLED=true` để tự gửi cả hai yêu cầu cho bản nháp. Đặt `SIGNPATH_REQUIRED=true` để luôn yêu cầu ký khi tạo bản nháp và chặn bản chưa ký trong quy trình công bố. Nếu đã yêu cầu ký mà gặp lỗi, quy trình dừng. Windows SmartScreen vẫn có thể cảnh báo.
 
 ## Phát hành từ máy của chủ dự án
 

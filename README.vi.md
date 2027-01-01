@@ -24,7 +24,7 @@ Mở **Cài đặt → Giới thiệu** để xem chữ ký Windows của ứng 
 
 ![Mục Giới thiệu của AgentDock 2.17.0 cho biết bản ZIP đang chạy chưa có chữ ký Windows.](docs/images/2.17.0/about-vi.png)
 
-**Bản Windows này chưa ký số.** Quy trình ký qua SignPath đã được chuẩn bị và đang chờ duyệt. Khi cập nhật trong ứng dụng, AgentDock kiểm tra riêng chữ ký của người duy trì trên tệp thông tin cập nhật và mã SHA-512 của bộ cài.
+**Bản Windows này chưa ký số.** Tính năng ký qua SignPath đã được tích hợp và đang tắt ở bản này. Khi cập nhật trong ứng dụng, AgentDock kiểm tra riêng chữ ký của người duy trì trên tệp thông tin cập nhật và mã SHA-512 của bộ cài.
 
 - **Đã cài 2.16.0?** Vào **Cài đặt → Giới thiệu → Kiểm tra** để tải bản mới. Cài đặt khi bạn có thể dừng các phiên terminal.
 - **Đang dùng 2.15.0 hoặc cũ hơn?** Thoát hẳn từ khay hệ thống và chạy bộ cài một lần. Với bản di động, giải nén ZIP mới vào thư mục trống.

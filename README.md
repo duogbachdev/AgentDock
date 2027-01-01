@@ -24,7 +24,7 @@ Open **Settings → About** to check the Windows signature of the running app. A
 
 ![AgentDock 2.17.0 About showing the unsigned Windows app status in the portable edition.](docs/images/2.17.0/about-en.png)
 
-**This Windows release is unsigned.** SignPath integration is ready for testing once approved. AgentDock verifies in-app updates separately, using the maintainer’s signed update manifest and the installer’s SHA-512 digest.
+**This Windows release is unsigned.** SignPath signing is optional and was disabled for this build. AgentDock verifies in-app updates separately, using the maintainer’s signed update manifest and the installer’s SHA-512 digest.
 
 - **Installed 2.16.0?** Go to **Settings → About → Check**, then download and install when your terminals can stop.
 - **On 2.15.0 or earlier?** Quit from the tray and run the installer once. For portable editions, extract the new ZIP to a fresh folder.

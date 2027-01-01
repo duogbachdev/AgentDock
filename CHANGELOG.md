@@ -2,7 +2,7 @@
 
 - Check the running application's Windows signature in Settings → About in English and Vietnamese.
 - Build a Windows release draft from a stable version tag and generate release notes from commit history.
-- Prepare separate SignPath requests for the application and installer, with an optional mandatory signing policy. SignPath approval is pending.
+- Prepare separate SignPath requests for the application and installer, with an optional mandatory signing policy. SignPath signing is disabled for 2.17.0.
 - Verify assets and local update authorization before publishing through Actions. Sync download links, checksums and structured data on both landing pages after publication.
 
 [Windows release guide](docs/operations/agentdock-windows.md) · [Hướng dẫn tiếng Việt](docs/operations/windows-2.16.vi.md)
