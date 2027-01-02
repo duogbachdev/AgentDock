@@ -1,4 +1,4 @@
-import { ClockCounterClockwise } from "@phosphor-icons/react";
+import { Clock01Icon } from "@hugeicons/core-free-icons";
 import { DeckIcon } from "../controls/deck-icon";
 import { tr, say } from "../../lib/desktop";
 import { Dashboard, Suggestion } from "./quota";
@@ -448,7 +448,7 @@ export function AccountLink({
           openCodexHistory();
         }}
       >
-        <DeckIcon icon={ClockCounterClockwise} />
+        <DeckIcon icon={Clock01Icon} />
         {!compact && <span>Resume</span>}
       </Button>
     </div>

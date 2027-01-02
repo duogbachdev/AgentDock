@@ -6,7 +6,7 @@ import { StageLauncherBar } from "../launcher/stage-launcher-bar";
 import { desktop, tr, downloadPercent } from "../lib/desktop";
 import { NotificationBell, NotificationCenter } from "./desktop/notification-center";
 import { SetupWizard } from "./desktop";
-import { SessionSearchButton, SessionSwitcher } from "./sessions/session-switcher";
+import { SessionSearchButton, SessionSwitcher } from "./desktop/session-switcher";
 import { CodexHistoryDialog } from "./sessions/codex-history-dialog";
 import { StageLauncherForm } from "../launcher/stage-launcher-form";
 import {

@@ -82,7 +82,7 @@ jobs:
           src/ui/command-settings/command-settings-about.test.tsx electron/windows-signature.test.ts electron/updater/ electron/ipc/register-updater.test.ts src/updater/
           src/lib/notice-center.test.ts src/terminal/agent-notifier.test.ts
           scripts/electron-ipc-contract.test.ts scripts/localize-renderer.test.mjs
-          src/ui/sessions/session-switcher.test.tsx src/lib/quota.test.ts src/lib/quit-guard.test.ts electron/quit-flow.test.ts
+          src/ui/desktop/session-switcher.test.tsx src/lib/quota.test.ts src/lib/quit-guard.test.ts electron/quit-flow.test.ts
       - name: Package unpacked app
         shell: bash
         run: |

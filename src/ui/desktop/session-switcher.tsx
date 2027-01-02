@@ -1,4 +1,4 @@
-import { MagnifyingGlass } from "@phosphor-icons/react";
+import { Search01Icon } from "@hugeicons/core-free-icons";
 import { signal } from "@preact/signals";
 import { useLayoutEffect, useRef, useState } from "preact/hooks";
 import { desktop, say } from "../../lib/desktop";
@@ -8,7 +8,7 @@ import { displayAgent } from "../agent-rail-card-model";
 import { paneSignal } from "../agent-rail-model";
 import { Button } from "../controls/button";
 import { DeckIcon, RAIL_ICON } from "../controls/deck-icon";
-import "./codex-history.css";
+import "../sessions/codex-history.css";
 import "./session-switcher.css";
 
 const visible = signal(false);
@@ -29,7 +29,7 @@ export function SessionSearchButton() {
           visible.value = true;
         }}
       >
-        <DeckIcon icon={MagnifyingGlass} size={RAIL_ICON} />
+        <DeckIcon icon={Search01Icon} size={RAIL_ICON} />
       </Button>
     </span>
   );
@@ -150,8 +150,11 @@ function Picker({ focus }: Props) {
     >
       <header>
         <h2 id="ad-switch-title">{title()}</h2>
-        <button onClick={close}>{say("Close", "Đóng")}</button>
+        <Button variant="ghost" size="sm" onClick={close}>
+          {say("Close", "Đóng")}
+        </Button>
       </header>
+      {/* raw-control: native search field owns combobox focus and IME composition. */}
       <input
         type="search"
         role="combobox"
@@ -187,6 +190,7 @@ function Picker({ focus }: Props) {
       />
       <div class="ad-history-filters">
         <label>
+          {/* raw-control: match the native filter checkbox in the adjacent Codex history dialog. */}
           <input
             type="checkbox"
             checked={attention}
@@ -209,6 +213,7 @@ function Picker({ focus }: Props) {
       )}
       <div class="ad-history-list" role="listbox" id="ad-open-panes" aria-label={title()}>
         {rows.map((row) => (
+          // raw-control: two-line listbox option with focus retained in the search field.
           <button
             key={row.id}
             id={"ad-open-pane-" + row.id}

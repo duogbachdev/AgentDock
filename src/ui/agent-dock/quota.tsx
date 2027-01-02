@@ -37,7 +37,7 @@ export function Suggestion({ folder }: { folder: string }) {
       onClick={() => showAccounts(folder)}
     >
       <DeckIcon icon={FlashIcon} />
-      <span className="truncate">
+      <span className="ad-suggestion-name truncate">
         {best.name} · {best.left}%
       </span>
     </Button>

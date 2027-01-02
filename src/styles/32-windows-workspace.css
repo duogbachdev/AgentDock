@@ -35,13 +35,11 @@
 .window--windows .nt-board--agents .nt-board__head h2 {
   margin: 0 0 4px;
   font-size: 21px;
-  letter-spacing: -0.025em;
-  font-weight: 600;
 }
 .window--windows .nt-agent-launcher {
   margin-top: 0;
   padding: 16px;
-  border-radius: 14px;
+  border-radius: var(--radius-surface);
   background: color-mix(in srgb, var(--sidebar-bg) 86%, var(--bg));
   border: 1px solid var(--ad-line);
   box-shadow: 0 10px 28px rgb(0 0 0 / 9%);
@@ -53,7 +51,7 @@
 .window--windows .nt-agent-launcher__destination,
 .window--windows .nt-agent-launcher__action {
   height: 34px;
-  border-radius: 7px;
+  border-radius: var(--radius-tight);
 }
 .window--windows .nt-agent-launcher__destination {
   background: var(--bg);
@@ -78,7 +76,7 @@
   margin-top: 10px;
 }
 .window--windows .nt-agent-launcher .agent-launch-page__card {
-  border-radius: 9px;
+  border-radius: var(--radius-tight);
   background: var(--bg);
   border-color: var(--ad-line);
 }
@@ -131,9 +129,6 @@
 .window--windows .asr-stream {
   gap: 5px;
 }
-.window--windows .asr-cluster + .asr-cluster {
-  border-top: 1px solid var(--ad-line);
-}
 .window--windows .asr-cluster__head {
   padding: 5px 5px 2px;
 }
@@ -142,7 +137,7 @@
   --asr-card-focus-ink: var(--text-primary);
   box-shadow: inset 2px 0 var(--ad-tint);
 }
-.window--windows .ad-account-link.ui-preset {
+.window--windows .ad-account-link {
   gap: 4px;
   background: transparent;
 }
@@ -151,27 +146,27 @@
   font-variant-numeric: tabular-nums;
   font-weight: 600;
 }
-.ad-account-compact.ui-preset {
+.ad-account-link.ad-account-compact {
   margin: 0 4px 2px 16px;
   padding: 0;
   gap: 2px;
 }
-.ad-account-compact.ui-preset button {
+.ad-account-link.ad-account-compact button {
   padding-inline: 5px;
   gap: 5px;
   border-radius: 6px;
 }
-.ad-account-compact.ui-preset button:first-child {
+.ad-account-link.ad-account-compact button:first-child {
   flex: 0 1 auto;
   font-size: 12px;
 }
-.ad-account-compact.ui-preset button:nth-child(2):not(:last-child) {
+.ad-account-link.ad-account-compact button:nth-child(2):not(:last-child) {
   flex: none;
 }
-.ad-account-compact.ui-preset button:nth-child(2):not(:last-child) .truncate {
+.ad-account-link.ad-account-compact .ad-suggestion-name {
   display: none;
 }
-.ad-account-compact.ui-preset button:last-child {
+.ad-account-link.ad-account-compact button:last-child {
   width: 24px;
   flex: none;
 }
@@ -180,5 +175,5 @@
 }
 .window--windows .ad-session-trigger button,
 .window--windows .ad-bell button {
-  border-radius: 7px;
+  border-radius: var(--radius-tight);
 }
