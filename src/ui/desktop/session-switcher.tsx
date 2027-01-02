@@ -7,7 +7,7 @@ import { tabViews, activeTabIndex, type PaneView } from "../../terminal/tabs-sto
 import { displayAgent } from "../agent-rail-card-model";
 import { paneSignal } from "../agent-rail-model";
 import { Button } from "../controls/button";
-import { DeckIcon, RAIL_ICON } from "../controls/deck-icon";
+import { DeckIcon } from "../controls/deck-icon";
 import "../sessions/codex-history.css";
 import "./session-switcher.css";
 
@@ -29,7 +29,7 @@ export function SessionSearchButton() {
           visible.value = true;
         }}
       >
-        <DeckIcon icon={Search01Icon} size={RAIL_ICON} />
+        <DeckIcon icon={Search01Icon} />
       </Button>
     </span>
   );
