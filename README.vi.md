@@ -26,21 +26,17 @@
 2. Nhập tên dự án, đường dẫn, tên thẻ hoặc agent. Có thể gõ `du an` để tìm `Dự án`. Bật **Chỉ hiện phiên cần xem** để lọc theo trạng thái.
 3. Dùng **↑ ↓** rồi nhấn **Enter** hoặc bấm vào kết quả để đến đúng ô terminal. Nhấn **Esc** để đóng danh sách.
 
-![Hộp Chuyển terminal của AgentDock 2.18.0 với ba dự án đang mở và mục orbit-api được chọn](docs/images/2.18.0/switch-vi.png)
+[![Chuyển giữa ba terminal, tìm atlas-web và gõ du an để tìm Dự án trong AgentDock 2.18.0](docs/images/2.18.0/demo-vi.gif)](https://agentdock.duogbach.tech/vi/#demo)
+
+**[Xem demo 34 giây theo từng tính năng](https://agentdock.duogbach.tech/vi/#demo)** · [Mở MP4](https://agentdock.duogbach.tech/assets/agentdock-demo-vi.mp4?v=2.18.0) · [Ảnh tĩnh](docs/images/2.18.0/switch-vi.png)
+
+GIF 12 giây minh họa cách chuyển phiên. Video dùng dữ liệu mẫu và giới thiệu thêm màn hình khởi chạy ở **0:17**, hạn mức Codex ở **0:22** và lịch sử hội thoại ở **0:26**.
 
 **Giao diện gọn hơn.** Chọn thư mục và mở Claude Code, Codex hoặc Terminal trong cùng một khung. Thanh bên đánh dấu phiên hiện tại bằng vạch xanh. Để mở lại hội thoại Codex đã lưu, chọn biểu tượng đồng hồ cạnh tài khoản hoặc **Tiếp tục** ở màn hình bắt đầu.
 
 ![Màn hình bắt đầu của AgentDock với thư mục atlas-web, hạn mức mẫu và ba lựa chọn khởi chạy](docs/images/2.18.0/launcher-vi.png)
 
 **Cập nhật từ bản đã cài 2.16 hoặc 2.17** qua **Cài đặt → Giới thiệu → Kiểm tra**. Lưu công việc trước khi cài. Với bản 2.15 trở về trước, thoát hẳn từ khay hệ thống và chạy bộ cài. Với bản di động, giải nén ZIP mới vào thư mục trống.
-
-## Xem AgentDock trong 32 giây
-
-[![Chuyển dự án, so sánh hạn mức Codex và tìm lại hội thoại trong AgentDock](docs/images/2.17.0/demo-vi.gif)](https://agentdock.duogbach.tech/vi/#demo)
-
-**[Xem video tiếng Việt theo từng tính năng](https://agentdock.duogbach.tech/vi/#demo)** · [Mở MP4](https://agentdock.duogbach.tech/assets/agentdock-demo-vi.mp4)
-
-Video dùng giao diện 2.17.0 và dữ liệu mẫu. Xem cách gán tài khoản Codex cho từng thư mục ở **0:11** và giữ phiên chạy khi đóng cửa sổ ở **0:24**.
 
 ## Trung tâm thông báo
 

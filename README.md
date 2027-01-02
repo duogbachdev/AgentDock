@@ -26,21 +26,17 @@
 2. Search by project, path, tab name or agent. Vietnamese names also match without diacritics. Select **Needs attention only** to narrow the list.
 3. Press **↑ ↓** and **Enter**, or click a result, to focus that exact pane. **Esc** closes the list.
 
-![AgentDock 2.18.0 terminal switcher with three open projects and orbit-api selected](docs/images/2.18.0/switch-en.png)
+[![Switch between three terminals, find atlas-web and type du an to match Dự án in AgentDock 2.18.0](docs/images/2.18.0/demo-en.gif)](https://agentdock.duogbach.tech/#demo)
+
+**[Watch the 34-second demo by chapter](https://agentdock.duogbach.tech/#demo)** · [Open MP4](https://agentdock.duogbach.tech/assets/agentdock-demo-en.mp4?v=2.18.0) · [Still image](docs/images/2.18.0/switch-en.png)
+
+The 12-second GIF shows quick switching. The full video uses sample data and also covers the launcher at **0:17**, Codex quotas at **0:22** and chat history at **0:26**.
 
 **A more compact workspace.** Pick a folder and launch Claude Code, Codex or a terminal from the same panel. A blue marker identifies the active pane in the sidebar. To reopen a saved Codex conversation, click the clock next to its account or choose **Resume** on the start screen.
 
 ![Compact AgentDock launcher for atlas-web with sample Codex allowances and three launch options](docs/images/2.18.0/launcher-en.png)
 
 **Upgrade installed versions 2.16 and 2.17** via **Settings → About → Check**. Save your work before installing. On 2.15 or earlier, quit from the system tray and run the installer. For portable copies, extract the new ZIP to an empty folder.
-
-## See AgentDock in 32 seconds
-
-[![Switch projects, compare Codex quotas and find an earlier conversation in AgentDock](docs/images/2.17.0/demo-en.gif)](https://agentdock.duogbach.tech/#demo)
-
-**[Watch the English demo by chapter](https://agentdock.duogbach.tech/#demo)** · [Open MP4](https://agentdock.duogbach.tech/assets/agentdock-demo-en.mp4)
-
-The tour shows version 2.17.0 with sample data. See how to assign a Codex account to a folder at **0:11** and keep sessions running after closing the window at **0:24**.
 
 ## Notification center
 
