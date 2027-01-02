@@ -1,3 +1,10 @@
+# AgentDock 2.18.0 for Windows
+
+- Switch directly to an open terminal pane across projects with the magnifying glass next to Notifications. Search by project, path, tab or agent, including Vietnamese terms without diacritics.
+- Filter for sessions that need attention. Use the arrow keys and Enter to switch or Escape to cancel.
+- Start tasks from a more compact launcher, see which pane is active in the sidebar and resume Codex from the history icon next to a linked account.
+- This release uses signed update metadata. The Windows binaries remain unsigned.
+
 # AgentDock 2.17.0 for Windows
 
 - Check the running application's Windows signature in Settings → About in English and Vietnamese.

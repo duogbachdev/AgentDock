@@ -6,6 +6,7 @@ import { StageLauncherBar } from "../launcher/stage-launcher-bar";
 import { desktop, tr, downloadPercent } from "../lib/desktop";
 import { NotificationBell, NotificationCenter } from "./desktop/notification-center";
 import { SetupWizard } from "./desktop";
+import { SessionSearchButton, SessionSwitcher } from "./sessions/session-switcher";
 import { CodexHistoryDialog } from "./sessions/codex-history-dialog";
 import { StageLauncherForm } from "../launcher/stage-launcher-form";
 import {
@@ -2278,6 +2279,7 @@ export function App({ boot = { kind: "normal" } }: { boot?: BootMode } = {}) {
   useEffect(() => installStageLauncherCloseGuard(), []);
   const updateAction = (
     <>
+      <SessionSearchButton />
       <NotificationBell />
       <UpdateAction
         view={
@@ -3321,6 +3323,7 @@ export function App({ boot = { kind: "normal" } }: { boot?: BootMode } = {}) {
             </div>
           ) : null}
           <SetupWizard />
+          <SessionSwitcher focus={focusRailPane} />
           <NotificationCenter focus={focusRailPane} />
           <CodexHistoryDialog
             onResume={async (entry) => {

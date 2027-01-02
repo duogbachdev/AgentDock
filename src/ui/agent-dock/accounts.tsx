@@ -1,3 +1,5 @@
+import { ClockCounterClockwise } from "@phosphor-icons/react";
+import { DeckIcon } from "../controls/deck-icon";
 import { tr, say } from "../../lib/desktop";
 import { Dashboard, Suggestion } from "./quota";
 import { openCodexHistory } from "../../sessions/codex-picker";
@@ -410,12 +412,19 @@ export function AccountLink({
     : null;
   const text = profile?.name ?? tr(folder ? "System default" : "Accounts");
   return (
-    <div className={"ui-preset flex min-w-0 items-center " + (compact ? "pl-6" : "")}>
+    <div
+      className={
+        "ui-preset ad-account-link flex min-w-0 items-center " +
+        (compact ? "ad-account-compact" : "")
+      }
+    >
       <Button
         variant="ghost"
         size="sm"
         className="h-6 min-w-0 max-w-full gap-2 text-xs text-muted-foreground"
-        title={"Codex account for new sessions · " + text}
+        title={
+          say("Codex account for new sessions", "Tài khoản Codex cho phiên mới") + " · " + text
+        }
         onClick={() => showAccounts(folder ?? "")}
       >
         {profile ? <Dot color={profile.color} /> : null}
@@ -424,7 +433,7 @@ export function AccountLink({
           {text}
         </span>
         {left !== null ? (
-          <span className={left < 20 ? "text-amber-500" : "tabular-nums"}>{left}%</span>
+          <span className={left <= 20 ? "ad-balance text-amber-500" : "ad-balance"}>{left}%</span>
         ) : null}
       </Button>
       {folder && (!compact || (left !== null && left <= 20)) && <Suggestion folder={folder} />}
@@ -433,12 +442,14 @@ export function AccountLink({
         size="sm"
         className="ml-auto h-6 shrink-0 text-xs text-muted-foreground"
         title="Resume Codex across folders and accounts"
+        aria-label={compact ? say("Resume Codex", "Tiếp tục Codex") : undefined}
         onClick={(e) => {
           e.stopPropagation();
           openCodexHistory();
         }}
       >
-        Resume
+        <DeckIcon icon={ClockCounterClockwise} />
+        {!compact && <span>Resume</span>}
       </Button>
     </div>
   );

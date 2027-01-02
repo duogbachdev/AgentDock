@@ -1,0 +1,51 @@
+.ad-session-trigger {
+  display: inline-flex;
+  -webkit-app-region: no-drag;
+  color: var(--text-muted);
+}
+.ad-switcher .ad-history-list span:first-child {
+  flex: 1;
+}
+.ad-switcher .ad-history-list span + span {
+  min-width: 0;
+}
+.ad-switcher .ad-history-filters small {
+  margin-left: auto;
+}
+
+.ad-history.ad-switcher {
+  width: min(92vw, 640px);
+  box-sizing: border-box;
+  padding: 15px;
+  border-radius: 14px;
+  color: var(--text-primary);
+  background: var(--sidebar-bg);
+  border-color: var(--seam-raised);
+  box-shadow: 0 18px 70px rgb(0 0 0 / 32%);
+  font-family: var(--ui-font);
+}
+.ad-switcher header h2 {
+  margin-block: 0;
+  font-weight: 600;
+}
+.ad-switcher input[type="search"] {
+  box-sizing: border-box;
+  background: var(--bg);
+  border-color: var(--seam-raised);
+}
+.ad-switcher input[type="search"]:focus {
+  outline: 2px solid color-mix(in srgb, var(--ad-tint) 60%, transparent);
+}
+.ad-switcher .ad-history-list button[aria-selected="true"] {
+  background: color-mix(in srgb, var(--ad-tint) 12%, var(--sidebar-bg));
+  box-shadow: inset 3px 0 var(--ad-tint);
+}
+.ad-switcher .ad-history-list span + span strong {
+  color: var(--text-muted);
+}
+.ad-switcher .ad-history-list span:first-child strong {
+  font-weight: 600;
+}
+.ad-switcher small {
+  line-height: 1.4;
+}

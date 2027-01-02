@@ -1,0 +1,184 @@
+/* Keep the terminal canvas and the user's selected theme intact. */
+.window--windows {
+  --ad-tint: color-mix(in srgb, #518ef5 80%, var(--text-primary));
+  --ad-line: color-mix(in srgb, var(--text-primary) 10%, transparent);
+}
+.window--windows .nt-board--agents {
+  background:
+    radial-gradient(
+      ellipse at 50% 0,
+      color-mix(in srgb, var(--ad-tint) 9%, transparent),
+      transparent 48%
+    ),
+    var(--bg);
+}
+.window--windows .nt-board--agents .nt-board__content {
+  width: min(780px, calc(100% - 36px));
+  padding-top: clamp(28px, 11vh, 112px);
+}
+.window--windows .nt-board--agents .nt-board__head {
+  position: relative;
+  margin-bottom: 18px;
+  padding-left: 56px;
+}
+.window--windows .nt-board--agents .nt-board__head::before {
+  content: "";
+  position: absolute;
+  inset: 2px auto auto 0;
+  width: 42px;
+  height: 42px;
+  background: url("../../.github/assets/icon.svg") center / contain no-repeat;
+}
+.window--windows .nt-board--agents .nt-board__head > span {
+  display: none;
+}
+.window--windows .nt-board--agents .nt-board__head h2 {
+  margin: 0 0 4px;
+  font-size: 21px;
+  letter-spacing: -0.025em;
+  font-weight: 600;
+}
+.window--windows .nt-agent-launcher {
+  margin-top: 0;
+  padding: 16px;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--sidebar-bg) 86%, var(--bg));
+  border: 1px solid var(--ad-line);
+  box-shadow: 0 10px 28px rgb(0 0 0 / 9%);
+}
+.window--windows .nt-agent-launcher__bar {
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.window--windows .nt-agent-launcher__destination,
+.window--windows .nt-agent-launcher__action {
+  height: 34px;
+  border-radius: 7px;
+}
+.window--windows .nt-agent-launcher__destination {
+  background: var(--bg);
+  overflow: visible;
+  min-width: 0;
+}
+@container (max-width: 880px) {
+  .window--windows .nt-agent-launcher__hint {
+    display: none;
+  }
+}
+.window--windows .nt-agent-launcher__action:first-child {
+  color: var(--text-primary);
+  background: color-mix(in srgb, var(--ad-tint) 15%, var(--bg));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ad-tint) 38%, transparent);
+}
+.window--windows .nt-agent-launcher__action:first-child:hover {
+  background: color-mix(in srgb, var(--ad-tint) 24%, var(--bg));
+}
+.window--windows .nt-agent-launcher .agent-launch-page__grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(155px, 100%), 1fr));
+  margin-top: 10px;
+}
+.window--windows .nt-agent-launcher .agent-launch-page__card {
+  border-radius: 9px;
+  background: var(--bg);
+  border-color: var(--ad-line);
+}
+.window--windows .nt-agent-launcher .agent-launch-page__card:is(:hover, :focus-within) {
+  border-color: var(--ad-tint);
+  background: color-mix(in srgb, var(--ad-tint) 8%, var(--bg));
+}
+.window--windows
+  .nt-agent-launcher
+  .agent-launch-page__card:not(.agent-launch-page__card--missing) {
+  height: 52px;
+}
+.window--windows
+  .nt-agent-launcher
+  .agent-launch-page__card:not(.agent-launch-page__card--missing)
+  .agent-launch-page__main {
+  flex-direction: row;
+  align-items: center;
+  gap: 6px;
+}
+.window--windows .nt-agent-launcher .agent-launch-page__main > .deck-icon {
+  align-self: center;
+}
+.window--windows .nt-agent-launcher .agent-launch-page__card:has(.agent-launch-page__alt) {
+  min-height: 74px;
+}
+.window--windows
+  .nt-agent-launcher
+  .agent-launch-page__card:has(.agent-launch-page__alt)
+  .agent-launch-page__main {
+  align-items: flex-start;
+}
+.window--windows .nt-agent-launcher > p {
+  margin: 10px 0 0;
+  color: var(--text-muted);
+}
+@container (max-width: 440px) {
+  .window--windows .nt-agent-launcher__bar {
+    align-items: stretch;
+  }
+  .window--windows .nt-agent-launcher__bar > .nt-agent-launcher__destination {
+    flex: none;
+    justify-content: center;
+  }
+  .window--windows .nt-agent-launcher__action {
+    justify-content: center;
+    flex: 1;
+  }
+}
+.window--windows .asr-stream {
+  gap: 5px;
+}
+.window--windows .asr-cluster + .asr-cluster {
+  border-top: 1px solid var(--ad-line);
+}
+.window--windows .asr-cluster__head {
+  padding: 5px 5px 2px;
+}
+.window--windows .asr-card__row[data-focused="true"] {
+  --asr-card-focus-bg: color-mix(in srgb, var(--ad-tint) 16%, var(--sidebar-bg));
+  --asr-card-focus-ink: var(--text-primary);
+  box-shadow: inset 2px 0 var(--ad-tint);
+}
+.window--windows .ad-account-link.ui-preset {
+  gap: 4px;
+  background: transparent;
+}
+.ad-account-link .ad-balance {
+  flex: none;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+.ad-account-compact.ui-preset {
+  margin: 0 4px 2px 16px;
+  padding: 0;
+  gap: 2px;
+}
+.ad-account-compact.ui-preset button {
+  padding-inline: 5px;
+  gap: 5px;
+  border-radius: 6px;
+}
+.ad-account-compact.ui-preset button:first-child {
+  flex: 0 1 auto;
+  font-size: 12px;
+}
+.ad-account-compact.ui-preset button:nth-child(2):not(:last-child) {
+  flex: none;
+}
+.ad-account-compact.ui-preset button:nth-child(2):not(:last-child) .truncate {
+  display: none;
+}
+.ad-account-compact.ui-preset button:last-child {
+  width: 24px;
+  flex: none;
+}
+.window--windows .ftoolbar__update {
+  gap: 2px;
+}
+.window--windows .ad-session-trigger button,
+.window--windows .ad-bell button {
+  border-radius: 7px;
+}
