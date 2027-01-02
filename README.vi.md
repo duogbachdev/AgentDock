@@ -9,14 +9,30 @@
   Chạy Codex và Claude Code song song trên Windows.<br />Gán tài khoản theo dự án, theo dõi hạn mức và giữ terminal chạy khi đóng cửa sổ.
 </p>
 <p align="center">
-  <strong><a href="https://github.com/duogbachdev/AgentDock/releases/download/v2.17.0/AgentDock-2.17.0-win-x64-setup.exe">Tải bộ cài Windows x64</a></strong>
-  &nbsp; · &nbsp; <a href="https://github.com/duogbachdev/AgentDock/releases/download/v2.17.0/AgentDock-2.17.0-win-x64-portable.zip">Bản ZIP di động</a>
-  &nbsp; · &nbsp; <a href="https://github.com/duogbachdev/AgentDock/releases/tag/v2.17.0">v2.17.0</a>
+  <strong><a href="https://github.com/duogbachdev/AgentDock/releases/download/v2.18.0/AgentDock-2.18.0-win-x64-setup.exe">Tải bộ cài Windows x64</a></strong>
+  &nbsp; · &nbsp; <a href="https://github.com/duogbachdev/AgentDock/releases/download/v2.18.0/AgentDock-2.18.0-win-x64-portable.zip">Bản ZIP di động</a>
+  &nbsp; · &nbsp; <a href="https://github.com/duogbachdev/AgentDock/releases/tag/v2.18.0">v2.18.0</a>
   &nbsp; · &nbsp; <a href="https://agentdock.duogbach.tech/vi/">Trang giới thiệu</a>
   &nbsp; · &nbsp; <a href="LICENSE">MIT</a>
 </p>
 
 [Bắt đầu](#bắt-đầu-sử-dụng) · [Cập nhật trong ứng dụng](#cập-nhật-trong-ứng-dụng) · [Tài khoản và hạn mức](#so-sánh-tài-khoản-codex) · [Tiếp tục hội thoại](#tìm-lại-hội-thoại)
+
+## Có gì mới trong 2.18.0?
+
+**Chuyển nhanh giữa các terminal đang mở.** Ví dụ, khi Codex đang sửa giao diện trong `atlas-web`, bạn có thể chuyển sang xem kết quả kiểm thử trong `orbit-api` mà vẫn giữ phiên đầu chạy.
+
+1. Khi đã mở một terminal, nhấn **kính lúp** cạnh chuông thông báo.
+2. Nhập tên dự án, đường dẫn, tên thẻ hoặc agent. Có thể gõ `du an` để tìm `Dự án`. Bật **Chỉ hiện phiên cần xem** để lọc theo trạng thái.
+3. Dùng **↑ ↓** rồi nhấn **Enter** hoặc bấm vào kết quả để đến đúng ô terminal. Nhấn **Esc** để đóng danh sách.
+
+![Hộp Chuyển terminal của AgentDock 2.18.0 với ba dự án đang mở và mục orbit-api được chọn](docs/images/2.18.0/switch-vi.png)
+
+**Giao diện gọn hơn.** Chọn thư mục và mở Claude Code, Codex hoặc Terminal trong cùng một khung. Thanh bên đánh dấu phiên hiện tại bằng vạch xanh. Để mở lại hội thoại Codex đã lưu, chọn biểu tượng đồng hồ cạnh tài khoản hoặc **Tiếp tục** ở màn hình bắt đầu.
+
+![Màn hình bắt đầu của AgentDock với thư mục atlas-web, hạn mức mẫu và ba lựa chọn khởi chạy](docs/images/2.18.0/launcher-vi.png)
+
+**Cập nhật từ bản đã cài 2.16 hoặc 2.17** qua **Cài đặt → Giới thiệu → Kiểm tra**. Lưu công việc trước khi cài. Với bản 2.15 trở về trước, thoát hẳn từ khay hệ thống và chạy bộ cài. Với bản di động, giải nén ZIP mới vào thư mục trống.
 
 ## Xem AgentDock trong 32 giây
 
@@ -24,18 +40,7 @@
 
 **[Xem video tiếng Việt theo từng tính năng](https://agentdock.duogbach.tech/vi/#demo)** · [Mở MP4](https://agentdock.duogbach.tech/assets/agentdock-demo-vi.mp4)
 
-Video minh họa bằng dữ liệu mẫu. Xem cách gán tài khoản Codex cho từng thư mục ở **0:11** và giữ phiên chạy khi đóng cửa sổ ở **0:24**.
-
-## Có gì mới trong 2.17.0?
-
-Mở **Cài đặt → Giới thiệu** để xem chữ ký Windows của ứng dụng đang chạy. AgentDock cho biết chữ ký hợp lệ, chưa ký, chữ ký không hợp lệ hoặc Windows chưa thể xác minh.
-
-![Mục Giới thiệu của AgentDock 2.17.0 cho biết bản ZIP đang chạy chưa có chữ ký Windows.](docs/images/2.17.0/about-vi.png)
-
-**Bản Windows này chưa ký số.** Tính năng ký qua SignPath đã được tích hợp và đang tắt ở bản này. Khi cập nhật trong ứng dụng, AgentDock kiểm tra riêng chữ ký của người duy trì trên tệp thông tin cập nhật và mã SHA-512 của bộ cài.
-
-- **Đã cài 2.16.0?** Vào **Cài đặt → Giới thiệu → Kiểm tra** để tải bản mới. Cài đặt khi bạn có thể dừng các phiên terminal.
-- **Đang dùng 2.15.0 hoặc cũ hơn?** Thoát hẳn từ khay hệ thống và chạy bộ cài một lần. Với bản di động, giải nén ZIP mới vào thư mục trống.
+Video dùng giao diện 2.17.0 và dữ liệu mẫu. Xem cách gán tài khoản Codex cho từng thư mục ở **0:11** và giữ phiên chạy khi đóng cửa sổ ở **0:24**.
 
 ## Trung tâm thông báo
 
@@ -64,11 +69,11 @@ AgentDock chặn cài đặt nếu còn tệp chưa lưu trong trình chỉnh s�
 <details>
 <summary>Kiểm tra tệp tải về bằng PowerShell</summary>
 
-Mở PowerShell tại thư mục tải về, chạy lệnh tương ứng và đối chiếu kết quả với đúng tên tệp trong [SHA256SUMS.txt](https://github.com/duogbachdev/AgentDock/releases/download/v2.17.0/SHA256SUMS.txt).
+Mở PowerShell tại thư mục tải về, chạy lệnh tương ứng và đối chiếu kết quả với đúng tên tệp trong [SHA256SUMS.txt](https://github.com/duogbachdev/AgentDock/releases/download/v2.18.0/SHA256SUMS.txt).
 
 ```powershell
-Get-FileHash .\AgentDock-2.17.0-win-x64-setup.exe -Algorithm SHA256
-Get-FileHash .\AgentDock-2.17.0-win-x64-portable.zip -Algorithm SHA256
+Get-FileHash .\AgentDock-2.18.0-win-x64-setup.exe -Algorithm SHA256
+Get-FileHash .\AgentDock-2.18.0-win-x64-portable.zip -Algorithm SHA256
 ```
 
 </details>
@@ -132,7 +137,7 @@ AgentDock đọc các phiên Codex đã lưu và chưa đưa vào kho lưu trữ
 - **Quyền thực thi.** Khi cài mới, AgentDock dùng cơ chế xác nhận và giới hạn truy cập mặc định của từng CLI. Các cấu hình và phiên đã lưu được giữ nguyên. Kiểm tra **Cài đặt → Trợ lý** trước khi cấp thêm quyền.
 - **Hồ sơ trên máy.** Mỗi hồ sơ thêm vào có `CODEX_HOME` riêng trong `%APPDATA%\AgentDock Terminal\codex-profiles`. Hãy giữ kín thư mục này. Tiến trình chạy dưới cùng người dùng Windows vẫn có thể đọc các hồ sơ khác.
 - **Kết nối mạng.** AgentDock không gửi thống kê sử dụng hoặc báo cáo sự cố cho tác giả dự án gốc. Các CLI và tính năng trực tuyến kết nối với dịch vụ tương ứng. Bản cài kiểm tra [GitHub của AgentDock](https://github.com/duogbachdev/AgentDock/releases) theo tùy chọn của bạn. Ứng dụng chỉ tải và cài khi bạn yêu cầu.
-- **Xác minh bản cập nhật.** Ứng dụng kiểm tra chữ ký Ed25519 của `latest.yml` và mã SHA-512 của bộ cài. Bản 2.17.0 chưa có chữ ký Windows Authenticode nên SmartScreen vẫn có thể cảnh báo. Với ZIP, tải bản mới rồi giải nén vào thư mục trống.
+- **Xác minh bản cập nhật.** Ứng dụng kiểm tra chữ ký Ed25519 của `latest.yml` và mã SHA-512 của bộ cài. Bản 2.18.0 chưa có chữ ký Windows Authenticode nên SmartScreen vẫn có thể cảnh báo. Với ZIP, tải bản mới rồi giải nén vào thư mục trống.
 
 ## Tự biên dịch từ mã nguồn
 

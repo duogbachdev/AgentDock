@@ -9,14 +9,30 @@
   Run Codex and Claude Code side by side on Windows.<br />Pick a profile per project, compare quotas and keep terminals running in the tray.
 </p>
 <p align="center">
-  <strong><a href="https://github.com/duogbachdev/AgentDock/releases/download/v2.17.0/AgentDock-2.17.0-win-x64-setup.exe">Download for Windows x64</a></strong>
-  &nbsp; · &nbsp; <a href="https://github.com/duogbachdev/AgentDock/releases/download/v2.17.0/AgentDock-2.17.0-win-x64-portable.zip">Portable ZIP</a>
-  &nbsp; · &nbsp; <a href="https://github.com/duogbachdev/AgentDock/releases/tag/v2.17.0">v2.17.0</a>
+  <strong><a href="https://github.com/duogbachdev/AgentDock/releases/download/v2.18.0/AgentDock-2.18.0-win-x64-setup.exe">Download for Windows x64</a></strong>
+  &nbsp; · &nbsp; <a href="https://github.com/duogbachdev/AgentDock/releases/download/v2.18.0/AgentDock-2.18.0-win-x64-portable.zip">Portable ZIP</a>
+  &nbsp; · &nbsp; <a href="https://github.com/duogbachdev/AgentDock/releases/tag/v2.18.0">v2.18.0</a>
   &nbsp; · &nbsp; <a href="https://agentdock.duogbach.tech/">Website</a>
   &nbsp; · &nbsp; <a href="LICENSE">MIT</a>
 </p>
 
 [Get started](#get-started) · [In-app updates](#in-app-updates) · [Profiles and quotas](#compare-codex-accounts) · [Resume a chat](#find-a-conversation)
+
+## What’s new in 2.18.0
+
+**Switch between open terminals.** While Codex works on the interface in `atlas-web`, jump to the test results in `orbit-api` and leave the first session running.
+
+1. With a terminal open, click the **magnifying glass** next to the notification bell.
+2. Search by project, path, tab name or agent. Vietnamese names also match without diacritics. Select **Needs attention only** to narrow the list.
+3. Press **↑ ↓** and **Enter**, or click a result, to focus that exact pane. **Esc** closes the list.
+
+![AgentDock 2.18.0 terminal switcher with three open projects and orbit-api selected](docs/images/2.18.0/switch-en.png)
+
+**A more compact workspace.** Pick a folder and launch Claude Code, Codex or a terminal from the same panel. A blue marker identifies the active pane in the sidebar. To reopen a saved Codex conversation, click the clock next to its account or choose **Resume** on the start screen.
+
+![Compact AgentDock launcher for atlas-web with sample Codex allowances and three launch options](docs/images/2.18.0/launcher-en.png)
+
+**Upgrade installed versions 2.16 and 2.17** via **Settings → About → Check**. Save your work before installing. On 2.15 or earlier, quit from the system tray and run the installer. For portable copies, extract the new ZIP to an empty folder.
 
 ## See AgentDock in 32 seconds
 
@@ -24,18 +40,7 @@
 
 **[Watch the English demo by chapter](https://agentdock.duogbach.tech/#demo)** · [Open MP4](https://agentdock.duogbach.tech/assets/agentdock-demo-en.mp4)
 
-The tour uses sample data. See how to assign a Codex account to a folder at **0:11** and keep sessions running after closing the window at **0:24**.
-
-## What’s new in 2.17.0
-
-Open **Settings → About** to check the Windows signature of the running app. AgentDock distinguishes a valid signature, an unsigned app, an invalid signature and a check that Windows could not complete.
-
-![AgentDock 2.17.0 About showing the unsigned Windows app status in the portable edition.](docs/images/2.17.0/about-en.png)
-
-**This Windows release is unsigned.** SignPath signing is optional and was disabled for this build. AgentDock verifies in-app updates separately, using the maintainer’s signed update manifest and the installer’s SHA-512 digest.
-
-- **Installed 2.16.0?** Go to **Settings → About → Check**, then download and install when your terminals can stop.
-- **On 2.15.0 or earlier?** Quit from the tray and run the installer once. For portable editions, extract the new ZIP to a fresh folder.
+The tour shows version 2.17.0 with sample data. See how to assign a Codex account to a folder at **0:11** and keep sessions running after closing the window at **0:24**.
 
 ## Notification center
 
@@ -64,11 +69,11 @@ Unsaved changes in the built-in editor block installation. Turn scheduled checks
 <details>
 <summary>Verify the Windows download with PowerShell</summary>
 
-In the download folder, run the command for your file and compare the result with its entry in [SHA256SUMS.txt](https://github.com/duogbachdev/AgentDock/releases/download/v2.17.0/SHA256SUMS.txt).
+In the download folder, run the command for your file and compare the result with its entry in [SHA256SUMS.txt](https://github.com/duogbachdev/AgentDock/releases/download/v2.18.0/SHA256SUMS.txt).
 
 ```powershell
-Get-FileHash .\AgentDock-2.17.0-win-x64-setup.exe -Algorithm SHA256
-Get-FileHash .\AgentDock-2.17.0-win-x64-portable.zip -Algorithm SHA256
+Get-FileHash .\AgentDock-2.18.0-win-x64-setup.exe -Algorithm SHA256
+Get-FileHash .\AgentDock-2.18.0-win-x64-portable.zip -Algorithm SHA256
 ```
 
 </details>
@@ -132,7 +137,7 @@ AgentDock reads saved, unarchived Codex conversations from the system Codex home
 - **Permissions.** Fresh installs use each CLI’s default approvals and sandbox settings. Existing presets and sessions are preserved. Review **Settings → Agents** before granting extra access.
 - **Local profiles.** Each added profile has its own `CODEX_HOME` under `%APPDATA%\AgentDock Terminal\codex-profiles`. Keep this directory private. Processes running as your Windows user can still access other profiles.
 - **Network.** AgentDock sends no usage analytics or crash reports to the upstream developer. CLIs and online features contact their own services. Installed copies check [AgentDock releases on GitHub](https://github.com/duogbachdev/AgentDock/releases) according to your preferences. Downloads and installation require your input.
-- **Update verification.** The app checks the Ed25519 signature on `latest.yml` and the installer’s SHA-512 digest. Version 2.17.0 has no Windows Authenticode signature, so SmartScreen may warn. For portable upgrades, download the new ZIP and extract it to an empty folder.
+- **Update verification.** The app checks the Ed25519 signature on `latest.yml` and the installer’s SHA-512 digest. Version 2.18.0 has no Windows Authenticode signature, so SmartScreen may warn. For portable upgrades, download the new ZIP and extract it to an empty folder.
 
 ## Build from source
 
